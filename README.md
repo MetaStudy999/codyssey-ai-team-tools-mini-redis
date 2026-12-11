@@ -104,6 +104,8 @@ Python 버전을 확인한 후 제13절 교안에 따라 구현한다. 현재 �
 
 ### 제5장. 최소 힙 직접 구현
 
+[제5장 따라하기 교안](docs/chapters/05-min-heap.md) · [제5장 실습](docs/labs/05-min-heap.md) — 독립 시험 8/8 PASS, 통합·사용자 환경 미검증.
+
 - 5.1 완전 이진 트리와 배열 인덱스
 - 5.2 push/pop/peek/size 구현
 - 5.3 _heapify_up/_heapify_down 구현
