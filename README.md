@@ -94,6 +94,8 @@ Python 버전을 확인한 후 제13절 교안에 따라 구현한다. 현재 �
 
 ### 제4장. 해시맵 직접 구현
 
+[제4장 따라하기 교안](docs/chapters/04-hash-map.md) · [제4장 실습](docs/labs/04-hash-map.md) — 독립 시험 8/8 PASS, 통합·사용자 환경 미검증.
+
 - 4.1 해시 함수와 버킷 인덱스 설계
 - 4.2 체이닝 충돌 해결
 - 4.3 put/get/remove/contains/keys/size 구현
