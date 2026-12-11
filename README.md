@@ -122,6 +122,8 @@ Python 버전을 확인한 후 제13절 교안에 따라 구현한다. 현재 �
 
 ### 제7장. 메모리 제한과 LRU 자동 제거
 
+[제7장 따라하기 교안](docs/chapters/07-memory-limit-and-lru.md) · [제7장 실습](docs/labs/07-memory-limit-and-lru.md) — 독립 시험 10/10 PASS, 전체 통합 미검증.
+
 - 7.1 UTF-8 키/값 바이트 합산 및 오버헤드 제외
 - 7.2 CONFIG SET maxmemory·0 무제한
 - 7.3 해시맵과 리스트 노드 참조를 결합한 사용 순서 관리
