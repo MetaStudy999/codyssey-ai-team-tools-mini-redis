@@ -113,6 +113,8 @@ Python 버전을 확인한 후 제13절 교안에 따라 구현한다. 현재 �
 
 ### 제6장. String 저장 엔진과 기본 명령어
 
+[제6장 따라하기 교안](docs/chapters/06-string-engine-and-commands.md) · [제6장 실습](docs/labs/06-string-engine-and-commands.md) — 독립 시험 8/8 PASS, 전체 통합 미검증.
+
 - 6.1 키-값 엔트리와 세 자료구조 연결
 - 6.2 SET/GET·성공 시 LRU 추적 연결
 - 6.3 DEL/EXISTS·관련 상태 제거
