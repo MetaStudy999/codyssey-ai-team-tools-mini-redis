@@ -76,6 +76,8 @@ Python 버전을 확인한 후 제13절 교안에 따라 구현한다. 현재 �
 
 ### 제2장. 개발환경과 저장 엔진 설계
 
+[제2장 따라하기 교안](docs/chapters/02-environment-and-engine-design.md) · [제2장 실습](docs/labs/02-environment-and-engine-design.md) — 문서 작성 완료, 실제 실습 미검증.
+
 - 2.1 Python 3.8 이상 및 실행 환경 확인
 - 2.2 모듈 분리와 엔진·CLI 인터페이스
 - 2.3 내장 dict/set/collections 금지 및 허용 저장소 범위
