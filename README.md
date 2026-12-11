@@ -1,15 +1,22 @@
 # codyssey-ai-team-tools-mini-redis
 
+> 공통 운영 지침 V1.0.0 적용. 기존 파일 전체는 [backup/](backup/)에 원본 그대로 보관했습니다. 기존 학습 목차와 순서를 유지합니다. 기존 교안의 새 기준 검증은 별도 수행합니다.
+
+- [AGENTS.md](AGENTS.md) · [미션 정보](docs/mission.md) · [진행 상태](docs/progress.md) · [기존 README](backup/README.md)
+- [기존 AGENTS.md](backup/AGENTS.md)는 보관용이며 현재 지침은 최상위 AGENTS.md입니다.
+- 보관된 기존 실습의 파일 경로는 backup/ 기준으로 확인하세요.
+
+
 ## 파트 1. 미션 5-1 따라하기 목차
 
-### 제1장. [미션 소개 및 Mini Redis 이해](docs/B5-1-CHAPTER-01.md)
+### 제1장. [미션 소개 및 Mini Redis 이해](backup/docs/B5-1-CHAPTER-01.md)
 
 - 1.1 미션 목표와 최종 결과물
 - 1.2 Redis와 인메모리 키-값 저장소의 원리
 - 1.3 해시맵·이중 연결 리스트·최소 힙의 역할
 - 1.4 필수 구현 범위와 제약사항
 
-### 제2장. [개발 환경 및 프로젝트 준비](docs/B5-1-CHAPTER-02.md)
+### 제2장. [개발 환경 및 프로젝트 준비](backup/docs/B5-1-CHAPTER-02.md)
 
 - 2.1 Ubuntu 및 Python 3.8 이상 환경 확인
 - 2.2 GitHub 저장소와 프로젝트 폴더 준비
