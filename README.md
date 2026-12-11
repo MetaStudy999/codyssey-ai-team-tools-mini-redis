@@ -169,6 +169,8 @@ Python 버전을 확인한 후 제13절 교안에 따라 구현한다. 현재 �
 
 ### 제12장. 결과물 정리와 기술 설명
 
+[제12장 따라하기 교안](docs/chapters/12-deliverables-and-technical-explanation.md) · [제12장 실습](docs/labs/12-deliverables-and-technical-explanation.md) — 기존 회귀 시험 37/37 PASS 및 1만/10만 건 실측, 전체 교안 12/12장 완료, 실제 인수 미검증.
+
 - 12.1 CLI 프로그램과 실행·사용 방법 정리
 - 12.2 자료구조 선택 근거·시간복잡도·검증 결과
 - 12.3 LFU·10만 건 확장·메모리 오버헤드 모델 비교

@@ -9,8 +9,8 @@
 | 02 공식 평가항목 분석 | DONE | 17개 원문·ID 유지 |
 | 03 평가 대응 사전 설계 | DONE | 답변·근거·재현·심화 초안 17개, 시험 미실시 |
 | 04 학습 목차 검토 및 연결 | DONE | 현행 12장과 평가 ID 연결 |
-| 05 장별 따라하기 교안 | IN_PROGRESS | 현행 12장 중 제1~11장 작성 (11/12); 기존 자료 유지 |
-| 06 장별 실습 및 개발 | IN_PROGRESS | 실습 문서 11/12; 선택 자료구조·메시징 시험 4/4 PASS; 실제 사용자 환경 NOT_VERIFIED |
+| 05 장별 따라하기 교안 | COMPLETE | 현행 12장 중 제1~12장 작성 완료 (12/12); 기존 자료 유지 |
+| 06 장별 실습 및 개발 | IN_PROGRESS | 실습 문서 12/12 작성 완료; 기존 회귀 시험 37/37 PASS 및 1만/10만 건 실측; 실제 인수 NOT_VERIFIED |
 | 07 실제 검증 및 근거 확보 | NOT_VERIFIED | 시험 0건 |
 | 08 평가 대응 자료 최종 완성 | IN_PROGRESS | DRAFTED 17/17, 실제 증거·시연 미확인 |
 | 09 발표 및 포트폴리오 제작 | TODO | 미작성 |
@@ -96,3 +96,9 @@
 - [교안](chapters/11-optional-data-structures-and-messaging.md) · [실습](labs/11-optional-data-structures-and-messaging.md): 작성 완료.
 - 선택 독립 시험 4/4 PASS. E15 연결. 문서 생성 예제 포함, 필수 엔진 통합·최소 버전·사용자 숙달 NOT_VERIFIED.
 - 다음: 제12장. 결과물 정리와 기술 설명.
+
+## 현행 제12장 작성 기록
+
+- [교안](chapters/12-deliverables-and-technical-explanation.md) · [실습](labs/12-deliverables-and-technical-explanation.md): 작성 완료. 전체 12/12장 완료.
+- 기존 회귀 시험 37/37 PASS 및 1만/10만 건 실측. 평가 연결 B5-1-E01, B5-1-E06, B5-1-E07, B5-1-E08, B5-1-E09, B5-1-E10, B5-1-E11, B5-1-E12, B5-1-E13, B5-1-E14, B5-1-E15, B5-1-E16, B5-1-E17. 실제 제출·사용자 숙달 NOT_VERIFIED.
+- 다음: 실제 검증 및 근거 확보(07). 추가 장을 작성하지 않는다.
