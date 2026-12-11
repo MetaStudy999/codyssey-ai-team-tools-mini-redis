@@ -85,6 +85,8 @@ Python 버전을 확인한 후 제13절 교안에 따라 구현한다. 현재 �
 
 ### 제3장. 이중 연결 리스트 직접 구현
 
+[제3장 따라하기 교안](docs/chapters/03-doubly-linked-list.md) · [제3장 실습](docs/labs/03-doubly-linked-list.md) — 독립 예제 10/10 PASS, 사용자 환경·통합 미검증.
+
 - 3.1 prev/next/data 노드와 머리·꼬리 연결
 - 3.2 insert_front/insert_back 구현
 - 3.3 remove_front/remove_back/remove_node 구현
