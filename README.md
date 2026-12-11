@@ -150,6 +150,8 @@ Python 버전을 확인한 후 제13절 교안에 따라 구현한다. 현재 �
 
 ### 제10장. 통합 실습과 기능·성능 검증
 
+[제10장 따라하기 교안](docs/chapters/10-integration-and-performance.md) · [제10장 실습](docs/labs/10-integration-and-performance.md) — 통합 시험 6/6 PASS, 3개 입력 크기 측정, 전체 인수 미검증.
+
 - 10.1 필수 명령 10종 및 정상/실패/경계 사례
 - 10.2 LRU·TTL·UTF-8 메모리 상호작용 검증
 - 10.3 소스의 자료형 제한·모듈·docstring 확인

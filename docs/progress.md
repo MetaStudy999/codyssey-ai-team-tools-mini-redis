@@ -9,8 +9,8 @@
 | 02 공식 평가항목 분석 | DONE | 17개 원문·ID 유지 |
 | 03 평가 대응 사전 설계 | DONE | 답변·근거·재현·심화 초안 17개, 시험 미실시 |
 | 04 학습 목차 검토 및 연결 | DONE | 현행 12장과 평가 ID 연결 |
-| 05 장별 따라하기 교안 | IN_PROGRESS | 현행 12장 중 제1~9장 작성 (9/12); 기존 자료 유지 |
-| 06 장별 실습 및 개발 | IN_PROGRESS | 실습 문서 9/12; 제9장 REPL 시험 10/10 PASS; 실제 사용자 환경 및 전체 인수 NOT_VERIFIED |
+| 05 장별 따라하기 교안 | IN_PROGRESS | 현행 12장 중 제1~10장 작성 (10/12); 기존 자료 유지 |
+| 06 장별 실습 및 개발 | IN_PROGRESS | 실습 문서 10/12; 제10장 통합 6/6 PASS, 조회 벤치마크 3개 크기; 사용자 환경 NOT_VERIFIED |
 | 07 실제 검증 및 근거 확보 | NOT_VERIFIED | 시험 0건 |
 | 08 평가 대응 자료 최종 완성 | IN_PROGRESS | DRAFTED 17/17, 실제 증거·시연 미확인 |
 | 09 발표 및 포트폴리오 제작 | TODO | 미작성 |
@@ -84,3 +84,9 @@
 - [교안](chapters/09-cli-and-standard-errors.md) · [실습](labs/09-cli-and-standard-errors.md): 작성 완료.
 - 독립 REPL 시험 10/10 PASS. E01/E05 연결. 실제 전체 인수·사용자 숙달 NOT_VERIFIED.
 - 원문·추적표 유지. 다음: 제10장. 통합 실습과 기능·성능 검증.
+
+## 현행 제10장 작성 기록
+
+- [교안](chapters/10-integration-and-performance.md) · [실습](labs/10-integration-and-performance.md): 작성 완료.
+- 통합 시험 6/6 PASS, 100/1000/10000개 조회 실측. 평가 ID B5-1-E01, B5-1-E02, B5-1-E04, B5-1-E05, B5-1-E16, B5-1-E17. 최소 버전·전체 인수·사용자 숙달 NOT_VERIFIED.
+- 원문·추적표 유지. 다음: 제11장. 선택 과제: 자료구조와 메시징 확장.
