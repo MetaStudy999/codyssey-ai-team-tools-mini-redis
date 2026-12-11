@@ -68,6 +68,8 @@ Python 버전을 확인한 후 제13절 교안에 따라 구현한다. 현재 �
 
 ### 제1장. 미션 이해와 메모리 저장소의 원리
 
+[제1장 따라하기 교안](docs/chapters/01-mission-and-memory-store.md) · [제1장 실습](docs/labs/01-mission-and-memory-store.md) — 문서 작성 완료, 실제 실습 미검증.
+
 - 1.1 Redis의 활용과 Mini Redis의 필수 구현 범위
 - 1.2 키-값 저장소와 해시맵·리스트·힙의 역할
 - 1.3 LRU·TTL·메모리 한도의 전체 처리 흐름
