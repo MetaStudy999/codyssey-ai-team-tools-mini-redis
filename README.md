@@ -159,6 +159,8 @@ Python 버전을 확인한 후 제13절 교안에 따라 구현한다. 현재 �
 
 ### 제11장. 선택 과제: 자료구조와 메시징 확장
 
+[제11장 따라하기 교안](docs/chapters/11-optional-data-structures-and-messaging.md) · [제11장 실습](docs/labs/11-optional-data-structures-and-messaging.md) — 선택 독립 시험 4/4 PASS, 필수 엔진 통합 미검증.
+
 - 11.1 동적 배열 및 2배 capacity 확장
 - 11.2 스택/큐/덱 조사 및 STACK_QUEUE_DEQUE.md
 - 11.3 이진 트리 전위·중위·후위·레벨 순회
