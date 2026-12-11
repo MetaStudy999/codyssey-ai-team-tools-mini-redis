@@ -132,6 +132,8 @@ Python 버전을 확인한 후 제13절 교안에 따라 구현한다. 현재 �
 
 ### 제8장. 최소 힙 기반 TTL과 일관성 관리
 
+[제8장 따라하기 교안](docs/chapters/08-ttl-and-consistency.md) · [제8장 실습](docs/labs/08-ttl-and-consistency.md) — 독립 시험 11/11 PASS, 전체 통합 미검증.
+
 - 8.1 EXPIRE/TTL의 정상·즉시 만료·-1/-2 규칙
 - 8.2 명령 전 만료 확인과 가장 이른 만료 탐색
 - 8.3 SET 덮어쓰기 TTL 초기화·DEL 연계
