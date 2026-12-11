@@ -141,6 +141,8 @@ Python 버전을 확인한 후 제13절 교안에 따라 구현한다. 현재 �
 
 ### 제9장. CLI와 표준 오류 처리
 
+[제9장 따라하기 교안](docs/chapters/09-cli-and-standard-errors.md) · [제9장 실습](docs/labs/09-cli-and-standard-errors.md) — 독립 REPL 시험 10/10 PASS, 전체 인수 미검증.
+
 - 9.1 REPL 및 mini-redis> 프롬프트
 - 9.2 명령 파싱·값/따옴표 입력
 - 9.3 잘못된 명령·인자·정수·OOM 오류
