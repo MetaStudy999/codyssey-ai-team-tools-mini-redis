@@ -2,7 +2,7 @@
 
 정보를 엄청 빠르게 찾아주는 작은 저장소 만들기 — 해시맵·이중 연결 리스트·최소 힙을 직접 구현해 메모리 기반 키-값 저장소의 원리를 학습한다.
 
-> 현재 상태: 문서 표준화 완료 / 실제 구현·실행·평가 답변은 아래 진행 현황 참조. 목표 설계와 실측 성과를 구분한다.
+> 필수 명령 10종을 실행할 수 있다. 시험 결과와 학습자 검증 상태는 [진행 기록](docs/progress.md#mission-dev-20261212-01)에 있다.
 
 **대상별 바로가기:** [AI 평가·전문가](docs/evaluation/EVALUATION_GUIDE.md) · [입문자](#13-장별-따라하기) · [개발자](#12-빠른-시작) · [발표·포트폴리오](#19-발표-및-포트폴리오) · [AI 운영 지침](AGENTS.md)
 
@@ -28,7 +28,7 @@
 체이닝 충돌 해결, 부하율과 확장, O(1) 리스트 연산과 평균적 LRU 조회, 최소 힙 기반 TTL, UTF-8 메모리 산정 및 제거 흐름을 설명한다.
 
 ## 05. 구현 현황
-공식 미션·평가 원문 및 신규 12장 목차 적용. 기존 1~2장 교안은 backup에 보존. 현재 활성 구현 코드·시험 증거는 미확인; 신규 개발·실습 미실시.
+저장소 루트의 `main.py`로 Mini Redis를 실행한다. 10장 통합 실습의 구현을 사용하며, 큰 만료 시간에서도 오차가 생기지 않도록 정수 단위로 시간을 계산한다.
 
 [10단계 진행 현황](docs/progress.md)
 
@@ -39,32 +39,32 @@
 Python 3.8 이상. 내장 dict/set/collections 금지, 고정 길이 배열·인덱스 접근 수준 저장소는 원문 허용 범위 내 선택. 네트워크·영속성·복잡 자료형·동시성은 필수 범위 아님.
 
 ## 08. 시스템 아키텍처
-**목표 설계(실제 구현 아님):**
-
 CLI/REPL → 명령 파서 → 저장 엔진 → 해시맵(키 조회), 이중 연결 리스트(LRU), 최소 힙(TTL) → Redis 스타일 출력.
 
 ## 09. 내부 동작 원리
 명령 전 만료 확인 → 키 연산 → 성공한 SET/GET에 LRU 갱신 → UTF-8 키/값 바이트 합산 → 한도 초과 시 LRU 제거 또는 단일 엔트리 OOM. SET 덮어쓰기는 TTL 초기화, DEL은 관련 구조 제거.
 
 ## 10. 프로젝트 구조
-[보관 교안](backup/docs/), [미션](docs/mission.md), [평가](docs/evaluation/criteria.md), [운영 전략](docs/mission-profile.md). 자료구조별 독립 모듈과 테스트는 후속 구현 예정; 현재 실행 파일을 가정하지 않는다.
+- CLI와 명령 처리 · [main.py](main.py), [engine.py](engine.py), [memory_engine.py](memory_engine.py), [ttl_engine.py](ttl_engine.py)
+- 자료구조 · [hash_map.py](hash_map.py), [linked_list.py](linked_list.py), [min_heap.py](min_heap.py)
+- [시험](tests/), [미션](docs/mission.md), [평가](docs/evaluation/criteria.md), [보관 교안](backup/docs/)
 
 ## 11. 개발환경
 Python 3.8 이상. 실제 Python 버전 및 개발 경로를 실습 전에 확인한다. 내장 자료형 제한을 코드 검토와 시험으로 확인한다.
 
 ## 12. 빠른 시작
-저장소 열기(기존 작업 폴더와 충돌하지 않는 위치에서 실행):
+저장소 루트에서 표준 라이브러리가 포함된 Python 3.8 이상으로 실행한다.
 
 ```bash
-git clone https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis.git
-cd codyssey-ai-team-tools-mini-redis
+python3 --version
+python3 -B main.py
 ```
 
-Python 버전을 확인한 후 제13절 교안에 따라 구현한다. 현재 실행 진입점은 미확인 상태이므로 실행 명령·성공 출력을 허위로 제시하지 않는다.
+프롬프트에서 `SET greeting "안녕하세요"`, `GET greeting`, `INFO memory`를 차례로 입력한다. `exit` 또는 `quit`을 입력하면 종료한다.
 
 ## 13. 장별 따라하기
 
-공식 미션 및 평가항목을 근거로 새롭게 구성한 12장 학습 목차이다. 과거 자료는 [원본 백업](backup/)에서 참고하며 신규 교안·실습은 아직 작성하지 않았다. 공식 평가 질문 원문은 별도 평가 문서에 유지한다.
+공식 미션 및 평가항목에 연결된 12장 학습 목차이다. 과거 자료는 [원본 백업](backup/)에서 참고한다. 공식 평가 질문은 평가 원문에 있다.
 
 ### 제1장. 미션 이해와 메모리 저장소의 원리
 
@@ -177,32 +177,37 @@ Python 버전을 확인한 후 제13절 교안에 따라 구현한다. 현재 �
 - 12.4 실제 구현과 확장 제안의 한계 구분
 
 ## 14. 실행 화면 및 시연
-예정: maxmemory 30 → Alice/Bob/Charlie 저장 → LRU 제거 및 used_memory 22 → EXPIRE/TTL/만료 확인 → 오류 입력. 원문 예시이며 실제 시연은 미실시.
+`CONFIG SET maxmemory 30` 후 `SET user:1 Alice`, `SET user:2 Bob`, `SET user:3 Charlie`를 입력한다. `GET user:1`은 `(nil)`을 출력하고 `INFO memory`는 사용량 `22`, 한도 `30`, 자동 제거 수 `1`을 출력한다.
 
 ## 15. 기능 시험 및 검증
-리스트 삽입·삭제·이동, 해시 충돌 및 부하율 0.75 초과 확장, 힙 순서, 10개 명령, UTF-8 바이트, LRU/TTL 상호작용, 단일 엔트리 OOM, 0 무제한, 경계·오류 입력을 시험할 계획이다.
+저장소 루트에서 자료구조 단위 시험, 엔진 회귀 시험, CLI 프로세스 시험을 실행한다.
 
-[요구사항·시험 추적표](docs/evaluation/traceability.md). 시험 계획과 실제 결과를 구분한다. 현재 실행 증거는 미확인 상태이며 수치·PASS를 임의로 기입하지 않는다.
+```bash
+python3 -B -m unittest discover -s tests -v
+```
+
+[요구사항·시험 추적표](docs/evaluation/traceability.md) · [실행 환경과 결과](docs/progress.md#시험-명령과-결과)
 
 ## 16. 평가 준비
 [공식 평가 원문](docs/evaluation/criteria.md) · [요구사항 및 평가 추적표](docs/evaluation/traceability.md) · [미션 요구사항](docs/mission.md)
 
-공식 체크리스트 17문항을 원문 순서대로 매핑했다. 문항별 평가 사전 설계 및 학습 장 연결을 반영했다. 실제 구현 근거와 실행·재현은 미검증이다.
+공식 체크리스트 17문항을 원문 순서대로 매핑했다. 기능 동작 5문항은 실제 시험 결과가 있으며, 설명형 12문항은 기술 근거를 연결했고 학습자 직접 설명은 미확인이다.
 
 [실전 평가 안내](docs/evaluation/EVALUATION_GUIDE.md) · [답변 초안](docs/evaluation/answers.md) · [근거 목록](docs/evaluation/evidence.md) · [재현 계획](docs/evaluation/reproduction.md) · [모의 평가](docs/evaluation/rehearsal.md). 공식 채점 방식 및 점수는 확인되지 않았다.
 
 ## 17. 트러블슈팅
-만료 힙의 오래된 항목, 덮어쓰기 후 TTL 초기화, LRU 노드 연결, 리사이즈 이후 조회, 메모리 카운터 불일치를 우선 검토한다. 실제 오류 이력은 미확인.
+매우 큰 `EXPIRE` 입력에서 TTL이 증가하던 현상을 재현했다. 현재 실행본은 만료 시각과 남은 시간을 정수 나노초로 계산하며 회귀 시험으로 확인한다.
 
 ## 18. 한계 및 확장 방향
 실제 Redis 전체를 복제하지 않는다. 해시맵 평균 복잡도와 최악 충돌을 구분하고 LFU·오버헤드·대규모 성능은 평가 질문 및 확장 제안으로 설명한다.
 
 ## 19. 발표 및 포트폴리오
-자료구조 및 성능 설계 역량: 직접 구현 코드, 경계 테스트, 자료 크기별 측정 결과와 구현 한계를 확보한 뒤 소개한다.
 
-발표 슬라이드·대본 및 실제 리허설은 미작성. 심화 질문 초안은 평가 안내에 연결했다. 공개 시 실제 개인 기여·AI 협업·검증 증거 및 교육 자료 재배포 권한을 구분해 기록한다.
+[발표 슬라이드](docs/presentation/slides.md) · [발표 대본](docs/presentation/script.md) · [CLI 시연 절차](docs/presentation/demo.md) · [포트폴리오](docs/presentation/portfolio.md)
+
+학습자 직접 발표와 리허설은 확인 대기 상태다. [모의 평가 질문](docs/evaluation/rehearsal.md) · [직접 수행 체크리스트](docs/evaluation/checklist.md)
 
 ## 20. 개발 이력 및 참고 자료
-기존 1~2장 교안 및 자료 보존. 현재 문서 표준화 외 실제 구현·검증 및 사용자 직접 기여는 미확인.
+작업별 커밋과 검증 기록은 [진행 기록](docs/progress.md#mission-dev-20261212-01)에서 확인할 수 있다.
 
 [Git 이력](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/commits/main/) · [원본 백업](backup/) · [이전 목차 원본(참고)](backup/README.md) · [공통 운영 지침](AGENTS.md). 기술 선택 기록·라이선스·사용자 직접 수행 기록은 확인 후 반영한다.

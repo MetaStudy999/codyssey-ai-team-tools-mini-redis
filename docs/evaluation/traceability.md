@@ -1,42 +1,42 @@
 # B5-1 요구사항·평가·검증 추적표
 
-[공식 요구사항](../mission.md) · [공식 평가 원문](criteria.md). 내부 ID이며 공식 배점이 아니다. 원문 절별 요구사항 묶음이며 세부 조건은 원문 우선. CODE/EVIDENCE/답변·시연은 확보 후 연결한다. 모든 시험은 계획이다.
+[공식 요구사항](../mission.md) · [공식 평가 원문](criteria.md). 내부 ID이며 공식 배점이 아니다. 원문 절별 요구사항 묶음이며 세부 조건은 원문 우선. 필수 요구사항은 시험 결과를, 설명형 평가 문항은 코드와 답변 근거를 연결한다. [실행 기록](../progress.md#시험-명령과-결과) · [평가 ID별 결과](../progress.md#평가-id별-근거).
 
-## 필수 요구사항 및 시험 계획
+## 필수 요구사항 및 시험 결과
 
-| REQ-ID | 원문 절 | 요구사항 | TEST-ID / 계획 | 코드·증거 | 상태 |
+| REQ-ID | 원문 절 | 요구사항 | TEST-ID / 검증 항목 | 코드·증거 | 상태 |
 |---|---|---|---|---|---|
-| B5-1-R01 | 2, 4.5 | CLI 프로그램 1개·REPL·종료·값 파싱·표준 오류 | B5-1-T01: 10개 명령 통합/exit/quit/오류/따옴표 검증 | 미확인 | NOT_VERIFIED |
-| B5-1-R02 | 4.1.1 | 이중 연결 리스트 6개 메서드 및 O(1) | B5-1-T02: 노드 연결·빈/단일/다수 노드·이동 검증 | 미확인 | NOT_VERIFIED |
-| B5-1-R03 | 4.1.2 | 해시맵 6개 메서드·직접 해시·체이닝·0.75 초과 2배 | B5-1-T03: 충돌·조회·삭제·부하율 경계·확장 후 조회 | 미확인 | NOT_VERIFIED |
-| B5-1-R04 | 4.1.3 | 최소 힙 push/pop/peek/size·heapify·만료 쌍 | B5-1-T04: 힙 순서·동률·빈 힙 시험 | 미확인 | NOT_VERIFIED |
-| B5-1-R05 | 4.2 | String 명령 6종·만료 우선·LRU·TTL 초기화/제거 | B5-1-T05: 정상/없는 키/만료/덮어쓰기/삭제 연계 | 미확인 | NOT_VERIFIED |
-| B5-1-R06 | 4.3 | maxmemory·INFO·UTF-8 합계·LRU·evicted_keys·단일 OOM | B5-1-T06: 0·경계·초과·다국어·거부 및 제거 | 미확인 | NOT_VERIFIED |
-| B5-1-R07 | 4.4 | EXPIRE/TTL 및 -1/-2·즉시 만료·힙·LRU 엣지 | B5-1-T07: 만료 시각·누락·재설정·DEL·지연 삭제 검증 | 미확인 | NOT_VERIFIED |
-| B5-1-R08 | 6~7 | Python 3.8+·제한 자료형 금지·모듈 분리·주석·범위 | B5-1-T08: 버전·소스 정적 검토·필수/선택 범위 확인 | 미확인 | NOT_VERIFIED |
+| B5-1-R01 | 2, 4.5 | CLI 프로그램 1개·REPL·종료·값 파싱·표준 오류 | B5-1-T01: 10개 명령 통합/exit/quit/오류/따옴표 검증 | [CLI](../../main.py) · [프로세스](../../tests/test_runtime.py) · [통합](../../tests/test_integration.py) | PASS |
+| B5-1-R02 | 4.1.1 | 이중 연결 리스트 6개 메서드 및 O(1) | B5-1-T02: 노드 연결·빈/단일/다수 노드·이동 검증 | [연결 리스트](../../linked_list.py) · [단위](../../tests/test_linked_list.py) | PASS |
+| B5-1-R03 | 4.1.2 | 해시맵 6개 메서드·직접 해시·체이닝·0.75 초과 2배 | B5-1-T03: 충돌·조회·삭제·부하율 경계·확장 후 조회 | [해시맵](../../hash_map.py) · [단위](../../tests/test_hash_map.py) | PASS |
+| B5-1-R04 | 4.1.3 | 최소 힙 push/pop/peek/size·heapify·만료 쌍 | B5-1-T04: 힙 순서·동률·빈 힙 시험 | [최소 힙](../../min_heap.py) · [단위](../../tests/test_min_heap.py) | PASS |
+| B5-1-R05 | 4.2 | String 명령 6종·만료 우선·LRU·TTL 초기화/제거 | B5-1-T05: 정상/없는 키/만료/덮어쓰기/삭제 연계 | [문자열 엔진](../../engine.py) · [통합](../../tests/test_integration.py) | PASS |
+| B5-1-R06 | 4.3 | maxmemory·INFO·UTF-8 합계·LRU·evicted_keys·단일 OOM | B5-1-T06: 0·경계·초과·다국어·거부 및 제거 | [메모리 엔진](../../memory_engine.py) · [회귀](../../tests/test_memory_engine.py) | PASS |
+| B5-1-R07 | 4.4 | EXPIRE/TTL 및 -1/-2·즉시 만료·힙·LRU 엣지 | B5-1-T07: 만료 시각·누락·재설정·DEL·지연 삭제 검증 | [TTL 엔진](../../ttl_engine.py) · [회귀](../../tests/test_ttl_engine.py) · [실제 TTL](../../tests/test_runtime.py) | PASS |
+| B5-1-R08 | 6~7 | Python 3.8+·제한 자료형 금지·모듈 분리·주석·범위 | B5-1-T08: 버전·소스 정적 검토·필수/선택 범위 확인 | [버전·제약 시험](../progress.md#시험-명령과-결과) | PASS |
 
 ## 평가 문항별 추적 (원문 순서)
 
 | EVAL-ID | 공식 평가 문항 | 관련 REQ / TEST | 답변·시연·증거 | 학습 장 / 준비 상태 | 시험 상태 |
 |---|---|---|---|---|---|
-| B5-1-E01 | String 타입 기본 동작: SET, GET, DEL, EXISTS, DBSIZE, KEYS 명령어가 모두 정상 동작하는가? | B5-1-R05 / B5-1-T05 | [answers](answers.md#b5-1-e01) · [evidence](evidence.md#b5-1-e01) · [reproduction](reproduction.md#b5-1-e01) | 6·9·10장 / DRAFTED | NOT_VERIFIED |
-| B5-1-E02 | LRU 자동 제거: maxmemory 설정 후 제한 초과 시 가장 오래된 키가 자동 제거되는가? | B5-1-R06 / B5-1-T06 | [answers](answers.md#b5-1-e02) · [evidence](evidence.md#b5-1-e02) · [reproduction](reproduction.md#b5-1-e02) | 3·4·7·10장 / DRAFTED | NOT_VERIFIED |
-| B5-1-E03 | 메모리 정보 확인: INFO memory에서 used_memory/maxmemory/evicted_keys가 규칙에 맞게 출력되는가? | B5-1-R06 / B5-1-T06 | [answers](answers.md#b5-1-e03) · [evidence](evidence.md#b5-1-e03) · [reproduction](reproduction.md#b5-1-e03) | 7장 / DRAFTED | NOT_VERIFIED |
-| B5-1-E04 | TTL 관리: EXPIRE/TTL 규칙이 동작하며 만료된 키가 적절히 제거되는가? | B5-1-R07 / B5-1-T07 | [answers](answers.md#b5-1-e04) · [evidence](evidence.md#b5-1-e04) · [reproduction](reproduction.md#b5-1-e04) | 5·8·10장 / DRAFTED | NOT_VERIFIED |
-| B5-1-E05 | 에러 처리: 잘못된 명령/인자/정수 오류/OOM이 표준 형식으로 출력되는가? | B5-1-R01 / B5-1-T01; B5-1-R06 / B5-1-T06 | [answers](answers.md#b5-1-e05) · [evidence](evidence.md#b5-1-e05) · [reproduction](reproduction.md#b5-1-e05) | 7·9·10장 / DRAFTED | NOT_VERIFIED |
-| B5-1-E06 | 이중 연결 리스트의 노드 구조(prev, next, data)와 핵심 메서드들이 O(1)로 동작하도록 어떻게 구성했는지 설명할 수 있는가? | B5-1-R02 / B5-1-T02 | [answers](answers.md#b5-1-e06) · [evidence](evidence.md#b5-1-e06) · [reproduction](reproduction.md#b5-1-e06) | 3장 / DRAFTED | NOT_VERIFIED |
-| B5-1-E07 | 해시맵에서 직접 설계한 해시 함수가 어떤 입력을 받아 어떤 과정을 거쳐 인덱스를 만드는지 설명할 수 있는가? | B5-1-R03 / B5-1-T03 | [answers](answers.md#b5-1-e07) · [evidence](evidence.md#b5-1-e07) · [reproduction](reproduction.md#b5-1-e07) | 4장 / DRAFTED | NOT_VERIFIED |
-| B5-1-E08 | 충돌 해결을 체이닝 방식으로 어떻게 구현했는지(버킷 내부 구조 선택 포함) 설명할 수 있는가? | B5-1-R03 / B5-1-T03 | [answers](answers.md#b5-1-e08) · [evidence](evidence.md#b5-1-e08) · [reproduction](reproduction.md#b5-1-e08) | 3·4장 / DRAFTED | NOT_VERIFIED |
-| B5-1-E09 | 로드 팩터 0.75 초과 시 “버킷 2배 확장”을 어떤 절차로 수행하는지 설명할 수 있는가? | B5-1-R03 / B5-1-T03 | [answers](answers.md#b5-1-e09) · [evidence](evidence.md#b5-1-e09) · [reproduction](reproduction.md#b5-1-e09) | 4장 / DRAFTED | NOT_VERIFIED |
-| B5-1-E10 | LRU 구현에서 “해시맵 + 이중 연결 리스트”가 각각 어떤 역할을 하고, 왜 둘 다 필요한지 설명할 수 있는가? | B5-1-R02 / B5-1-T02; B5-1-R03 / B5-1-T03; B5-1-R06 / B5-1-T06 | [answers](answers.md#b5-1-e10) · [evidence](evidence.md#b5-1-e10) · [reproduction](reproduction.md#b5-1-e10) | 3·4·7장 / DRAFTED | NOT_VERIFIED |
-| B5-1-E11 | O(1) LRU 달성 원리를 “조회(해시) + 갱신(리스트 이동)” 관점에서 설명할 수 있는가? | B5-1-R02 / B5-1-T02; B5-1-R03 / B5-1-T03; B5-1-R06 / B5-1-T06 | [answers](answers.md#b5-1-e11) · [evidence](evidence.md#b5-1-e11) · [reproduction](reproduction.md#b5-1-e11) | 3·4·7장 / DRAFTED | NOT_VERIFIED |
-| B5-1-E12 | TTL 관리에 힙을 사용한 이유(가장 빠른 만료를 빠르게 찾는 성질)를 설명할 수 있는가? | B5-1-R04 / B5-1-T04; B5-1-R07 / B5-1-T07 | [answers](answers.md#b5-1-e12) · [evidence](evidence.md#b5-1-e12) · [reproduction](reproduction.md#b5-1-e12) | 5·8장 / DRAFTED | NOT_VERIFIED |
-| B5-1-E13 | 메모리 초과 시 eviction 흐름을 단계별로 설명할 수 있는가? (used_memory 산정/갱신, LRU 제거, evicted_keys 증가 포함) | B5-1-R05 / B5-1-T05; B5-1-R06 / B5-1-T06 | [answers](answers.md#b5-1-e13) · [evidence](evidence.md#b5-1-e13) · [reproduction](reproduction.md#b5-1-e13) | 6·7·8장 / DRAFTED | NOT_VERIFIED |
-| B5-1-E14 | GET 명령어 전체 흐름을 순서대로 설명할 수 있는가? (TTL 확인→삭제 여부→값 반환→LRU 갱신 조건) | B5-1-R05 / B5-1-T05; B5-1-R07 / B5-1-T07 | [answers](answers.md#b5-1-e14) · [evidence](evidence.md#b5-1-e14) · [reproduction](reproduction.md#b5-1-e14) | 6·7·8장 / DRAFTED | NOT_VERIFIED |
-| B5-1-E15 | “만약 LRU 대신 LFU정책을 구현한다면 자료구조를 어떻게 변경해야 하는가?”에 합리적으로 답변할 수 있는가? | B5-1-R02 / B5-1-T02; B5-1-R03 / B5-1-T03; B5-1-R06 / B5-1-T06 | [answers](answers.md#b5-1-e15) · [evidence](evidence.md#b5-1-e15) · [reproduction](reproduction.md#b5-1-e15) | 3·4·7·11장 / DRAFTED | NOT_VERIFIED |
-| B5-1-E16 | “데이터가 10만 건으로 늘어나면 현재 구조에서 병목이 될 수 있는 부분은 어디이며, 어떻게 개선할 수 있는가?”에 답변할 수 있는가? | B5-1-R02 / B5-1-T02; B5-1-R03 / B5-1-T03; B5-1-R04 / B5-1-T04; B5-1-R06 / B5-1-T06; B5-1-R07 / B5-1-T07 | [answers](answers.md#b5-1-e16) · [evidence](evidence.md#b5-1-e16) · [reproduction](reproduction.md#b5-1-e16) | 3·4·5·7·8·10장 / DRAFTED | NOT_VERIFIED |
-| B5-1-E17 | “used_memory에 자료구조 오버헤드까지 포함하는 모델로 바꾸면 무엇이 달라지고, 공정한 비교/채점을 위해 어떤 보정이 필요할지” 설명할 수 있는가? | B5-1-R06 / B5-1-T06 | [answers](answers.md#b5-1-e17) · [evidence](evidence.md#b5-1-e17) · [reproduction](reproduction.md#b5-1-e17) | 7·10장 / DRAFTED | NOT_VERIFIED |
+| B5-1-E01 | String 타입 기본 동작: SET, GET, DEL, EXISTS, DBSIZE, KEYS 명령어가 모두 정상 동작하는가? | B5-1-R05 / B5-1-T05 | [answers](answers.md#b5-1-e01) · [evidence](evidence.md#b5-1-e01) · [reproduction](reproduction.md#b5-1-e01) | 6·9·10장 / 기능 VERIFIED | PASS |
+| B5-1-E02 | LRU 자동 제거: maxmemory 설정 후 제한 초과 시 가장 오래된 키가 자동 제거되는가? | B5-1-R06 / B5-1-T06 | [answers](answers.md#b5-1-e02) · [evidence](evidence.md#b5-1-e02) · [reproduction](reproduction.md#b5-1-e02) | 3·4·7·10장 / 기능 VERIFIED | PASS |
+| B5-1-E03 | 메모리 정보 확인: INFO memory에서 used_memory/maxmemory/evicted_keys가 규칙에 맞게 출력되는가? | B5-1-R06 / B5-1-T06 | [answers](answers.md#b5-1-e03) · [evidence](evidence.md#b5-1-e03) · [reproduction](reproduction.md#b5-1-e03) | 7장 / 기능 VERIFIED | PASS |
+| B5-1-E04 | TTL 관리: EXPIRE/TTL 규칙이 동작하며 만료된 키가 적절히 제거되는가? | B5-1-R07 / B5-1-T07 | [answers](answers.md#b5-1-e04) · [evidence](evidence.md#b5-1-e04) · [reproduction](reproduction.md#b5-1-e04) | 5·8·10장 / 기능 VERIFIED | PASS |
+| B5-1-E05 | 에러 처리: 잘못된 명령/인자/정수 오류/OOM이 표준 형식으로 출력되는가? | B5-1-R01 / B5-1-T01; B5-1-R06 / B5-1-T06 | [answers](answers.md#b5-1-e05) · [evidence](evidence.md#b5-1-e05) · [reproduction](reproduction.md#b5-1-e05) | 7·9·10장 / 기능 VERIFIED | PASS |
+| B5-1-E06 | 이중 연결 리스트의 노드 구조(prev, next, data)와 핵심 메서드들이 O(1)로 동작하도록 어떻게 구성했는지 설명할 수 있는가? | B5-1-R02 / B5-1-T02 | [answers](answers.md#b5-1-e06) · [evidence](evidence.md#b5-1-e06) · [reproduction](reproduction.md#b5-1-e06) | 3장 / 기술 근거 연결 | 학습자 설명 NOT_VERIFIED |
+| B5-1-E07 | 해시맵에서 직접 설계한 해시 함수가 어떤 입력을 받아 어떤 과정을 거쳐 인덱스를 만드는지 설명할 수 있는가? | B5-1-R03 / B5-1-T03 | [answers](answers.md#b5-1-e07) · [evidence](evidence.md#b5-1-e07) · [reproduction](reproduction.md#b5-1-e07) | 4장 / 기술 근거 연결 | 학습자 설명 NOT_VERIFIED |
+| B5-1-E08 | 충돌 해결을 체이닝 방식으로 어떻게 구현했는지(버킷 내부 구조 선택 포함) 설명할 수 있는가? | B5-1-R03 / B5-1-T03 | [answers](answers.md#b5-1-e08) · [evidence](evidence.md#b5-1-e08) · [reproduction](reproduction.md#b5-1-e08) | 3·4장 / 기술 근거 연결 | 학습자 설명 NOT_VERIFIED |
+| B5-1-E09 | 로드 팩터 0.75 초과 시 “버킷 2배 확장”을 어떤 절차로 수행하는지 설명할 수 있는가? | B5-1-R03 / B5-1-T03 | [answers](answers.md#b5-1-e09) · [evidence](evidence.md#b5-1-e09) · [reproduction](reproduction.md#b5-1-e09) | 4장 / 기술 근거 연결 | 학습자 설명 NOT_VERIFIED |
+| B5-1-E10 | LRU 구현에서 “해시맵 + 이중 연결 리스트”가 각각 어떤 역할을 하고, 왜 둘 다 필요한지 설명할 수 있는가? | B5-1-R02 / B5-1-T02; B5-1-R03 / B5-1-T03; B5-1-R06 / B5-1-T06 | [answers](answers.md#b5-1-e10) · [evidence](evidence.md#b5-1-e10) · [reproduction](reproduction.md#b5-1-e10) | 3·4·7장 / 기술 근거 연결 | 학습자 설명 NOT_VERIFIED |
+| B5-1-E11 | O(1) LRU 달성 원리를 “조회(해시) + 갱신(리스트 이동)” 관점에서 설명할 수 있는가? | B5-1-R02 / B5-1-T02; B5-1-R03 / B5-1-T03; B5-1-R06 / B5-1-T06 | [answers](answers.md#b5-1-e11) · [evidence](evidence.md#b5-1-e11) · [reproduction](reproduction.md#b5-1-e11) | 3·4·7장 / 기술 근거 연결 | 학습자 설명 NOT_VERIFIED |
+| B5-1-E12 | TTL 관리에 힙을 사용한 이유(가장 빠른 만료를 빠르게 찾는 성질)를 설명할 수 있는가? | B5-1-R04 / B5-1-T04; B5-1-R07 / B5-1-T07 | [answers](answers.md#b5-1-e12) · [evidence](evidence.md#b5-1-e12) · [reproduction](reproduction.md#b5-1-e12) | 5·8장 / 기술 근거 연결 | 학습자 설명 NOT_VERIFIED |
+| B5-1-E13 | 메모리 초과 시 eviction 흐름을 단계별로 설명할 수 있는가? (used_memory 산정/갱신, LRU 제거, evicted_keys 증가 포함) | B5-1-R05 / B5-1-T05; B5-1-R06 / B5-1-T06 | [answers](answers.md#b5-1-e13) · [evidence](evidence.md#b5-1-e13) · [reproduction](reproduction.md#b5-1-e13) | 6·7·8장 / 기술 근거 연결 | 학습자 설명 NOT_VERIFIED |
+| B5-1-E14 | GET 명령어 전체 흐름을 순서대로 설명할 수 있는가? (TTL 확인→삭제 여부→값 반환→LRU 갱신 조건) | B5-1-R05 / B5-1-T05; B5-1-R07 / B5-1-T07 | [answers](answers.md#b5-1-e14) · [evidence](evidence.md#b5-1-e14) · [reproduction](reproduction.md#b5-1-e14) | 6·7·8장 / 기술 근거 연결 | 학습자 설명 NOT_VERIFIED |
+| B5-1-E15 | “만약 LRU 대신 LFU정책을 구현한다면 자료구조를 어떻게 변경해야 하는가?”에 합리적으로 답변할 수 있는가? | B5-1-R02 / B5-1-T02; B5-1-R03 / B5-1-T03; B5-1-R06 / B5-1-T06 | [answers](answers.md#b5-1-e15) · [evidence](evidence.md#b5-1-e15) · [reproduction](reproduction.md#b5-1-e15) | 3·4·7·11장 / 기술 근거 연결 | 학습자 설명 NOT_VERIFIED |
+| B5-1-E16 | “데이터가 10만 건으로 늘어나면 현재 구조에서 병목이 될 수 있는 부분은 어디이며, 어떻게 개선할 수 있는가?”에 답변할 수 있는가? | B5-1-R02 / B5-1-T02; B5-1-R03 / B5-1-T03; B5-1-R04 / B5-1-T04; B5-1-R06 / B5-1-T06; B5-1-R07 / B5-1-T07 | [answers](answers.md#b5-1-e16) · [evidence](evidence.md#b5-1-e16) · [reproduction](reproduction.md#b5-1-e16) | 3·4·5·7·8·10장 / 기술 근거 연결 | 학습자 설명 NOT_VERIFIED |
+| B5-1-E17 | “used_memory에 자료구조 오버헤드까지 포함하는 모델로 바꾸면 무엇이 달라지고, 공정한 비교/채점을 위해 어떤 보정이 필요할지” 설명할 수 있는가? | B5-1-R06 / B5-1-T06 | [answers](answers.md#b5-1-e17) · [evidence](evidence.md#b5-1-e17) · [reproduction](reproduction.md#b5-1-e17) | 7·10장 / 기술 근거 연결 | 학습자 설명 NOT_VERIFIED |
 
 ## 선택 과제와 검증 기록
 
-§5 동적 배열·스택/큐/덱·이진 트리·BST·Pub/Sub는 선택. LFU·10만 건·오버헤드 질문은 평가 설명 대상이며 신규 필수 구현이 아니다. 성능 측정은 입력 크기와 측정 조건을 기록한다. 실행 시각·환경·명령·입력·기대/실제 결과·커밋·증거를 추가한다. 현재 실행 0건.
+§5 동적 배열·스택/큐/덱·이진 트리·BST·Pub/Sub는 선택. LFU·10만 건·오버헤드 질문은 평가 설명 대상이며 신규 필수 구현이 아니다. 성능 측정은 입력 크기와 측정 조건을 기록한다. 실행 및 측정 증거는 [실행 기록](../progress.md#시험-명령과-결과)에 있다.
