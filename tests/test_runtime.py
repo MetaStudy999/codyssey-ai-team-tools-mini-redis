@@ -8,12 +8,41 @@ from pathlib import Path
 from ttl_engine import TTLEngine
 
 
-CLI = (sys.executable, '-B', '-u', str(Path(__file__).resolve().parents[1] / 'main.py'))
+CLI = (sys.executable, '-B', '-u', '-X', 'utf8', str(Path(__file__).resolve().parents[1] / 'main.py'))
 PROMPT = 'mini-redis> '
 TIMEOUT = 10
 
 
 class RuntimeTests(unittest.TestCase):
+    def test_cli_all_commands_share_state(self):
+        steps = (
+            ('CONFIG SET maxmemory 10', 'OK'),
+            ('SET a "한 글"', 'OK'),
+            ('SET b x', 'OK'),
+            ('EXPIRE b 3600', '(integer) 1'),
+            ('GET a', '"한 글"'),
+            ('SET c y', 'OK'),
+            ('TTL b', '(integer) -2'),
+            ('EXISTS b', '(integer) 0'),
+            ('DBSIZE', '(integer) 2'),
+            ('INFO memory', 'used_memory:10\nmaxmemory:10\nevicted_keys:1'),
+            ('DEL a', '(integer) 1'),
+            ('KEYS', '"c"'),
+            ('EXPIRE c 3600', '(integer) 1'),
+            ('SET c z', 'OK'),
+            ('TTL c', '(integer) -1'),
+            ('INFO memory', 'used_memory:2\nmaxmemory:10\nevicted_keys:1'),
+        )
+        commands = ''.join(f'{command}\n' for command, _ in steps) + 'quit\n'
+        expected = ''.join(f'{PROMPT}{output}\n' for _, output in steps) + PROMPT
+
+        result = subprocess.run(
+            CLI, input=commands, capture_output=True, text=True, encoding='utf-8', timeout=TIMEOUT
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stderr, '')
+        self.assertEqual(result.stdout, expected)
+
     def test_cli_prompt_and_termination(self):
         for terminator in ('exit', 'quit', ''):
             with self.subTest(terminator=terminator or 'EOF'):
