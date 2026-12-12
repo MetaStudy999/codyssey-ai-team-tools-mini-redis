@@ -1,8 +1,8 @@
-# B5-1 근거 수집 계획
+# B5-1 평가 근거
 
-이론 REFERENCE; 실제 증거 NOT_VERIFIED. 날짜·환경·커밋·코드 위치·명령·입력·기대/실제 출력·로그 경로 기록; 변경 영향 시 STALE.
+[실행 기록](../progress.md#시험-명령과-결과)에 환경·명령·실제 결과·커밋이 있다. E01~E05는 기능 PASS이며, E06~E17은 기술 근거와 설명 답변을 연결했다. 학습자 설명은 NOT_VERIFIED다.
 
-[공식 평가](criteria.md) · [추적표](traceability.md) · [평가 현장 안내](EVALUATION_GUIDE.md). 사전 설계 DRAFTED, 실제 시험 NOT_VERIFIED.
+[공식 평가](criteria.md) · [추적표](traceability.md) · [평가 현장 안내](EVALUATION_GUIDE.md).
 
 ## B5-1-E01
 
@@ -10,7 +10,7 @@
 
 **확보 대상:** 6개 명령 구현 위치·CLI 출력·키 개수 및 없는 키 시험
 
-**원문/시험:** B5-1-R05 / B5-1-T05. 실제 코드/증거 미확인.
+**원문/시험:** B5-1-R05 / B5-1-T05. [engine.py](../../engine.py) · [memory_engine.py](../../memory_engine.py) · [test_integration.py](../../tests/test_integration.py).
 
 ## B5-1-E02
 
@@ -18,7 +18,7 @@
 
 **확보 대상:** LRU 노드 순서·제거 코드·maxmemory 변경 및 키 목록
 
-**원문/시험:** B5-1-R06 / B5-1-T06. 실제 코드/증거 미확인.
+**원문/시험:** B5-1-R06 / B5-1-T06. [memory_engine.py](../../memory_engine.py) · [linked_list.py](../../linked_list.py) · [test_memory_engine.py](../../tests/test_memory_engine.py).
 
 ## B5-1-E03
 
@@ -26,7 +26,7 @@
 
 **확보 대상:** 메모리 계산 코드·INFO 출력·UTF-8 바이트 계산
 
-**원문/시험:** B5-1-R06 / B5-1-T06. 실제 코드/증거 미확인.
+**원문/시험:** B5-1-R06 / B5-1-T06. [memory_engine.py](../../memory_engine.py) · [test_memory_engine.py](../../tests/test_memory_engine.py).
 
 ## B5-1-E04
 
@@ -34,7 +34,7 @@
 
 **확보 대상:** 최소 힙·만료 처리 코드·시간별 TTL/GET 출력
 
-**원문/시험:** B5-1-R07 / B5-1-T07. 실제 코드/증거 미확인.
+**원문/시험:** B5-1-R07 / B5-1-T07. [ttl_engine.py](../../ttl_engine.py) · [engine.py](../../engine.py) · [test_ttl_engine.py](../../tests/test_ttl_engine.py).
 
 ## B5-1-E05
 
@@ -42,7 +42,7 @@
 
 **확보 대상:** 명령 파서·오류 분기·오류 문자열 및 이후 정상 명령
 
-**원문/시험:** B5-1-R01 / B5-1-T01; B5-1-R06 / B5-1-T06. 실제 코드/증거 미확인.
+**원문/시험:** B5-1-R01 / B5-1-T01; B5-1-R06 / B5-1-T06. [main.py](../../main.py) · [engine.py](../../engine.py) · [memory_engine.py](../../memory_engine.py) · [test_repl.py](../../tests/test_repl.py).
 
 ## B5-1-E06
 
@@ -50,7 +50,7 @@
 
 **확보 대상:** 노드 클래스 및 6개 메서드·연결 상태 시험
 
-**원문/시험:** B5-1-R02 / B5-1-T02. 실제 코드/증거 미확인.
+**원문/시험:** B5-1-R02 / B5-1-T02. [linked_list.py](../../linked_list.py) · [test_linked_list.py](../../tests/test_linked_list.py).
 
 ## B5-1-E07
 
@@ -58,7 +58,7 @@
 
 **확보 대상:** 해시 함수 코드·입력별 인덱스·분포
 
-**원문/시험:** B5-1-R03 / B5-1-T03. 실제 코드/증거 미확인.
+**원문/시험:** B5-1-R03 / B5-1-T03. [hash_map.py](../../hash_map.py) · [test_hash_map.py](../../tests/test_hash_map.py).
 
 ## B5-1-E08
 
@@ -66,7 +66,7 @@
 
 **확보 대상:** 충돌 처리 코드·같은 버킷 내 키별 값·삭제 결과
 
-**원문/시험:** B5-1-R03 / B5-1-T03. 실제 코드/증거 미확인.
+**원문/시험:** B5-1-R03 / B5-1-T03. [hash_map.py](../../hash_map.py) · [test_hash_map.py](../../tests/test_hash_map.py).
 
 ## B5-1-E09
 
@@ -74,7 +74,7 @@
 
 **확보 대상:** 확장 조건·재해싱 코드·이전/이후 용량·키 보존
 
-**원문/시험:** B5-1-R03 / B5-1-T03. 실제 코드/증거 미확인.
+**원문/시험:** B5-1-R03 / B5-1-T03. [hash_map.py](../../hash_map.py) · [test_hash_map.py](../../tests/test_hash_map.py).
 
 ## B5-1-E10
 
@@ -82,7 +82,7 @@
 
 **확보 대상:** 엔진·맵 엔트리와 리스트 노드 연결·LRU 순서
 
-**원문/시험:** B5-1-R02 / B5-1-T02; B5-1-R03 / B5-1-T03; B5-1-R06 / B5-1-T06. 실제 코드/증거 미확인.
+**원문/시험:** B5-1-R02 / B5-1-T02; B5-1-R03 / B5-1-T03; B5-1-R06 / B5-1-T06. [engine.py](../../engine.py) · [memory_engine.py](../../memory_engine.py) · [test_memory_engine.py](../../tests/test_memory_engine.py).
 
 ## B5-1-E11
 
@@ -90,7 +90,7 @@
 
 **확보 대상:** 참조 연결 코드·노드 이동 연산 수·충돌 시 분석
 
-**원문/시험:** B5-1-R02 / B5-1-T02; B5-1-R03 / B5-1-T03; B5-1-R06 / B5-1-T06. 실제 코드/증거 미확인.
+**원문/시험:** B5-1-R02 / B5-1-T02; B5-1-R03 / B5-1-T03; B5-1-R06 / B5-1-T06. [hash_map.py](../../hash_map.py) · [linked_list.py](../../linked_list.py) · [test_linked_list.py](../../tests/test_linked_list.py).
 
 ## B5-1-E12
 
@@ -98,7 +98,7 @@
 
 **확보 대상:** 힙 push/pop/peek·만료 스케줄·지연 삭제 검증
 
-**원문/시험:** B5-1-R04 / B5-1-T04; B5-1-R07 / B5-1-T07. 실제 코드/증거 미확인.
+**원문/시험:** B5-1-R04 / B5-1-T04; B5-1-R07 / B5-1-T07. [min_heap.py](../../min_heap.py) · [engine.py](../../engine.py) · [ttl_engine.py](../../ttl_engine.py) · [test_min_heap.py](../../tests/test_min_heap.py).
 
 ## B5-1-E13
 
@@ -106,7 +106,7 @@
 
 **확보 대상:** 저장·메모리 갱신·LRU 제거 코드와 INFO 전후 수치
 
-**원문/시험:** B5-1-R05 / B5-1-T05; B5-1-R06 / B5-1-T06. 실제 코드/증거 미확인.
+**원문/시험:** B5-1-R05 / B5-1-T05; B5-1-R06 / B5-1-T06. [memory_engine.py](../../memory_engine.py) · [test_memory_engine.py](../../tests/test_memory_engine.py).
 
 ## B5-1-E14
 
@@ -114,7 +114,7 @@
 
 **확보 대상:** GET 분기·TTL 삭제·LRU 순서 및 메모리 갱신
 
-**원문/시험:** B5-1-R05 / B5-1-T05; B5-1-R07 / B5-1-T07. 실제 코드/증거 미확인.
+**원문/시험:** B5-1-R05 / B5-1-T05; B5-1-R07 / B5-1-T07. [engine.py](../../engine.py) · [memory_engine.py](../../memory_engine.py) · [test_ttl_engine.py](../../tests/test_ttl_engine.py).
 
 ## B5-1-E15
 
@@ -122,7 +122,7 @@
 
 **확보 대상:** LRU 실제 설계와 LFU 제안 비교표
 
-**원문/시험:** B5-1-R02 / B5-1-T02; B5-1-R03 / B5-1-T03; B5-1-R06 / B5-1-T06. 실제 코드/증거 미확인.
+**원문/시험:** B5-1-R02 / B5-1-T02; B5-1-R03 / B5-1-T03; B5-1-R06 / B5-1-T06. [hash_map.py](../../hash_map.py) · [linked_list.py](../../linked_list.py) · [LFU 설계 답변](answers.md#b5-1-e15).
 
 ## B5-1-E16
 
@@ -130,7 +130,7 @@
 
 **확보 대상:** 입력 크기·충돌률·조회/삽입/만료 시간 및 메모리 측정
 
-**원문/시험:** B5-1-R02 / B5-1-T02; B5-1-R03 / B5-1-T03; B5-1-R04 / B5-1-T04; B5-1-R06 / B5-1-T06; B5-1-R07 / B5-1-T07. 실제 코드/증거 미확인.
+**원문/시험:** B5-1-R02 / B5-1-T02; B5-1-R03 / B5-1-T03; B5-1-R04 / B5-1-T04; B5-1-R06 / B5-1-T06; B5-1-R07 / B5-1-T07. [hash_map.py](../../hash_map.py) · [engine.py](../../engine.py) · [실제 측정](../progress.md#1만10만-건-측정).
 
 ## B5-1-E17
 
@@ -138,4 +138,4 @@
 
 **확보 대상:** 공식 UTF-8 계산과 제안 오버헤드 모델 비교
 
-**원문/시험:** B5-1-R06 / B5-1-T06. 실제 코드/증거 미확인.
+**원문/시험:** B5-1-R06 / B5-1-T06. [memory_engine.py](../../memory_engine.py) · [실제 측정](../progress.md#1만10만-건-측정).

@@ -2,11 +2,11 @@
 
 공식 ID로 검색하여 핵심 답변 → 기술 설명 → 근거 → 재현 → 심화 순으로 확인한다. 실제 근거 없는 항목은 미검증이라고 답한다.
 
-[공식 평가](criteria.md) · [추적표](traceability.md) · [평가 현장 안내](EVALUATION_GUIDE.md). 사전 설계 DRAFTED, 실제 시험 NOT_VERIFIED.
+[공식 평가](criteria.md) · [추적표](traceability.md) · [실행 기록](../progress.md#시험-명령과-결과).
 
 ## 사전 점검
 
-Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 세션과 가상 데이터를 사용한다. dict/set/collections 금지 범위는 원문 기준으로 점검한다. 현재 실행 코드 미확인.
+Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 세션과 가상 데이터를 사용한다. dict/set/collections 금지 범위는 원문 기준으로 점검한다. 저장소 루트에서 `python3 -B main.py`로 실행한다.
 코드/증거 검색 10초, 재현 시작 30초는 자체 훈련 목표이다. TTL 대기 및 성능 측정은 별도 시간 관리. 실패 시 입력과 로그 보존, 새 세션으로 복구한다. 실제 확보한 대체 캡처만 사용한다.
 
 [체크리스트](checklist.md) · [모의 평가](rehearsal.md)
@@ -21,7 +21,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e01) · [explanations](explanations.md#b5-1-e01) · [evidence](evidence.md#b5-1-e01) · [reproduction](reproduction.md#b5-1-e01) · [expert-qa](expert-qa.md#b5-1-e01)
 
-**상태:** DRAFTED / NOT_VERIFIED.
+**상태:** 기능 시험 PASS. 학습자 재현 NOT_VERIFIED.
 
 ## B5-1-E02
 
@@ -33,7 +33,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e02) · [explanations](explanations.md#b5-1-e02) · [evidence](evidence.md#b5-1-e02) · [reproduction](reproduction.md#b5-1-e02) · [expert-qa](expert-qa.md#b5-1-e02)
 
-**상태:** DRAFTED / NOT_VERIFIED.
+**상태:** 기능 시험 PASS. 학습자 재현 NOT_VERIFIED.
 
 ## B5-1-E03
 
@@ -45,7 +45,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e03) · [explanations](explanations.md#b5-1-e03) · [evidence](evidence.md#b5-1-e03) · [reproduction](reproduction.md#b5-1-e03) · [expert-qa](expert-qa.md#b5-1-e03)
 
-**상태:** DRAFTED / NOT_VERIFIED.
+**상태:** 기능 시험 PASS. 학습자 재현 NOT_VERIFIED.
 
 ## B5-1-E04
 
@@ -57,7 +57,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e04) · [explanations](explanations.md#b5-1-e04) · [evidence](evidence.md#b5-1-e04) · [reproduction](reproduction.md#b5-1-e04) · [expert-qa](expert-qa.md#b5-1-e04)
 
-**상태:** DRAFTED / NOT_VERIFIED.
+**상태:** 기능 시험 PASS. 학습자 재현 NOT_VERIFIED.
 
 ## B5-1-E05
 
@@ -69,7 +69,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e05) · [explanations](explanations.md#b5-1-e05) · [evidence](evidence.md#b5-1-e05) · [reproduction](reproduction.md#b5-1-e05) · [expert-qa](expert-qa.md#b5-1-e05)
 
-**상태:** DRAFTED / NOT_VERIFIED.
+**상태:** 기능 시험 PASS. 학습자 재현 NOT_VERIFIED.
 
 ## B5-1-E06
 
@@ -81,7 +81,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e06) · [explanations](explanations.md#b5-1-e06) · [evidence](evidence.md#b5-1-e06) · [reproduction](reproduction.md#b5-1-e06) · [expert-qa](expert-qa.md#b5-1-e06)
 
-**상태:** DRAFTED / NOT_VERIFIED.
+**상태:** 기술 근거 연결. 학습자 직접 설명 NOT_VERIFIED.
 
 ## B5-1-E07
 
@@ -93,7 +93,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e07) · [explanations](explanations.md#b5-1-e07) · [evidence](evidence.md#b5-1-e07) · [reproduction](reproduction.md#b5-1-e07) · [expert-qa](expert-qa.md#b5-1-e07)
 
-**상태:** DRAFTED / NOT_VERIFIED.
+**상태:** 기술 근거 연결. 학습자 직접 설명 NOT_VERIFIED.
 
 ## B5-1-E08
 
@@ -105,7 +105,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e08) · [explanations](explanations.md#b5-1-e08) · [evidence](evidence.md#b5-1-e08) · [reproduction](reproduction.md#b5-1-e08) · [expert-qa](expert-qa.md#b5-1-e08)
 
-**상태:** DRAFTED / NOT_VERIFIED.
+**상태:** 기술 근거 연결. 학습자 직접 설명 NOT_VERIFIED.
 
 ## B5-1-E09
 
@@ -117,7 +117,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e09) · [explanations](explanations.md#b5-1-e09) · [evidence](evidence.md#b5-1-e09) · [reproduction](reproduction.md#b5-1-e09) · [expert-qa](expert-qa.md#b5-1-e09)
 
-**상태:** DRAFTED / NOT_VERIFIED.
+**상태:** 기술 근거 연결. 학습자 직접 설명 NOT_VERIFIED.
 
 ## B5-1-E10
 
@@ -129,7 +129,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e10) · [explanations](explanations.md#b5-1-e10) · [evidence](evidence.md#b5-1-e10) · [reproduction](reproduction.md#b5-1-e10) · [expert-qa](expert-qa.md#b5-1-e10)
 
-**상태:** DRAFTED / NOT_VERIFIED.
+**상태:** 기술 근거 연결. 학습자 직접 설명 NOT_VERIFIED.
 
 ## B5-1-E11
 
@@ -141,7 +141,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e11) · [explanations](explanations.md#b5-1-e11) · [evidence](evidence.md#b5-1-e11) · [reproduction](reproduction.md#b5-1-e11) · [expert-qa](expert-qa.md#b5-1-e11)
 
-**상태:** DRAFTED / NOT_VERIFIED.
+**상태:** 기술 근거 연결. 학습자 직접 설명 NOT_VERIFIED.
 
 ## B5-1-E12
 
@@ -153,7 +153,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e12) · [explanations](explanations.md#b5-1-e12) · [evidence](evidence.md#b5-1-e12) · [reproduction](reproduction.md#b5-1-e12) · [expert-qa](expert-qa.md#b5-1-e12)
 
-**상태:** DRAFTED / NOT_VERIFIED.
+**상태:** 기술 근거 연결. 학습자 직접 설명 NOT_VERIFIED.
 
 ## B5-1-E13
 
@@ -165,7 +165,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e13) · [explanations](explanations.md#b5-1-e13) · [evidence](evidence.md#b5-1-e13) · [reproduction](reproduction.md#b5-1-e13) · [expert-qa](expert-qa.md#b5-1-e13)
 
-**상태:** DRAFTED / NOT_VERIFIED.
+**상태:** 기술 근거 연결. 학습자 직접 설명 NOT_VERIFIED.
 
 ## B5-1-E14
 
@@ -177,7 +177,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e14) · [explanations](explanations.md#b5-1-e14) · [evidence](evidence.md#b5-1-e14) · [reproduction](reproduction.md#b5-1-e14) · [expert-qa](expert-qa.md#b5-1-e14)
 
-**상태:** DRAFTED / NOT_VERIFIED.
+**상태:** 기술 근거 연결. 학습자 직접 설명 NOT_VERIFIED.
 
 ## B5-1-E15
 
@@ -189,7 +189,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e15) · [explanations](explanations.md#b5-1-e15) · [evidence](evidence.md#b5-1-e15) · [reproduction](reproduction.md#b5-1-e15) · [expert-qa](expert-qa.md#b5-1-e15)
 
-**상태:** DRAFTED / NOT_VERIFIED.
+**상태:** 기술 근거 연결. 학습자 직접 설명 NOT_VERIFIED.
 
 ## B5-1-E16
 
@@ -201,7 +201,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e16) · [explanations](explanations.md#b5-1-e16) · [evidence](evidence.md#b5-1-e16) · [reproduction](reproduction.md#b5-1-e16) · [expert-qa](expert-qa.md#b5-1-e16)
 
-**상태:** DRAFTED / NOT_VERIFIED.
+**상태:** 기술 근거 연결. 학습자 직접 설명 NOT_VERIFIED.
 
 ## B5-1-E17
 
@@ -213,4 +213,4 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e17) · [explanations](explanations.md#b5-1-e17) · [evidence](evidence.md#b5-1-e17) · [reproduction](reproduction.md#b5-1-e17) · [expert-qa](expert-qa.md#b5-1-e17)
 
-**상태:** DRAFTED / NOT_VERIFIED.
+**상태:** 기술 근거 연결. 학습자 직접 설명 NOT_VERIFIED.
