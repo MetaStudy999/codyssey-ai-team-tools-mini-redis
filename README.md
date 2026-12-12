@@ -202,9 +202,10 @@ python3 -B -m unittest discover -s tests -v
 실제 Redis 전체를 복제하지 않는다. 해시맵 평균 복잡도와 최악 충돌을 구분하고 LFU·오버헤드·대규모 성능은 평가 질문 및 확장 제안으로 설명한다.
 
 ## 19. 발표 및 포트폴리오
-자료구조 및 성능 설계 역량: 직접 구현 코드, 경계 테스트, 자료 크기별 측정 결과와 구현 한계를 확보한 뒤 소개한다.
 
-발표 슬라이드·대본 및 실제 리허설은 미작성. 심화 질문 초안은 평가 안내에 연결했다. 공개 시 실제 개인 기여·AI 협업·검증 증거 및 교육 자료 재배포 권한을 구분해 기록한다.
+[발표 슬라이드](docs/presentation/slides.md) · [발표 대본](docs/presentation/script.md) · [CLI 시연 절차](docs/presentation/demo.md) · [포트폴리오](docs/presentation/portfolio.md)
+
+학습자 직접 발표와 리허설은 확인 대기 상태다. [모의 평가 질문](docs/evaluation/rehearsal.md) · [직접 수행 체크리스트](docs/evaluation/checklist.md)
 
 ## 20. 개발 이력 및 참고 자료
 작업별 커밋과 검증 기록은 [진행 기록](docs/progress.md#mission-dev-20261212-01)에서 확인할 수 있다.

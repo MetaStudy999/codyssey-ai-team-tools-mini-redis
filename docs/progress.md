@@ -13,8 +13,8 @@
 | 06 장별 실습 및 개발 | DONE | 12장 실습 기반의 실행본과 제품 시험을 작업 브랜치에 커밋 |
 | 07 실제 검증 및 근거 확보 | DONE | Linux에서 Python 3.8.20, 3.12.3 각각 67/67 PASS. 필수 요구사항 8/8 확인 |
 | 08 평가 대응 자료 최종 완성 | 기술 자료 DONE | 17/17 근거 연결. 기능형 5/5 PASS, 10만 건 측정 보완, 설명형 12개 학습자 검증 NOT_VERIFIED |
-| 09 발표 및 포트폴리오 제작 | TODO | 미작성 |
-| 10 독립 모의 평가 및 최종 인수 | TODO | 사용자 수행 미실시 |
+| 09 발표 및 포트폴리오 제작 | DONE | [슬라이드](presentation/slides.md)·[대본](presentation/script.md)·[시연](presentation/demo.md)·[포트폴리오](presentation/portfolio.md) 작성 및 Markdown 검증 |
+| 10 독립 모의 평가 및 최종 인수 | NOT_VERIFIED | [모의 질문](evaluation/rehearsal.md)·[체크리스트](evaluation/checklist.md) 준비. 학습자 직접 수행·공식 인수 미확인 |
 
 ## 문서 표준화
 초기 표준화 6종 반영 후 사용자 요청에 따라 AGENTS/README_TEMPLATE/README/mission-profile/progress 5종 갱신. 추적표·공식 원문·백업 유지. 실제 구현·실습·배포는 범위 밖. 다음 작업은 승인된 장 또는 요청 범위만 수행한다.
@@ -242,3 +242,27 @@ E01~E17은 기존 `B5-1-` 접두사의 ID다. 설명형 항목의 열에는 기�
 | E17 | 빈 엔진과 채운 엔진의 최대 RSS 및 공식 논리 바이트 비교 |
 
 필수 요구사항은 R01~R08 모두 PASS다. 남은 필수 구현은 없다. 사용자 환경에서의 직접 재현·설명, 공식 평가 인수와 개인 기여 증빙은 NOT_VERIFIED다.
+
+## MISSION-FINAL-PREP-20261212-03
+
+2026-12-12 KST. 기존 브랜치 `mission-dev-20261212-01`에서 직전 검증 커밋 `db2127085bfd728fcc537878f3ac8354bb86ea3d`를 기준으로 계속 작업했다. 작업 시작 시 추적 파일의 변경은 없었으며 기존 `.venv/`는 미추적 상태였다. 범위는 B5-1의 12장과 기존 평가 ID 17개다.
+
+| 단계 | 상태 | 이번에 반영한 근거 |
+|---|---|---|
+| 08 기술 평가 자료 | DONE | 17개 카드에 제품 코드 위치, 답변, 설명, 기존 증거 및 문항별 재현 명령을 연결했다. [평가 현장 안내](evaluation/EVALUATION_GUIDE.md) · [문항별 재현](evaluation/reproduction.md) |
+| 09 발표·포트폴리오 자료 | DONE | 정해진 10개 항목 순서, 9분 대본, 명령 10종 시연과 기존 실측 로그의 대체 화면을 마련했다. [슬라이드](presentation/slides.md) · [대본](presentation/script.md) · [시연](presentation/demo.md) · [포트폴리오](presentation/portfolio.md) |
+| 10 학습자 직접 수행 및 인수 | NOT_VERIFIED | 기존 문항 17개의 모의 질문과 수행 기록, 17개 미체크 문항을 준비했다. [모의 평가](evaluation/rehearsal.md) · [직접 수행 체크리스트](evaluation/checklist.md) |
+
+### 검증 상태와 변경 파일
+
+| 검증 | 결과 | 근거 |
+|---|---|---|
+| 기존 제품 시험 `python3 -B -m unittest discover -s tests -v` | Python 3.8.20과 3.12.3 각각 67 PASS / 0 FAIL, 필수 8/8 PASS, 기능형 평가 5/5 PASS | [직전 실행 명령·환경·결과](#단계-07-시험과-측정). 이번 작업에서는 제품 시험을 재실행하지 않았다. |
+| 기존 10만 건 `PYTHONPATH=. python3 -B tests/measure_engine.py 100000` | 0.905087초, 정리 후 키·힙·논리 메모리 0 | [실측 기록](#10만-건-충돌-분포와-만료-처리). 기존 관측값을 인용했다. |
+| 문서 정적 대조 `python3 -B -` | PASS · 고정 발표 순서 10개, 평가 원문·ID 17개, 미체크 문항 17개, 실제 CLI 시험 원본과 시연 16줄·명령 10종의 일치 및 상대 링크 확인 | [발표 자료](presentation/slides.md) · [CLI 시험 입력](../tests/test_runtime.py) · [공식 평가 원문](evaluation/criteria.md) |
+| 문서 변환 `pandoc --from=gfm --to=html` 및 `git diff --check` | PASS · 자료와 평가 문서를 임시 HTML로 변환하고 Markdown 제목·링크·변경 공백을 확인했다 | 발표 문서 4개, 평가 문서 4개, README 및 이 진행 기록 |
+| 학습자 직접 발표·재현·설명 및 공식 평가 | NOT_VERIFIED | 학습자 수행 기록과 공식 평가 결과가 필요하다. |
+
+변경 파일은 발표 문서 4개(`slides.md`, `script.md`, `demo.md`, `portfolio.md`), 평가 문서 4개(`EVALUATION_GUIDE.md`, `reproduction.md`, `rehearsal.md`, `checklist.md`), `README.md` 및 `docs/progress.md`다.
+
+학습자 확인에 필요한 조치는 [체크리스트](evaluation/checklist.md)에 따라 직접 모의 발표·재현을 한 차례 수행하고 입력·출력과 답변을 기록하는 것이다. 사용자는 공개 GitHub 저장소의 기존 작업 브랜치에 이번 문서들을 푸시하는 데 동의했다.
