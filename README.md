@@ -4,7 +4,7 @@
 
 > 필수 명령 10종을 실행할 수 있다. 시험 결과와 학습자 검증 상태는 [진행 기록](docs/progress.md#mission-dev-20261212-01)에 있다.
 
-**대상별 바로가기:** [통합 설계](docs/design/README.md) · [AI 평가·전문가](docs/evaluation/EVALUATION_GUIDE.md) · [입문자](#13-장별-따라하기) · [개발자](#12-빠른-시작) · [발표·포트폴리오](#19-발표-및-포트폴리오) · [AI 운영 지침](AGENTS.md)
+**대상별 바로가기:** [통합 설계](docs/design/README.md) · [코드 읽기](docs/design/code-reading-guide.md) · [최신 검증](docs/evidence/evaluation-readiness.md) · [AI 평가·전문가](docs/evaluation/EVALUATION_GUIDE.md) · [입문자](#13-장별-따라하기) · [개발자](#12-빠른-시작) · [발표·포트폴리오](#19-발표-및-포트폴리오) · [AI 운영 지침](AGENTS.md)
 
 ## 01. 프로젝트 소개
 정보를 엄청 빠르게 찾아주는 작은 저장소 만들기 — 해시맵·이중 연결 리스트·최소 힙을 직접 구현해 메모리 기반 키-값 저장소의 원리를 학습한다.

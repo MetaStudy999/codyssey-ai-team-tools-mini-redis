@@ -1,0 +1,47 @@
+mini-redis> CONFIG SET maxmemory 10
+OK
+mini-redis> SET a "한 글"
+OK
+mini-redis> SET b x
+OK
+mini-redis> EXPIRE b 3600
+(integer) 1
+mini-redis> GET a
+"한 글"
+mini-redis> SET c y
+OK
+mini-redis> TTL b
+(integer) -2
+mini-redis> EXISTS b
+(integer) 0
+mini-redis> DBSIZE
+(integer) 2
+mini-redis> INFO memory
+used_memory:10
+maxmemory:10
+evicted_keys:1
+mini-redis> DEL a
+(integer) 1
+mini-redis> KEYS
+"c"
+mini-redis> EXPIRE c 3600
+(integer) 1
+mini-redis> SET c z
+OK
+mini-redis> TTL c
+(integer) -1
+mini-redis> INFO memory
+used_memory:2
+maxmemory:10
+evicted_keys:1
+mini-redis> EXPIRE c 1
+(integer) 1
+mini-redis> GET c
+(nil)
+mini-redis> TTL c
+(integer) -2
+mini-redis> INFO memory
+used_memory:0
+maxmemory:10
+evicted_keys:1
+mini-redis> quit

@@ -35,12 +35,14 @@ class MemoryEngine(Engine):
         """만료 정리, 단일 항목 한도 확인, 저장, 자동 제거 순서로 진행한다."""
         self._purge()
         size = self.entry_bytes(key, value)
+        # 단일 항목이 한도보다 크면 기존 값/TTL을 바꾸기 전에 거부한다.
         if self.maxmemory and size > self.maxmemory:
             return "(error) OOM command not allowed when used_memory > 'maxmemory'"
         entry = self.data.get(key)
         if entry is None:
             self.data.put(key, CacheEntry(value, self.lru.insert_front(key)))
         else:
+            # 덮어쓰기는 이전 크기를 차감하고 만료 시각을 초기화한다.
             self.used_memory -= self.entry_bytes(key, entry.value)
             entry.value, entry.expires = value, None
             self.lru.move_to_front(entry.node)

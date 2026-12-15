@@ -8,20 +8,21 @@
 - 최소 힙으로 가장 이른 만료를 찾는다. 덮어쓰기와 삭제가 남긴 예전 힙 항목은 현재 기한을 확인해 무효 항목으로 처리한다.
 - 큰 TTL 값에서 재현된 정밀도 손실을 정수 나노초 계산으로 해결했다.
 
-[제품 코드 기준 커밋](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/commit/9008e4b4fb5374603799c572afdbc17dbc8cce7e) · [CLI 실행 방법](demo.md#시연-시작)
+[정식 구조 개선 병합 커밋](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/commit/0161da4ce6a1802c2c98c9c85b7df4b7e9fa4bde) · [CLI 실행 방법](demo.md#시연-시작)
 
 ## 검증 결과
 
 | 확인한 것 | 결과 |
 |---|---|
 | 필수 범위 | 요구사항 8/8 PASS, 문자열·메모리·만료 명령 10종 |
-| 제품 시험 | Ubuntu의 Python 3.8.20과 3.12.3에서 각각 67/67 PASS |
-| 10만 건 입력 | 최장 해시 체인 3. 같은 기한에 만료된 10만 건의 후속 명령은 약 0.905초, 정리 후 키·힙·논리 메모리 0 |
+| 제품 시험 | GitHub Actions Python 3.8 및 3.12 각각 72/72 PASS |
+| 10만 건 입력(3회 평균) | SET 1.085초 · GET 0.703초 · TTL 정리 0.697초, 정리 후 키·힙·논리 메모리 0 |
+| 코드 실행 줄 비율 | 383/391 (97.95%), 제품 소스 자체 측정, 분기·subprocess 제외 |
 | 기능 및 설명 근거 | 기능형 5/5 PASS, 평가 ID 17개에 근거 연결 |
 
 10만 건의 시간과 체인 길이는 특정 입력의 관측값이다. 만료 시점을 맞추는 데 가상 시계를 썼고 정리 시간은 실제 경과 시간으로 쟀다. 충돌 집중과 동시 만료는 각각 조회와 후속 명령의 지연 요인이다.
 
-[시험 명령과 수치](../progress.md#단계-07-시험과-측정) · [후속 검증 커밋](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/commit/db2127085bfd728fcc537878f3ac8354bb86ea3d)
+[최신 시험·반복 측정](../evidence/evaluation-readiness.md) · [이전 시험 이력](../progress.md#단계-07-시험과-측정) · [실제 실행 화면](../../assets/screenshots/cli-functional.png)
 
 ## 수행 범위와 기여 근거
 

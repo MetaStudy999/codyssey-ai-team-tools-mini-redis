@@ -5,12 +5,15 @@ class MinHeap:
         self._size = 0
 
     def size(self):
+        """실제 저장된 힙 원소 수를 반환한다(배열 용량과 다르다)."""
         return self._size
 
     def peek(self):
+        """가장 작은 만료 쌍을 삭제 없이 읽고, 비어 있으면 None을 반환한다."""
         return self._items[0] if self._size else None
 
     def push(self, item):
+        """(만료 시각, 키)를 삽입하고 필요하면 배열을 2배 확장한다."""
         if self._size == len(self._items):
             larger = [None] * (2 * len(self._items))
             for i in range(self._size):
@@ -22,6 +25,7 @@ class MinHeap:
         self._heapify_up(i)
 
     def pop(self):
+        """최솟값을 꺼내고 힙 순서를 복원한다. 비어 있으면 None이다."""
         if not self._size:
             return None
         result = self._items[0]

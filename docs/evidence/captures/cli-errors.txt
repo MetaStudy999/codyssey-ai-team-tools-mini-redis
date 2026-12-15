@@ -1,0 +1,13 @@
+mini-redis> HELLO
+(error) ERR unknown command 'HELLO'
+mini-redis> GET
+(error) ERR wrong number of arguments for 'GET' command
+mini-redis> CONFIG SET maxmemory abc
+(error) ERR value is not an integer or out of range
+mini-redis> CONFIG SET maxmemory 1
+OK
+mini-redis> SET aa x
+(error) OOM command not allowed when used_memory > 'maxmemory'
+mini-redis> DBSIZE
+(integer) 0
+mini-redis> quit

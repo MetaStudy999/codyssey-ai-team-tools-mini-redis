@@ -18,6 +18,7 @@ class DoublyLinkedList:
         self.size = 0
 
     def _attach_front(self, node):
+        """분리된 노드를 머리에 연결한다. 노드 개수는 호출자가 관리한다."""
         node.prev, node.next = None, self.head
         if self.head is None:
             self.tail = node
@@ -26,6 +27,7 @@ class DoublyLinkedList:
         self.head = node
 
     def _detach(self, node):
+        """이전·다음 노드 연결을 복구하며 대상 노드를 분리한다."""
         if node.prev is None:
             self.head = node.next
         else:
@@ -37,11 +39,12 @@ class DoublyLinkedList:
         node.prev = node.next = None
 
     def _require_owned(self, node):
+        """다른 리스트나 이미 삭제된 노드의 변경을 거부한다."""
         if not isinstance(node, ListNode) or node._owner is not self:
             raise ValueError('node does not belong to this list')
 
     def insert_front(self, data):
-        """Insert data at the head and return its node reference."""
+        """입력 데이터를 머리에 연결하고 생성한 노드 참조를 반환한다."""
         node = ListNode(data)
         self._attach_front(node)
         node._owner = self
@@ -49,7 +52,7 @@ class DoublyLinkedList:
         return node
 
     def insert_back(self, data):
-        """Insert data at the tail and return its node reference."""
+        """입력 데이터를 꼬리에 연결하고 생성한 노드 참조를 반환한다."""
         node = ListNode(data)
         node.prev = self.tail
         if self.tail is None:
@@ -62,15 +65,15 @@ class DoublyLinkedList:
         return node
 
     def remove_front(self):
-        """Return removed data, or None when empty."""
+        """제거한 데이터 또는 비어 있으면 None을 반환한다."""
         return None if self.head is None else self.remove_node(self.head)
 
     def remove_back(self):
-        """Return removed data, or None when empty."""
+        """제거한 데이터 또는 비어 있으면 None을 반환한다."""
         return None if self.tail is None else self.remove_node(self.tail)
 
     def remove_node(self, node):
-        """Remove a known owned node in O(1); reject foreign/stale nodes."""
+        """소유 노드 참조로 O(1) 삭제 후 데이터를 반환한다. 잘못된 노드는 거부한다."""
         self._require_owned(node)
         self._detach(node)
         node._owner = None
@@ -78,7 +81,7 @@ class DoublyLinkedList:
         return node.data
 
     def move_to_front(self, node):
-        """Move an existing owned node without changing size or identity."""
+        """노드 수와 객체 참조를 유지하면서 머리로 이동하고 해당 노드를 반환한다."""
         self._require_owned(node)
         if node is not self.head:
             self._detach(node)

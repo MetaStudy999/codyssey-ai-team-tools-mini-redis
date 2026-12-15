@@ -1,0 +1,82 @@
+{
+  "python": "3.12.16",
+  "tests": 72,
+  "covered": 383,
+  "executable": 391,
+  "percentage": 97.95,
+  "files": [
+    {
+      "path": "src/__init__.py",
+      "covered": 1,
+      "executable": 1,
+      "uncovered": []
+    },
+    {
+      "path": "src/cli.py",
+      "covered": 14,
+      "executable": 15,
+      "uncovered": [
+        20
+      ]
+    },
+    {
+      "path": "src/core/__init__.py",
+      "covered": 1,
+      "executable": 1,
+      "uncovered": []
+    },
+    {
+      "path": "src/core/engine.py",
+      "covered": 87,
+      "executable": 91,
+      "uncovered": [
+        45,
+        67,
+        108,
+        109
+      ]
+    },
+    {
+      "path": "src/core/memory_engine.py",
+      "covered": 57,
+      "executable": 59,
+      "uncovered": [
+        21,
+        73
+      ]
+    },
+    {
+      "path": "src/core/ttl_engine.py",
+      "covered": 38,
+      "executable": 38,
+      "uncovered": []
+    },
+    {
+      "path": "src/structures/__init__.py",
+      "covered": 1,
+      "executable": 1,
+      "uncovered": []
+    },
+    {
+      "path": "src/structures/hash_map.py",
+      "covered": 76,
+      "executable": 77,
+      "uncovered": [
+        16
+      ]
+    },
+    {
+      "path": "src/structures/linked_list.py",
+      "covered": 61,
+      "executable": 61,
+      "uncovered": []
+    },
+    {
+      "path": "src/structures/min_heap.py",
+      "covered": 47,
+      "executable": 47,
+      "uncovered": []
+    }
+  ],
+  "scope": "src/ only; in-process line events; subprocess and branch coverage excluded"
+}

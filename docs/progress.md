@@ -286,3 +286,13 @@ E01~E17은 기존 `B5-1-` 접두사의 ID다. 설명형 항목의 열에는 기�
 
 [통합 설계 표준](design/README.md) · [신규 검증 근거](evidence/verification.md) · [기존 공식 평가 원문](evaluation/criteria.md).
 구조 개선은 데이터의 영속 저장이나 외부 서비스 배포를 추가하지 않는다. 사용자 직접 재현·공식 평가·발표 숙달은 이전과 동일하게 NOT_VERIFIED이다.
+
+## 평가 준비 보완 — 2026-12-16 KST
+
+KP01~KP10의 [PR #2](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/pull/2)는 main에 병합되었고 [병합 커밋 0161da4](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/commit/0161da4ce6a1802c2c98c9c85b7df4b7e9fa4bde)의 원격 시험도 통과했다. 위 이력의 병합 대기 표현은 당시 상태이다.
+
+이번 보완은 평가 수치 최신화, 실제 CLI PTY 입출력 캡처/시각화, 설명 주석 및 코드 읽기 지도 보강, 명령 그룹의 도식화, 반복 성능 실험, TTL 힙 누적 분석, 제품 줄 커버리지 자체 측정, 학습자 직접 수행 양식 추가이다. 기능 로직·공식 원문·12장 및 17개 공식 문항을 유지한다.
+
+[최신 평가 검증 기록](evidence/evaluation-readiness.md) · [실제 실행 기록 화면](../assets/screenshots/README.md) · [학습자 기록 양식](evaluation/learner-rehearsal-record.md).
+
+학습자 기여 및 직접 발표·공식 평가: NOT_VERIFIED. 단일 AI의 순차 검토이며 독립 평가 결과나 공식 합격 점수를 주장하지 않는다.

@@ -6,6 +6,7 @@
 |---|---|
 | [전체 구조](architecture.md) | 실행 진입점, 계층, 저장소 배치 |
 | [모듈 책임](module-design.md) | 파일과 함수별 역할 |
+| [코드 읽기 가이드](code-reading-guide.md) | 입문자 함수별 입력·출력·상태 변화 |
 | [클래스 관계](class-design.md) | 상속과 컴포넌트 관계 |
 | [데이터 모델](data-model.md) | 필드, 자료형, 생성·갱신·제거 |
 | [자료구조](data-structures.md) | 해시·리스트·힙의 역할과 관계 |

@@ -33,6 +33,7 @@ class Engine:
         self._clock = clock
 
     def _now_ns(self):
+        """단조 시계를 정수 나노초로 반환한다. 실습 시 주입한 시계를 이용한다."""
         if self._clock is None:
             return time.monotonic_ns()
         return int(self._clock() * NANOSECONDS_PER_SECOND)
@@ -92,6 +93,7 @@ class Engine:
         if len(args) != count:
             return "(error) ERR wrong number of arguments for '" + cmd + "' command"
         self._purge()
+        # 개수와 목록 명령은 만료 정리 후 개별 키 없이 처리한다.
         if cmd == 'DBSIZE':
             return f'(integer) {self.data.size()}'
         if cmd == 'KEYS':
@@ -106,6 +108,7 @@ class Engine:
                 entry.value, entry.expires = args[2], None
                 self.lru.move_to_front(entry.node)
             return 'OK'
+        # 살아 있는 키를 조회했을 때만 최근 사용 순서를 갱신한다.
         if cmd == 'GET':
             if entry is None:
                 return '(nil)'
