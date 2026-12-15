@@ -26,3 +26,73 @@ flowchart TD
 ```
 
 검증: [정합성 시험](../../tests/integration/test_invariants.py) · [기능 통합 시험](../../tests/integration/test_integration.py) · [실제 CLI](../../tests/runtime/test_runtime.py).
+
+## 명령 그룹별 눈으로 따라가는 흐름
+
+### 1. SET (저장), GET (조회), DEL (삭제)
+
+```mermaid
+flowchart TD
+    A[공통 입력 분석] --> B[만료 정리]
+    B --> C{명령 선택}
+    C -->|SET| S[문자열 UTF-8 크기 확인]
+    S --> O{단일 항목 한도 초과?}
+    O -->|예| E[OOM 오류]
+    O -->|아니오| W[새 값 저장 또는 덮어쓰기]
+    W --> L[TTL 초기화 및 LRU 머리 갱신]
+    L --> M[사용량 반영 후 필요시 꼬리 제거]
+    M --> OK[OK]
+    C -->|GET| G{해시에서 키 발견?}
+    G -->|아니오| N[nil 반환]
+    G -->|예| GM[LRU 머리 이동 후 값 반환]
+    C -->|DEL| D[공통 삭제 함수]
+    D --> R[존재 여부에 따라 1 또는 0]
+```
+
+### 2. EXISTS, DBSIZE, KEYS (읽기 전용 정보)
+
+```mermaid
+flowchart LR
+    P[만료 정리] --> X[EXISTS: 존재 확인]
+    P --> Z[DBSIZE: 키 개수]
+    P --> K[KEYS: 버킷과 체인 순회]
+    X --> A[정수 1 또는 0]
+    Z --> B[정수 키 개수]
+    K --> C[키 목록 또는 빈 배열]
+```
+
+### 3. CONFIG SET maxmemory, INFO memory (메모리 관리)
+
+```mermaid
+flowchart TD
+    A[입력 인자 확인] --> B{명령}
+    B -->|CONFIG| C[정수 유효성 검사 후 만료 정리]
+    C --> D[메모리 한도 설정]
+    D --> E{한도 초과?}
+    E -->|예| F[LRU 꼬리 삭제 및 제거 수 증가]
+    F --> E
+    E -->|아니오| G[OK]
+    B -->|INFO| H[만료 정리]
+    H --> I[사용량, 한도, 자동 제거 누적 수 출력]
+```
+
+### 4. EXPIRE, TTL (유효기간)
+
+```mermaid
+flowchart TD
+    A[인자 확인 및 만료 정리] --> B{명령}
+    B -->|EXPIRE| C{키 존재?}
+    C -->|아니오| D[정수 0]
+    C -->|예| E{초가 0 이하?}
+    E -->|예| F[공통 삭제]
+    E -->|아니오| G[만료 시각 계산 및 최소 힙 등록]
+    F --> H[정수 1]
+    G --> H
+    B -->|TTL| I{존재?}
+    I -->|아니오| J[정수 -2]
+    I -->|예| K{기한 있음?}
+    K -->|아니오| L[정수 -1]
+    K -->|예| M[남은 초 올림 계산]
+```
+
+[실제 CLI 캡처](../evidence/evaluation-readiness.md) · [코드 읽기 가이드](code-reading-guide.md).

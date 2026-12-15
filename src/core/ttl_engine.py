@@ -34,6 +34,7 @@ class TTLEngine(MemoryEngine):
                 entry.expires = now + seconds * NANOSECONDS_PER_SECOND
                 self.heap.push((entry.expires, key))
             return '(integer) 1'
+        # -2: 존재하지 않는 키, -1: 존재하지만 유효기간이 없는 키.
         if entry is None:
             return '(integer) -2'
         if entry.expires is None:

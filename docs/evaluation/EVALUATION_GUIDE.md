@@ -1,5 +1,6 @@
 # B5-1 실전 평가 현장 안내
 
+[최신 72개 시험·실제 CLI·반복 성능·커버리지](../evidence/evaluation-readiness.md) · [학습자 직접 실습·발표 기록 양식](learner-rehearsal-record.md) · [코드 읽기 지도](../design/code-reading-guide.md)
 평가 추적 ID로 검색하여 핵심 답변 → 기술 설명 → 근거 → 재현 → 심화 순으로 확인한다. 실제 근거가 없는 항목은 미확인으로 기록한다.
 
 [공식 평가](criteria.md) · [추적표](traceability.md) · [실행 기록](../progress.md#시험-명령과-결과).
@@ -71,7 +72,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e04) · [explanations](explanations.md#b5-1-e04) · [evidence](evidence.md#b5-1-e04) · [reproduction](reproduction.md#b5-1-e04) · [expert-qa](expert-qa.md#b5-1-e04)
 
-**제품 근거** · `TTLEngine.execute`와 `Engine._purge`. [TTL 엔진](../../src/core/ttl_engine.py) · [만료 정리](../../src/core/engine.py)
+**제품 근거** · `TTLEngine._execute_args`와 `Engine._purge`. [TTL 엔진](../../src/core/ttl_engine.py) · [만료 정리](../../src/core/engine.py)
 
 [직접 수행 체크](checklist.md#b5-1-e04) · [모의 평가](rehearsal.md#b5-1-e04)
 
@@ -87,7 +88,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e05) · [explanations](explanations.md#b5-1-e05) · [evidence](evidence.md#b5-1-e05) · [reproduction](reproduction.md#b5-1-e05) · [expert-qa](expert-qa.md#b5-1-e05)
 
-**제품 근거** · 문자열 명령 인자와 알 수 없는 명령은 `Engine.execute`, OOM은 `MemoryEngine._set`에서 검사한다. [명령 처리](../../src/core/engine.py) · [메모리 엔진](../../src/core/memory_engine.py) · [TTL 엔진](../../src/core/ttl_engine.py)
+**제품 근거** · 문자열 명령 인자와 알 수 없는 명령은 `Engine._execute_args`, OOM은 `MemoryEngine._set`에서 검사한다. [명령 처리](../../src/core/engine.py) · [메모리 엔진](../../src/core/memory_engine.py) · [TTL 엔진](../../src/core/ttl_engine.py)
 
 [직접 수행 체크](checklist.md#b5-1-e05) · [모의 평가](rehearsal.md#b5-1-e05)
 

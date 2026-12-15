@@ -1,0 +1,37 @@
+{
+  "reschedules": 10000,
+  "observations": [
+    {
+      "step": "after_set",
+      "keys": 1,
+      "heap_records": 0,
+      "heap_slots": 4,
+      "logical_bytes": 8,
+      "evicted_keys": 0
+    },
+    {
+      "step": "after_reschedule",
+      "keys": 1,
+      "heap_records": 10000,
+      "heap_slots": 16384,
+      "logical_bytes": 8,
+      "evicted_keys": 0
+    },
+    {
+      "step": "after_old_deadlines",
+      "keys": 1,
+      "heap_records": 1,
+      "heap_slots": 16384,
+      "logical_bytes": 8,
+      "evicted_keys": 0
+    },
+    {
+      "step": "after_final_expiry",
+      "keys": 0,
+      "heap_records": 0,
+      "heap_slots": 16384,
+      "logical_bytes": 0,
+      "evicted_keys": 0
+    }
+  ]
+}

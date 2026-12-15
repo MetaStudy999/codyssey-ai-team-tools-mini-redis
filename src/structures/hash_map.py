@@ -11,6 +11,7 @@ Entry = HashEntry
 class HashMap:
     """충돌은 체이닝으로 해결하며 부하율 0.75를 초과하면 2배 확장한다."""
     def __init__(self, capacity=4):
+        """초기 버킷 수를 받고 빈 해시맵을 만든다. capacity는 양수이다."""
         if capacity < 1:
             raise ValueError('positive capacity required')
         self.buckets = [None] * capacity
@@ -24,9 +25,11 @@ class HashMap:
         return h
 
     def _index(self, key):
+        """문자열 키의 해시 값을 현재 버킷 수로 나눈 나머지를 반환한다."""
         return self._hash(key) % len(self.buckets)
 
     def _find(self, key):
+        """해당 버킷의 충돌 연결을 따라 키가 같은 엔트리 또는 None을 반환한다."""
         node = self.buckets[self._index(key)]
         while node is not None:
             if node.key == key:
@@ -35,6 +38,7 @@ class HashMap:
         return None
 
     def put(self, key, value):
+        """키가 있으면 값만 바꾸고, 없으면 새 엔트리를 연결한다(반환값 없음)."""
         node = self._find(key)
         if node is not None:
             node.value = value
@@ -59,13 +63,16 @@ class HashMap:
                 node = following
 
     def get(self, key):
+        """키의 저장 값 또는 존재하지 않을 때 None을 반환한다."""
         node = self._find(key)
         return None if node is None else node.value
 
     def contains(self, key):
+        """값이 None이어도 키의 존재 여부를 불리언으로 반환한다."""
         return self._find(key) is not None
 
     def remove(self, key):
+        """지정 키를 체인에서 분리한다. 삭제 성공 여부(True/False)를 반환한다."""
         index = self._index(key)
         node, prev = self.buckets[index], None
         while node is not None:
@@ -81,6 +88,7 @@ class HashMap:
         return False
 
     def keys(self):
+        """현재 버킷들을 순회하여 키 목록을 반환한다(정렬 순서 보장 없음)."""
         result = [None] * self.count
         i = 0
         for head in self.buckets:
@@ -92,4 +100,5 @@ class HashMap:
         return result
 
     def size(self):
+        """현재 저장한 키 개수를 정수로 반환한다."""
         return self.count

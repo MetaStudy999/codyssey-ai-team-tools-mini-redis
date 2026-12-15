@@ -128,7 +128,7 @@
 
 **공식 질의:** “데이터가 10만 건으로 늘어나면 현재 구조에서 병목이 될 수 있는 부분은 어디이며, 어떻게 개선할 수 있는가?”에 답변할 수 있는가?
 
-**재현** · Linux에서 `python3 -B -m benchmarks.measure_engine 100000`. 이전 SET/GET 시간과 비교할 때는 [기존 측정 기록](../progress.md#1만10만-건-측정)을 사용한다.
+**재현** · Linux에서 `python3 -B -m benchmarks.repeat_measurements --repeats 3 --sizes 100000`을 실행한다. [최신 반복 측정](../evidence/evaluation-readiness.md)과 비교하고 이전 수치는 과거 기록으로 구분한다.
 
 **확인** · 입력 10만 건의 체인 분포와 일괄 만료 시간을 기록한다. 정리 뒤 키 수·힙 크기·사용량·자동 제거 횟수는 0이다.
 
@@ -136,6 +136,6 @@
 
 **공식 질의:** “used_memory에 자료구조 오버헤드까지 포함하는 모델로 바꾸면 무엇이 달라지고, 공정한 비교/채점을 위해 어떤 보정이 필요할지” 설명할 수 있는가?
 
-**재현** · Linux에서 `python3 -B -m benchmarks.measure_engine 0`과 `python3 -B -m benchmarks.measure_engine 100000`을 각각 실행한다. E16의 10만 건 결과를 재사용할 수 있다.
+**재현** · Linux에서 `python3 -B -m benchmarks.repeat_measurements --repeats 3 --sizes 0 100000`을 실행한다. 이미 같은 조건으로 측정한 E16 수치는 재사용할 수 있다.
 
 **확인** · 10만 건의 논리 바이트 688,890과 두 프로세스의 최대 RSS를 별도로 기록한다. 환경, 입력 형식, 측정 시점과 기준선은 [실측 기록](../progress.md#10만-건-충돌-분포와-만료-처리)과 대조한다.

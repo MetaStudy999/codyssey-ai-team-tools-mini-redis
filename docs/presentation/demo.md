@@ -1,6 +1,6 @@
 # B5-1 CLI 시연 절차
 
-이 원고의 확인 값은 기존 제품 시험과 실행 기록을 기준으로 한다. 발표자가 직접 수행한 결과는 리허설 체크리스트에 기록한다. [발표 대본](script.md) · [시험 기록](../progress.md#단계-07-시험과-측정)
+이 원고의 확인 값은 최신 실제 제품 CLI 캡처와 시험을 기준으로 한다. [정상 실행 원본](../evidence/captures/cli-functional.txt) · [화면](../../assets/screenshots/cli-functional.png) · [오류 화면](../../assets/screenshots/cli-errors.png). 발표자가 직접 수행한 결과는 리허설 체크리스트에 기록한다. [발표 대본](script.md) · [시험 기록](../progress.md#단계-07-시험과-측정)
 
 ## 시연 시작
 

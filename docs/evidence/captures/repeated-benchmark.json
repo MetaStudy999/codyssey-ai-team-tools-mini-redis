@@ -1,0 +1,223 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux x86_64",
+  "repeats": 3,
+  "groups": [
+    {
+      "count": 0,
+      "samples": [
+        {
+          "stdout": "count=0 set_s=0.000000 get_s=0.000000\nkeys=0 buckets=4 occupied=0 entries_after_chain_heads=0 max_chain=0 logical_bytes=0 peak_rss_kib=11264\ndue=0 purge_s=0.000032 remaining=0 used_memory=0 evicted_keys=0",
+          "set_s": 0.0,
+          "get_s": 0.0,
+          "purge_s": 3.2e-05,
+          "peak_rss_kib": 11264,
+          "logical_bytes": 0,
+          "max_chain": 0
+        },
+        {
+          "stdout": "count=0 set_s=0.000001 get_s=0.000000\nkeys=0 buckets=4 occupied=0 entries_after_chain_heads=0 max_chain=0 logical_bytes=0 peak_rss_kib=11392\ndue=0 purge_s=0.000029 remaining=0 used_memory=0 evicted_keys=0",
+          "set_s": 1e-06,
+          "get_s": 0.0,
+          "purge_s": 2.9e-05,
+          "peak_rss_kib": 11392,
+          "logical_bytes": 0,
+          "max_chain": 0
+        },
+        {
+          "stdout": "count=0 set_s=0.000001 get_s=0.000000\nkeys=0 buckets=4 occupied=0 entries_after_chain_heads=0 max_chain=0 logical_bytes=0 peak_rss_kib=11392\ndue=0 purge_s=0.000032 remaining=0 used_memory=0 evicted_keys=0",
+          "set_s": 1e-06,
+          "get_s": 0.0,
+          "purge_s": 3.2e-05,
+          "peak_rss_kib": 11392,
+          "logical_bytes": 0,
+          "max_chain": 0
+        }
+      ],
+      "summary": {
+        "set_s": {
+          "mean": 1e-06,
+          "min": 0.0,
+          "max": 1e-06
+        },
+        "get_s": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "purge_s": {
+          "mean": 3.1e-05,
+          "min": 2.9e-05,
+          "max": 3.2e-05
+        },
+        "peak_rss_kib": {
+          "mean": 11349.333333,
+          "min": 11264,
+          "max": 11392
+        }
+      }
+    },
+    {
+      "count": 1000,
+      "samples": [
+        {
+          "stdout": "count=1000 set_s=0.011641 get_s=0.006601\nkeys=1000 buckets=2048 occupied=591 entries_after_chain_heads=409 max_chain=4 logical_bytes=4890 peak_rss_kib=11392\ndue=1000 purge_s=0.007553 remaining=0 used_memory=0 evicted_keys=0",
+          "set_s": 0.011641,
+          "get_s": 0.006601,
+          "purge_s": 0.007553,
+          "peak_rss_kib": 11392,
+          "logical_bytes": 4890,
+          "max_chain": 4
+        },
+        {
+          "stdout": "count=1000 set_s=0.010569 get_s=0.006072\nkeys=1000 buckets=2048 occupied=591 entries_after_chain_heads=409 max_chain=4 logical_bytes=4890 peak_rss_kib=11392\ndue=1000 purge_s=0.004453 remaining=0 used_memory=0 evicted_keys=0",
+          "set_s": 0.010569,
+          "get_s": 0.006072,
+          "purge_s": 0.004453,
+          "peak_rss_kib": 11392,
+          "logical_bytes": 4890,
+          "max_chain": 4
+        },
+        {
+          "stdout": "count=1000 set_s=0.009346 get_s=0.006175\nkeys=1000 buckets=2048 occupied=591 entries_after_chain_heads=409 max_chain=4 logical_bytes=4890 peak_rss_kib=11392\ndue=1000 purge_s=0.004285 remaining=0 used_memory=0 evicted_keys=0",
+          "set_s": 0.009346,
+          "get_s": 0.006175,
+          "purge_s": 0.004285,
+          "peak_rss_kib": 11392,
+          "logical_bytes": 4890,
+          "max_chain": 4
+        }
+      ],
+      "summary": {
+        "set_s": {
+          "mean": 0.010519,
+          "min": 0.009346,
+          "max": 0.011641
+        },
+        "get_s": {
+          "mean": 0.006283,
+          "min": 0.006072,
+          "max": 0.006601
+        },
+        "purge_s": {
+          "mean": 0.00543,
+          "min": 0.004285,
+          "max": 0.007553
+        },
+        "peak_rss_kib": {
+          "mean": 11392,
+          "min": 11392,
+          "max": 11392
+        }
+      }
+    },
+    {
+      "count": 10000,
+      "samples": [
+        {
+          "stdout": "count=10000 set_s=0.109752 get_s=0.071003\nkeys=10000 buckets=16384 occupied=6085 entries_after_chain_heads=3915 max_chain=5 logical_bytes=58890 peak_rss_kib=11392\ndue=10000 purge_s=0.061429 remaining=0 used_memory=0 evicted_keys=0",
+          "set_s": 0.109752,
+          "get_s": 0.071003,
+          "purge_s": 0.061429,
+          "peak_rss_kib": 11392,
+          "logical_bytes": 58890,
+          "max_chain": 5
+        },
+        {
+          "stdout": "count=10000 set_s=0.100866 get_s=0.066627\nkeys=10000 buckets=16384 occupied=6085 entries_after_chain_heads=3915 max_chain=5 logical_bytes=58890 peak_rss_kib=11392\ndue=10000 purge_s=0.055111 remaining=0 used_memory=0 evicted_keys=0",
+          "set_s": 0.100866,
+          "get_s": 0.066627,
+          "purge_s": 0.055111,
+          "peak_rss_kib": 11392,
+          "logical_bytes": 58890,
+          "max_chain": 5
+        },
+        {
+          "stdout": "count=10000 set_s=0.086503 get_s=0.065261\nkeys=10000 buckets=16384 occupied=6085 entries_after_chain_heads=3915 max_chain=5 logical_bytes=58890 peak_rss_kib=11392\ndue=10000 purge_s=0.053412 remaining=0 used_memory=0 evicted_keys=0",
+          "set_s": 0.086503,
+          "get_s": 0.065261,
+          "purge_s": 0.053412,
+          "peak_rss_kib": 11392,
+          "logical_bytes": 58890,
+          "max_chain": 5
+        }
+      ],
+      "summary": {
+        "set_s": {
+          "mean": 0.09904,
+          "min": 0.086503,
+          "max": 0.109752
+        },
+        "get_s": {
+          "mean": 0.06763,
+          "min": 0.065261,
+          "max": 0.071003
+        },
+        "purge_s": {
+          "mean": 0.056651,
+          "min": 0.053412,
+          "max": 0.061429
+        },
+        "peak_rss_kib": {
+          "mean": 11392,
+          "min": 11392,
+          "max": 11392
+        }
+      }
+    },
+    {
+      "count": 100000,
+      "samples": [
+        {
+          "stdout": "count=100000 set_s=1.145562 get_s=0.698677\nkeys=100000 buckets=262144 occupied=85999 entries_after_chain_heads=14001 max_chain=3 logical_bytes=688890 peak_rss_kib=40392\ndue=100000 purge_s=0.690521 remaining=0 used_memory=0 evicted_keys=0",
+          "set_s": 1.145562,
+          "get_s": 0.698677,
+          "purge_s": 0.690521,
+          "peak_rss_kib": 40392,
+          "logical_bytes": 688890,
+          "max_chain": 3
+        },
+        {
+          "stdout": "count=100000 set_s=1.039743 get_s=0.726564\nkeys=100000 buckets=262144 occupied=85999 entries_after_chain_heads=14001 max_chain=3 logical_bytes=688890 peak_rss_kib=40396\ndue=100000 purge_s=0.712388 remaining=0 used_memory=0 evicted_keys=0",
+          "set_s": 1.039743,
+          "get_s": 0.726564,
+          "purge_s": 0.712388,
+          "peak_rss_kib": 40396,
+          "logical_bytes": 688890,
+          "max_chain": 3
+        },
+        {
+          "stdout": "count=100000 set_s=1.069837 get_s=0.685039\nkeys=100000 buckets=262144 occupied=85999 entries_after_chain_heads=14001 max_chain=3 logical_bytes=688890 peak_rss_kib=40392\ndue=100000 purge_s=0.689220 remaining=0 used_memory=0 evicted_keys=0",
+          "set_s": 1.069837,
+          "get_s": 0.685039,
+          "purge_s": 0.68922,
+          "peak_rss_kib": 40392,
+          "logical_bytes": 688890,
+          "max_chain": 3
+        }
+      ],
+      "summary": {
+        "set_s": {
+          "mean": 1.085047,
+          "min": 1.039743,
+          "max": 1.145562
+        },
+        "get_s": {
+          "mean": 0.703427,
+          "min": 0.685039,
+          "max": 0.726564
+        },
+        "purge_s": {
+          "mean": 0.697376,
+          "min": 0.68922,
+          "max": 0.712388
+        },
+        "peak_rss_kib": {
+          "mean": 40393.333333,
+          "min": 40392,
+          "max": 40396
+        }
+      }
+    }
+  ]
+}
