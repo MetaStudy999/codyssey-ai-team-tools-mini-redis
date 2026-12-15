@@ -300,3 +300,7 @@ KP01~KP10의 [PR #2](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini
 ## MP01~MP10 최종 보완 — 2026-12-16 KST
 
 [PR #3](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/pull/3)은 main 기준 820b134로 병합되었고 기존 자동화 시험이 통과했다. 최종 보완 범위는 기존 제품 구현·공식 원문·12장 교안·12실습 유지, 기술 설명·시험·문서 링크·평가 준비의 보강이다. [단계별 검증](evidence/final-review.md) · [최종 평가 안내](evaluation/final-review.md). Python 3.12.16 작업 공간에서 79/79 PASS, 자체 줄 비율 99.74%. 사용자 직접 재현, 발표, 공식 평가, 독립 검증은 NOT_VERIFIED. 원격 후보 검증 결과는 단계별 검증 문서의 링크를 확인한다.
+
+## NP01~NP10 네이토 사전평가 보완 — 2026-12-16 KST
+
+기준 main 6ad4a70. 전달받은 결과 94%(16/17, E16 FAIL)를 보존하고 [17문항 개선 추적](evaluation/nato-preassessment-20261216.md), [10만 건 병목·샤딩·병렬화·I/O 설계](design/scaling-100k.md)를 보완했다. 제품 코드·공식 원문·기존 12장/12실습/79개 시험·CI는 그대로 유지하고 연속 다중 제거 시험 1개를 더했다. 작업 공간 Python 3.12.16에서 80/80 PASS, 1,000건 벤치마크 PASS, 문서 링크 검사 통과. 확장 설계는 미구현·미측정, 재평가·사용자 직접 실습·독립 검증은 NOT_VERIFIED. [GitHub Actions 원격 결과](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/actions) 별도 확인.

@@ -217,7 +217,7 @@ python3 -B -m unittest discover -s tests -v
 
 공식 체크리스트 17문항을 원문 순서대로 매핑했다. 기능 동작 5문항은 실제 시험 결과가 있으며, 설명형 12문항은 기술 근거를 연결했고 학습자 직접 설명은 미확인이다.
 
-[최종 평가 준비](docs/evaluation/final-review.md) · [실전 평가 안내](docs/evaluation/EVALUATION_GUIDE.md) · [답변 초안](docs/evaluation/answers.md) · [근거 목록](docs/evaluation/evidence.md) · [재현 계획](docs/evaluation/reproduction.md) · [모의 평가](docs/evaluation/rehearsal.md). 공식 채점 방식 및 점수는 확인되지 않았다.
+[네이토 사전평가 보완](docs/evaluation/nato-preassessment-20261216.md) · [10만 건 확장 설계](docs/design/scaling-100k.md) · [최종 평가 준비](docs/evaluation/final-review.md) · [실전 평가 안내](docs/evaluation/EVALUATION_GUIDE.md) · [답변 초안](docs/evaluation/answers.md) · [근거 목록](docs/evaluation/evidence.md) · [재현 계획](docs/evaluation/reproduction.md) · [모의 평가](docs/evaluation/rehearsal.md). 공식 채점 방식 및 점수는 확인되지 않았다.
 
 ## 17. 트러블슈팅
 매우 큰 `EXPIRE` 입력에서 TTL이 증가하던 현상을 재현했다. 현재 실행본은 만료 시각과 남은 시간을 정수 나노초로 계산하며 회귀 시험으로 확인한다.

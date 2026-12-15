@@ -98,3 +98,20 @@ flowchart TD
 ```
 
 [실제 CLI 캡처](../evidence/evaluation-readiness.md) · [코드 읽기 가이드](code-reading-guide.md).
+
+## 자동 제거 흐름
+
+```mermaid
+flowchart TD
+    S[만료 정리 및 단일 항목 한도 검사] --> W[성공 저장 또는 덮어쓰기]
+    W --> U[기존 바이트 차감 및 새 바이트 반영]
+    U --> C{양수 한도 초과?}
+    C -- 예 --> T[LRU 꼬리 키 선택]
+    T --> D[공통 삭제 해시 LRU TTL 무효화]
+    D --> B[삭제 키 바이트 차감]
+    B --> E[evicted_keys 1 증가]
+    E --> C
+    C -- 아니오 --> R[정상 응답]
+```
+
+단일 항목 자체가 한도를 초과하면 저장 전에 OOM을 반환한다. TTL 만료·직접 DEL은 자동 제거 횟수를 증가시키지 않는다. [한 SET의 복수 제거와 반복 초과 시험](../../tests/integration/test_nato_review.py).

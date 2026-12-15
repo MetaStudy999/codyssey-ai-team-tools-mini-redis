@@ -55,3 +55,7 @@
 | R08 | [모듈 책임](../design/module-design.md), [개선 검증 기록](../evidence/verification.md) | [전문가 질문](expert-qa.md) |
 
 기존 E01~E17의 원문·답변·실습 연결은 위 표와 기존 문항별 추적표를 함께 사용한다. 기존 성과는 과거 기록으로 보존하고 신규 72개 시험은 [구조 개선 검증](../evidence/verification.md)을 인용한다. 학습자 직접 설명은 계속 NOT_VERIFIED.
+
+## 네이토 사전평가 후 추가 보완
+
+사용자 제공 2026-12-16 05:41:52 사전평가는 16/17 PASS(94%), E16 FAIL이었다. 공식 문구와 요구사항은 변경하지 않았다. [17문항·NP01~NP10 추적](nato-preassessment-20261216.md) · [E16 확장 답변](answers.md#b5-1-e16) · [상세 설계](../design/scaling-100k.md) · [연속 제거 신규 시험](../../tests/integration/test_nato_review.py). 재평가 미확인.
