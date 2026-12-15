@@ -296,3 +296,7 @@ KP01~KP10의 [PR #2](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini
 [최신 평가 검증 기록](evidence/evaluation-readiness.md) · [실제 실행 기록 화면](../assets/screenshots/README.md) · [학습자 기록 양식](evaluation/learner-rehearsal-record.md).
 
 학습자 기여 및 직접 발표·공식 평가: NOT_VERIFIED. 단일 AI의 순차 검토이며 독립 평가 결과나 공식 합격 점수를 주장하지 않는다.
+
+## MP01~MP10 최종 보완 — 2026-12-16 KST
+
+[PR #3](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/pull/3)은 main 기준 820b134로 병합되었고 기존 자동화 시험이 통과했다. 최종 보완 범위는 기존 제품 구현·공식 원문·12장 교안·12실습 유지, 기술 설명·시험·문서 링크·평가 준비의 보강이다. [단계별 검증](evidence/final-review.md) · [최종 평가 안내](evaluation/final-review.md). Python 3.12.16 작업 공간에서 79/79 PASS, 자체 줄 비율 99.74%. 사용자 직접 재현, 발표, 공식 평가, 독립 검증은 NOT_VERIFIED. 원격 후보 검증 결과는 단계별 검증 문서의 링크를 확인한다.

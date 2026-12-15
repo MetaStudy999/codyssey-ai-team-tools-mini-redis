@@ -4,7 +4,7 @@
 
 > 필수 명령 10종을 실행할 수 있다. 시험 결과와 학습자 검증 상태는 [진행 기록](docs/progress.md#mission-dev-20261212-01)에 있다.
 
-**대상별 바로가기:** [통합 설계](docs/design/README.md) · [코드 읽기](docs/design/code-reading-guide.md) · [최신 검증](docs/evidence/evaluation-readiness.md) · [AI 평가·전문가](docs/evaluation/EVALUATION_GUIDE.md) · [입문자](#13-장별-따라하기) · [개발자](#12-빠른-시작) · [발표·포트폴리오](#19-발표-및-포트폴리오) · [AI 운영 지침](AGENTS.md)
+**대상별 바로가기:** [통합 설계](docs/design/README.md) · [코드 읽기](docs/design/code-reading-guide.md) · [최종 보완 검증](docs/evidence/final-review.md) · [AI 평가·전문가](docs/evaluation/EVALUATION_GUIDE.md) · [입문자](#13-장별-따라하기) · [개발자](#12-빠른-시작) · [발표·포트폴리오](#19-발표-및-포트폴리오) · [AI 운영 지침](AGENTS.md)
 
 ## 01. 프로젝트 소개
 정보를 엄청 빠르게 찾아주는 작은 저장소 만들기 — 해시맵·이중 연결 리스트·최소 힙을 직접 구현해 메모리 기반 키-값 저장소의 원리를 학습한다.
@@ -217,7 +217,7 @@ python3 -B -m unittest discover -s tests -v
 
 공식 체크리스트 17문항을 원문 순서대로 매핑했다. 기능 동작 5문항은 실제 시험 결과가 있으며, 설명형 12문항은 기술 근거를 연결했고 학습자 직접 설명은 미확인이다.
 
-[실전 평가 안내](docs/evaluation/EVALUATION_GUIDE.md) · [답변 초안](docs/evaluation/answers.md) · [근거 목록](docs/evaluation/evidence.md) · [재현 계획](docs/evaluation/reproduction.md) · [모의 평가](docs/evaluation/rehearsal.md). 공식 채점 방식 및 점수는 확인되지 않았다.
+[최종 평가 준비](docs/evaluation/final-review.md) · [실전 평가 안내](docs/evaluation/EVALUATION_GUIDE.md) · [답변 초안](docs/evaluation/answers.md) · [근거 목록](docs/evaluation/evidence.md) · [재현 계획](docs/evaluation/reproduction.md) · [모의 평가](docs/evaluation/rehearsal.md). 공식 채점 방식 및 점수는 확인되지 않았다.
 
 ## 17. 트러블슈팅
 매우 큰 `EXPIRE` 입력에서 TTL이 증가하던 현상을 재현했다. 현재 실행본은 만료 시각과 남은 시간을 정수 나노초로 계산하며 회귀 시험으로 확인한다.
