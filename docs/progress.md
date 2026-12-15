@@ -312,3 +312,7 @@ KP01~KP10의 [PR #2](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini
 ## EP01~EP07 최종 사전평가 대비 — 2026-12-16 KST
 
 사용자 승인으로 마지막 평가 전 README, E16·E17 답변/교안/설명, 관련 시연·발표 원고와 검증 연결을 정리했다. [최신 평가 대응](evaluation/curriculum-readiness.md). 기준 main de20776의 GitHub Actions Python 3.8/3.12 각각 80/80 PASS. 공식 원문과 제품 코드·시험·교안 목차·독립 실습 코드 유지. 새 공식 평가 및 사용자 직접 실습은 미확인.
+
+## E15 LFU README 보완 — 2026-12-16 KST
+
+사용자 제공 최신 네이토 E15 FAIL(README 목차만 인용)에 대응해 README 제16절에 LFU의 빈도 카운터, 빈도별 목록, min_freq, 성공 접근 갱신·동률 처리·감쇠·복잡도를 직접 설명했다. 기존 제12장과 [E15 답변](evaluation/answers.md#b5-1-e15)을 연결했다. 제품 LRU·공식 원문·기존 시험 유지. 최신 전체 점수나 보완 후 네이토 결과는 확인되지 않았다. [평가 기록](evaluation/curriculum-readiness.md).
