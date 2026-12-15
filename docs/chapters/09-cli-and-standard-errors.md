@@ -1,6 +1,8 @@
 # B5-1 제9장. CLI와 표준 오류 처리
 
-> 교안 V1.0 · 공식 원문 4.5.1~4.5.3. 앞 장 엔진을 연결한 REPL 시험 10/10 PASS. 전체 미션 및 사용자 환경은 미검증.
+> 교안 V1.1 · 초판 REPL 예제 10/10 PASS. 현행 통합 제품: 필수 명령 10종·필수 요구사항 8묶음 검증, Python 3.8/3.12 각각 80/80 PASS ([기준 CI](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/actions/runs/49644255859)). 학습자 직접 수행·공식 재평가는 미확인.
+
+현재 결과와 학습 지침은 [최신 평가·교안 정리](../evaluation/curriculum-readiness.md)를 참고한다. 본문의 독립 예제·초판 측정값은 당시 학습 기록이며 현재 제품 시험과는 구분한다.
 
 [제8장](08-ttl-and-consistency.md) · [미션 원문](../mission.md) · [실습](../labs/09-cli-and-standard-errors.md)
 
@@ -37,6 +39,8 @@ flowchart LR
 | OOM(메모리 한도 초과) | (error) OOM command not allowed when used_memory > 'maxmemory' |
 
 잘못된 따옴표는 이 예제에서 (error) ERR invalid quoting을 반환한다. 기대되는 입력 오류는 엔진 결과로 표시하여 반복 입력을 유지한다. 예상하지 못한 내부 프로그램 오류까지 무조건 성공/계속 처리하지 않는다. OOM은 논리적 메모리 한도 오류이며 실제 OS 메모리 고갈 시험이 아니다.
+
+**재현 입력과 오류(E05):** 빈 저장소에서 HELLO(알 수 없는 명령), GET(인자 수), CONFIG SET maxmemory abc(정수), CONFIG SET maxmemory 1 이후 SET aa x(OOM)를 순서대로 입력한다. 위 표와 동일한 네 유형(첫 줄은 명령명 HELLO)이 출력되며 DBSIZE는 (integer) 0이다. 추가로 닫히지 않은 따옴표 SET a "x는 (error) ERR invalid quoting이다. [실제 캡처](../evidence/captures/cli-errors.txt).
 
 ## 9.4 exit/quit 및 반복 실행 안정성
 

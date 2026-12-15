@@ -304,3 +304,7 @@ KP01~KP10의 [PR #2](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini
 ## NP01~NP10 네이토 사전평가 보완 — 2026-12-16 KST
 
 기준 main 6ad4a70. 전달받은 결과 94%(16/17, E16 FAIL)를 보존하고 [17문항 개선 추적](evaluation/nato-preassessment-20261216.md), [10만 건 병목·샤딩·병렬화·I/O 설계](design/scaling-100k.md)를 보완했다. 제품 코드·공식 원문·기존 12장/12실습/79개 시험·CI는 그대로 유지하고 연속 다중 제거 시험 1개를 더했다. 작업 공간 Python 3.12.16에서 80/80 PASS, 1,000건 벤치마크 PASS, 문서 링크 검사 통과. 확장 설계는 미구현·미측정, 재평가·사용자 직접 실습·독립 검증은 NOT_VERIFIED. [GitHub Actions 원격 결과](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/actions) 별도 확인.
+
+## CP01~CP10 교안·평가 최신화 — 2026-12-16 KST
+
+네이토 두 번째 제공 결과는 88%(15/17, E16/E17 FAIL). 기존 12장·12실습의 목차·독립 코드·제품 코드와 80개 시험을 보존하고 설명과 구형 상태 문구를 최신화했다. [17문항 대응 및 잔여 검증](evaluation/curriculum-readiness.md). 공식 재평가 및 사용자 직접 수행은 미확인이다. 기준 main CI Python 3.8/3.12 각각 80/80 PASS.

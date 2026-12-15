@@ -1,6 +1,8 @@
 # B5-1 제5장 실습. 최소 힙 직접 구현
 
-> Python 3.13.5 독립 시험 8/8 PASS. 실제 TTL·CLI 및 사용자 환경 NOT_VERIFIED.
+> 실습 V1.1 · 초판 독립 예제 8/8 PASS. 현행 통합 제품: 필수 명령 10종·필수 요구사항 8묶음 검증, Python 3.8/3.12 각각 80/80 PASS ([기준 CI](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/actions/runs/49644255859)). 학습자 직접 수행·공식 재평가는 미확인.
+
+현재 결과와 학습 지침은 [최신 평가·교안 정리](../evaluation/curriculum-readiness.md)를 참고한다. 본문의 독립 예제·초판 측정값은 당시 학습 기록이며 현재 제품 시험과는 구분한다. 독립 예제는 새 임시 폴더에서만 실행하고 저장소의 제품 파일을 덮어쓰지 않는다. 현행 제품은 저장소 루트에서 `python3 -B main.py`, `python3 -B -m unittest discover -s tests -v`로 확인한다.
 
 [교안](../chapters/05-min-heap.md) · [평가 안내](../evaluation/EVALUATION_GUIDE.md)
 
@@ -180,13 +182,13 @@ PY
 - min_heap.py SHA-256: a9fb979d3455aaa8ce436eaca6301f20037e7f4a0fa1416ffa427c874afbcd22
 - test_min_heap.py SHA-256: 5547249cb650bd341f31a8447a1ce0c415731cec645d82371b3a1c6430b55c5e
 
-Python 3.8 실제 실행, 사용자 재현 및 전체 미션 통합은 미검증. 인덱스 오류 시 _size와 배열 용량, 자식 범위를 확인한다. 불변 조건 실패 시 어느 교환 단계가 틀렸는지 비교한다.
+초판 독립 예제의 Python 3.8·사용자 재현은 미검증. 현행 제품 통합은 PASS. 인덱스 오류 시 _size와 배열 용량, 자식 범위를 확인한다. 불변 조건 실패 시 어느 교환 단계가 틀렸는지 비교한다.
 
 ## 실제 사용자 수행 기록
 
 - [ ] 8개 시험 직접 실행 및 결과 보관
 - [ ] E12의 설명과 힙 코드 연결
 - [ ] 환경·날짜·커밋·출력 기록: 미기록
-- [ ] E04 실제 TTL 및 사용자 숙달: NOT_VERIFIED
+- [ ] E04 현행 TTL 시험 PASS; 사용자 숙달: NOT_VERIFIED
 
 실습 종료 후 원래 저장소로 이동하고 본인이 만든 임시 폴더만 정리한다.

@@ -1,6 +1,8 @@
 # B5-1 제3장. 이중 연결 리스트 직접 구현
 
-> 교안 V1.0 · 공식 요구사항 4.1.1 · 독립 예제와 통합 구현을 구분한다.
+> 교안 V1.1 · 초판 독립 예제 10/10 PASS. 현행 통합 제품: 필수 명령 10종·필수 요구사항 8묶음 검증, Python 3.8/3.12 각각 80/80 PASS ([기준 CI](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/actions/runs/49644255859)). 학습자 직접 수행·공식 재평가는 미확인.
+
+현재 결과와 학습 지침은 [최신 평가·교안 정리](../evaluation/curriculum-readiness.md)를 참고한다. 본문의 독립 예제·초판 측정값은 당시 학습 기록이며 현재 제품 시험과는 구분한다.
 
 [제2장](02-environment-and-engine-design.md) · [미션 원문](../mission.md) · [제3장 실습](../labs/03-doubly-linked-list.md) · [학습 목차](../../README.md#13-장별-따라하기)
 
@@ -71,11 +73,13 @@ move_to_front는 기존 노드를 분리한 후 head 앞에 다시 연결한다.
 
 O(1)은 데이터 수가 늘어도 주요 링크 갱신 횟수가 일정하다는 뜻이다. 시험 코드의 리스트 순회는 연결 상태를 확인하기 위한 별도 O(n) 검사이고 실제 메서드 안에서 수행하지 않는다. 전체 LRU의 O(1)은 해시맵 평균 조회와 결합했을 때의 성질이며 충돌·확장 등 최악 비용은 따로 설명한다.
 
+**노드 이동 예시(E06·E11):** head(최근) a ⇄ b tail(오래됨)에서 insert_back(c)는 a ⇄ b ⇄ c, remove_back()은 다시 a ⇄ b, b의 노드 참조로 move_to_front(b)를 실행하면 b ⇄ a가 된다. insert_front/insert_back/remove_front/remove_back/remove_node/move_to_front의 여섯 연산은 머리·꼬리 또는 이미 확보한 노드 참조 및 양옆 링크만 바꾸므로 O(1)이다. 값을 찾기 위해 전체 리스트를 순회하면 O(n)이므로 해시맵이 필요하다.
+
 ## 평가 연결
 
 [B5-1-E06](../evaluation/EVALUATION_GUIDE.md#b5-1-e06) 핵심: 노드 3필드 및 6개 O(1) 메서드. [E02](../evaluation/EVALUATION_GUIDE.md#b5-1-e02), [E08](../evaluation/EVALUATION_GUIDE.md#b5-1-e08), [E10](../evaluation/EVALUATION_GUIDE.md#b5-1-e10), [E11](../evaluation/EVALUATION_GUIDE.md#b5-1-e11), [E15](../evaluation/EVALUATION_GUIDE.md#b5-1-e15), [E16](../evaluation/EVALUATION_GUIDE.md#b5-1-e16)는 후속 연계다.
 
-[실습](../labs/03-doubly-linked-list.md)의 코드·단위 시험·구조 검토를 설명 근거 후보로 사용한다. 이번 독립 예제 10건은 격리 Python 3.13.5에서 통과했지만 전체 저장 엔진, LRU 정책, 해시맵 연계, 실제 사용자 재현은 NOT_VERIFIED다. 공식 평가 추적표의 완료 상태를 올리지 않는다.
+[실습](../labs/03-doubly-linked-list.md)의 코드·단위 시험·구조 검토를 설명 근거 후보로 사용한다. 초판 독립 예제 10건은 격리 Python 3.13.5에서 통과했다. 현행 통합 엔진·LRU·해시맵 연계도 회귀 시험으로 검증했다. 실제 사용자 재현 및 공식 재평가는 별도 미확인이다.
 
 ## 이해 확인
 

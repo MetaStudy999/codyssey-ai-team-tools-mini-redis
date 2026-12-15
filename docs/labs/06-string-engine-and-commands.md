@@ -1,6 +1,8 @@
 # B5-1 제6장 실습. String 저장 엔진과 기본 명령어
 
-> Python 3.13.5 독립 시험 8/8 PASS. 최종 제품 통합 및 사용자 재현은 NOT_VERIFIED.
+> 실습 V1.1 · 초판 독립 예제 8/8 PASS. 현행 통합 제품: 필수 명령 10종·필수 요구사항 8묶음 검증, Python 3.8/3.12 각각 80/80 PASS ([기준 CI](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/actions/runs/49644255859)). 학습자 직접 수행·공식 재평가는 미확인.
+
+현재 결과와 학습 지침은 [최신 평가·교안 정리](../evaluation/curriculum-readiness.md)를 참고한다. 본문의 독립 예제·초판 측정값은 당시 학습 기록이며 현재 제품 시험과는 구분한다. 독립 예제는 새 임시 폴더에서만 실행하고 저장소의 제품 파일을 덮어쓰지 않는다. 현행 제품은 저장소 루트에서 `python3 -B main.py`, `python3 -B -m unittest discover -s tests -v`로 확인한다.
 
 [교안](../chapters/06-string-engine-and-commands.md) · [평가 안내](../evaluation/EVALUATION_GUIDE.md)
 
@@ -427,13 +429,13 @@ PY
 - engine.py SHA-256: 0665cbf25d87dc599b2ae7e102f428e121c42b310ebf1169e7757e8ed7ea48a4
 - test_engine.py SHA-256: 493059beceb85ae0a92ee322b7fa2464135a114a11092835918d651d10c00939
 
-Python 3.8 실제 실행 및 사용자 직접 수행 미검증. 메모리 제한·공개 TTL·전체 CLI 통합 미완료.
+초판 독립 예제의 Python 3.8 및 사용자 직접 수행은 미검증이고 본 예제는 메모리 제한·공개 TTL·전체 CLI 통합 전 단계이다. 현행 제품은 통합 PASS.
 
 ## 실제 사용자 수행 기록
 
 - [ ] 8개 시험 직접 실행
 - [ ] E01/E14를 코드 및 근거로 설명
 - [ ] 환경·커밋·날짜·출력 기록: 미기록
-- [ ] 실제 사용자 숙달 및 통합: NOT_VERIFIED
+- [ ] 실제 사용자 숙달: NOT_VERIFIED (현행 통합 PASS)
 
 본인이 만든 임시 폴더만 확인하여 정리한다.

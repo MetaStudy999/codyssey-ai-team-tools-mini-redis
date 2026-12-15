@@ -1,6 +1,8 @@
 # B5-1 제12장 실습. 결과물 정리와 기술 설명
 
-> 기존 회귀 시험 37/37 PASS 및 1만/10만 건 실측. 실제 사용자 환경 및 최종 평가 NOT_VERIFIED.
+> 실습 V1.1 · 초판 회귀 37/37 PASS 및 1만/10만 건 실측. 현행 통합 제품: 필수 명령 10종·필수 요구사항 8묶음 검증, Python 3.8/3.12 각각 80/80 PASS ([기준 CI](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/actions/runs/49644255859)). 학습자 직접 수행·공식 재평가는 미확인.
+
+현재 결과와 학습 지침은 [최신 평가·교안 정리](../evaluation/curriculum-readiness.md)를 참고한다. 본문의 독립 예제·초판 측정값은 당시 학습 기록이며 현재 제품 시험과는 구분한다. 독립 예제는 새 임시 폴더에서만 실행하고 저장소의 제품 파일을 덮어쓰지 않는다. 현행 제품은 저장소 루트에서 `python3 -B main.py`, `python3 -B -m unittest discover -s tests -v`로 확인한다.
 
 [교안](../chapters/12-deliverables-and-technical-explanation.md) · [평가 안내](../evaluation/EVALUATION_GUIDE.md)
 
@@ -22,7 +24,7 @@ python3 -m unittest -v test_integration test_repl test_ttl_engine test_memory_en
 sha256sum *.py
 ```
 
-2026-12-12, Python 3.13.5 실제 재시험: 37/37 PASS(6+10+11+10). 제품 모듈 7개 및 시험 파일은 제7~10장의 지문과 동일한 이전 시험 파일을 복사하여 사용했다. 사용자 환경 및 최소 버전은 미검증.
+2026-12-12, Python 3.13.5 실제 재시험: 37/37 PASS(6+10+11+10). 제품 모듈 7개 및 시험 파일은 제7~10장의 지문과 동일한 이전 시험 파일을 복사하여 사용했다. 초판 독립 예제에 대한 사용자 환경 및 최소 버전은 미검증. 현행 제품 Python 3.8/3.12 각각 80/80 PASS.
 
 ## 실습 12.3 — 1만/10만 건 별도 프로세스 측정
 
@@ -68,6 +70,8 @@ benchmark_final.py SHA-256: 7076b6ee970ecb1829c6b0c35ce3eb5b1542c368b879ae204af7
 - [ ] 실제 명령·시험 출력, 환경·날짜·커밋
 - [ ] 해시 충돌·부하율·노드 연결·힙 만료·LRU·메모리 계산 설명
 - [ ] LFU 확장 및 오버헤드의 차이, 지연 삭제 한계 설명
-- [ ] 실제 최소 버전 및 사용자 재현, 평가 인수
+- [ ] 사용자 직접 재현 및 평가 인수(현행 최소 버전 CI PASS)
 
-마지막 두 항목 중 사용자 수행과 공식 인수는 NOT_VERIFIED. 제12장 이후 새로운 장을 추가하지 않는다.
+사용자 수행과 공식 인수는 NOT_VERIFIED. 제12장 이후 새로운 장을 추가하지 않는다.
+
+설명 점검: E16은 해시/재해싱·TTL·메모리 병목뿐 아니라 키 기반 샤딩, 독립 프로세스 병렬화, CLI/네트워크 I/O 제약과 개선, 정확성·측정 방법을 직접 설명한다. E17은 공식 UTF-8 산식에서 오버헤드 포함 모델로 바꿀 때 INFO 수치와 LRU/ OOM 판단, 시험 기대값 및 채점 기준이 달라지는 이유를 설명한다. [교안 12장](../chapters/12-deliverables-and-technical-explanation.md). 현행 제품의 시험·문서 검사는 저장소 루트에서 `python3 -B -m unittest discover -s tests -v`, `python3 -B scripts/check_docs.py`로 진행한다.

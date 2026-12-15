@@ -1,6 +1,8 @@
 # B5-1 제2장. 개발환경과 저장 엔진 설계
 
-> 교안 V1.0 · 공식 미션과 설계 후보를 구분한다. 실제 프로그램은 미구현/미검증 상태이다.
+> 교안 V1.1 · 초판 환경 예제. 현행 통합 제품: 필수 명령 10종·필수 요구사항 8묶음 검증, Python 3.8/3.12 각각 80/80 PASS ([기준 CI](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/actions/runs/49644255859)). 학습자 직접 수행·공식 재평가는 미확인.
+
+현재 결과와 학습 지침은 [최신 평가·교안 정리](../evaluation/curriculum-readiness.md)를 참고한다. 본문의 독립 예제·초판 측정값은 당시 학습 기록이며 현재 제품 시험과는 구분한다.
 
 [제1장](./01-mission-and-memory-store.md) · [미션 원문](../mission.md) · [학습 목차](../../README.md#13-장별-따라하기) · [제2장 실습](../labs/02-environment-and-engine-design.md) · [평가 원문](../evaluation/criteria.md)
 
@@ -87,7 +89,7 @@ flowchart TD
 
 [B5-1-E05](../evaluation/EVALUATION_GUIDE.md#b5-1-e05) · [B5-1-E06](../evaluation/EVALUATION_GUIDE.md#b5-1-e06) · [B5-1-E07](../evaluation/EVALUATION_GUIDE.md#b5-1-e07) · [B5-1-E08](../evaluation/EVALUATION_GUIDE.md#b5-1-e08) · [B5-1-E09](../evaluation/EVALUATION_GUIDE.md#b5-1-e09) · [B5-1-E10](../evaluation/EVALUATION_GUIDE.md#b5-1-e10) · [B5-1-E11](../evaluation/EVALUATION_GUIDE.md#b5-1-e11) · [B5-1-E12](../evaluation/EVALUATION_GUIDE.md#b5-1-e12) · [B5-1-E13](../evaluation/EVALUATION_GUIDE.md#b5-1-e13) · [B5-1-E14](../evaluation/EVALUATION_GUIDE.md#b5-1-e14) · [B5-1-E16](../evaluation/EVALUATION_GUIDE.md#b5-1-e16)
 
-본 장은 설계·기초 준비와 관련된다. 기존 추적표의 구현/검증 장은 유지한다. 필요한 근거: 실제 환경과 버전, 설계도, 소스 및 시험 기록. [추적표](../evaluation/traceability.md). 답변 DRAFTED, 미션 실제 실행 NOT_VERIFIED.
+본 장은 설계·기초 준비와 관련된다. 기존 추적표의 구현/검증 장은 유지한다. 필요한 근거: 실제 환경과 버전, 설계도, 소스 및 시험 기록. [추적표](../evaluation/traceability.md). 현행 답변과 통합 시험 기록이 있으며 Python 3.8/3.12 환경 검증을 완료했다. 학습자 환경은 별도 확인한다.
 
 ## 이해 확인
 
