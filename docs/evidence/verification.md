@@ -21,7 +21,7 @@
 - [5개 정합성·호환성 시험](../../tests/integration/test_invariants.py): LRU/TTL/삭제 및 메모리 연동, EXPIRE 100회 재설정, OOM 시 기존 값·TTL 유지, 파싱 1회, 기존 import와 모든 엔진 인터페이스의 호환.
 - [기존 제약 시험](../../tests/integration/test_integration.py)은 src/ 전체 및 루트의 호환 파일을 검사하도록 갱신했다.
 - 제품 필수 명령 10종을 기존 통합·실제 프로세스 시험에서 재실행했다. 정식 학습자 직접 수행과 공식 평가 결과는 NOT_VERIFIED.
-- Python 3.8은 이전 버전의 시험 기록이 있지만 이번 변경본을 해당 환경에서 로컬 실행하지 않았다. [자동 시험](../../.github/workflows/tests.yml)에 Python 3.8/3.12를 설정했다. 첫 원격 실행(run 49580629885)은 Python 3.12 제품 시험·벤치마크·문서 검사 PASS, Python 3.8은 Ubuntu 26.04 환경에서 setup-python 버전 설치 실패로 제품 시험 BLOCKED였다. 이에 3.8은 Ubuntu 22.04, 3.12는 Ubuntu 24.04로 실행 환경을 고정하여 재검증한다. 재실행 전에는 해당 결과를 미확인으로 구분한다.
+- Python 3.8은 이전 버전의 시험 기록이 있지만 이번 변경본을 해당 환경에서 로컬 실행하지 않았다. [자동 시험](../../.github/workflows/tests.yml)에 Python 3.8/3.12를 설정했다. 첫 원격 실행(run 49580629885)은 Python 3.12 제품 시험·벤치마크·문서 검사 PASS, Python 3.8은 Ubuntu 26.04 환경에서 setup-python 버전 설치 실패로 제품 시험 BLOCKED였다. 이에 3.8은 Ubuntu 22.04, 3.12는 Ubuntu 24.04로 실행 환경을 고정하여 재검증한다. 재실행 결과는 아래 원격 검증 기록과 같다.
 
 ## 입력 규모별 신규 성능 관측
 
@@ -36,3 +36,15 @@
 1회 측정이며 데이터 분포·실행 환경에 따라 값은 달라진다. 이전 환경 수치와 직접 속도 향상을 보장하지 않는다. 지연 삭제 기록의 누적은 100회 재설정 시험에서 확인했으며 영구적인 힙 압축 정책은 이번 범위에 포함하지 않았다.
 
 [측정 도구](../../benchmarks/measure_engine.py) · [과거 검증 기록](../progress.md#시험-명령과-결과) · [평가 근거](../evaluation/evidence.md).
+
+## GitHub Actions 원격 시험 (실제 확인)
+
+- 대상 제품/CI 커밋: `0acbaba18fd8a5f18360fc5fd8789fd272602f7b`.
+- [실행 원본 49580855890](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/actions/runs/49580855890): 전체 SUCCESS. 두 작업 로그에서 실제 시험 수와 벤치마크/문서 검증 결과를 확인했다.
+
+| 실행 환경 | 제품 시험 | 1천 건 정리 | 문서 검사 |
+|---|---|---|---|
+| Python 3.8 / Ubuntu 22.04 | 72/72 PASS, 1.183초 | PASS, 0.009404초, 정리 후 0 | 905 경로·12장·17 ID PASS |
+| Python 3.12 / Ubuntu 24.04 | 72/72 PASS, 1.226초 | PASS, 0.006216초, 정리 후 0 | 905 경로·12장·17 ID PASS |
+
+원격 시험은 사용자 직접 설명·공식 평가가 아니다. 이 후속 기록은 문서만 갱신하며 제품 기능과 CI 구성은 시험 대상 커밋과 동일하다.

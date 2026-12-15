@@ -279,10 +279,10 @@ E01~E17은 기존 `B5-1-` 접두사의 ID다. 설명형 항목의 열에는 기�
 | KP04 | DONE — 명령 파싱 1회, 정책 분기 유지, 핵심 함수 한글 문서 문자열 |
 | KP05 | DONE — 신규 정합성/호환 시험 5개; 총 72개 통과 |
 | KP06 | DONE — 1천·1만·10만 건 별도 프로세스 성능 측정, 복잡도·한계 설명 |
-| KP07 | 구현 DONE / 원격 실행 NOT_VERIFIED — Python 3.8/3.12 자동 시험 설정, 문서 검사 및 자료형 검사 갱신 |
+| KP07 | DONE — Ubuntu 22.04/Python 3.8과 Ubuntu 24.04/Python 3.12 각각 72/72 PASS; 문서·벤치마크 PASS |
 | KP08 | DONE — 12장/12실습 보존, 현행 코드 링크 갱신 |
 | KP09 | DONE (문서) — 공식 17문항·기존 발표 순서 보존, 새 설계/근거 링크 보강 |
-| KP10 | 로컬 시험 DONE / 원격 반영 확인 대기 — 개선 브랜치의 최종 검증 및 반영은 GitHub 커밋·실행 기록에서 확인 |
+| KP10 | DONE (개선 브랜치 반영) — 원격 검증 통과, [PR #2](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/pull/2) 생성; main 병합은 별도 확인 대기 |
 
 [통합 설계 표준](design/README.md) · [신규 검증 근거](evidence/verification.md) · [기존 공식 평가 원문](evaluation/criteria.md).
 구조 개선은 데이터의 영속 저장이나 외부 서비스 배포를 추가하지 않는다. 사용자 직접 재현·공식 평가·발표 숙달은 이전과 동일하게 NOT_VERIFIED이다.
