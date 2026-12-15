@@ -21,7 +21,7 @@
 - [5개 정합성·호환성 시험](../../tests/integration/test_invariants.py): LRU/TTL/삭제 및 메모리 연동, EXPIRE 100회 재설정, OOM 시 기존 값·TTL 유지, 파싱 1회, 기존 import와 모든 엔진 인터페이스의 호환.
 - [기존 제약 시험](../../tests/integration/test_integration.py)은 src/ 전체 및 루트의 호환 파일을 검사하도록 갱신했다.
 - 제품 필수 명령 10종을 기존 통합·실제 프로세스 시험에서 재실행했다. 정식 학습자 직접 수행과 공식 평가 결과는 NOT_VERIFIED.
-- Python 3.8은 이전 버전의 시험 기록이 있지만 이번 변경본을 해당 환경에서 로컬 실행하지 않았다. [자동 시험](../../.github/workflows/tests.yml)에 Python 3.8/3.12를 설정했다. 원격 실행 결과는 실제 확인 전 NOT_VERIFIED로 구분한다.
+- Python 3.8은 이전 버전의 시험 기록이 있지만 이번 변경본을 해당 환경에서 로컬 실행하지 않았다. [자동 시험](../../.github/workflows/tests.yml)에 Python 3.8/3.12를 설정했다. 첫 원격 실행(run 49580629885)은 Python 3.12 제품 시험·벤치마크·문서 검사 PASS, Python 3.8은 Ubuntu 26.04 환경에서 setup-python 버전 설치 실패로 제품 시험 BLOCKED였다. 이에 3.8은 Ubuntu 22.04, 3.12는 Ubuntu 24.04로 실행 환경을 고정하여 재검증한다. 재실행 전에는 해당 결과를 미확인으로 구분한다.
 
 ## 입력 규모별 신규 성능 관측
 
