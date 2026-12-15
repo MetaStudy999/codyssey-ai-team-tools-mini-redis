@@ -43,8 +43,10 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual(self.c('DBSIZE'), '(integer) 0')
 
     def test_source_restrictions(self):
-        for name in ('linked_list','hash_map','min_heap','engine','memory_engine','ttl_engine','main'):
-            tree = ast.parse(Path(name+'.py').read_text())
+        root = Path(__file__).resolve().parents[2]
+        files = sorted(root.joinpath('src').rglob('*.py')) + list(root.glob('*.py'))
+        for path in files:
+            tree = ast.parse(path.read_text(encoding='utf-8'), filename=str(path))
             for node in ast.walk(tree):
                 self.assertFalse(isinstance(node, (ast.Dict, ast.Set, ast.DictComp, ast.SetComp)))
                 if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):

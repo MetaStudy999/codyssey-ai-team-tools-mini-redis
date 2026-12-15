@@ -23,7 +23,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e01) · [explanations](explanations.md#b5-1-e01) · [evidence](evidence.md#b5-1-e01) · [reproduction](reproduction.md#b5-1-e01) · [expert-qa](expert-qa.md#b5-1-e01)
 
-**제품 근거** · `Engine.execute`와 `MemoryEngine._set`. [문자열 엔진](../../engine.py) · [저장 경로](../../memory_engine.py)
+**제품 근거** · `Engine.execute`와 `MemoryEngine._set`. [문자열 엔진](../../src/core/engine.py) · [저장 경로](../../src/core/memory_engine.py)
 
 [직접 수행 체크](checklist.md#b5-1-e01) · [모의 평가](rehearsal.md#b5-1-e01)
 
@@ -39,7 +39,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e02) · [explanations](explanations.md#b5-1-e02) · [evidence](evidence.md#b5-1-e02) · [reproduction](reproduction.md#b5-1-e02) · [expert-qa](expert-qa.md#b5-1-e02)
 
-**제품 근거** · `MemoryEngine._evict`가 LRU 꼬리를 제거한다. [메모리 엔진](../../memory_engine.py)
+**제품 근거** · `MemoryEngine._evict`가 LRU 꼬리를 제거한다. [메모리 엔진](../../src/core/memory_engine.py)
 
 [직접 수행 체크](checklist.md#b5-1-e02) · [모의 평가](rehearsal.md#b5-1-e02)
 
@@ -55,7 +55,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e03) · [explanations](explanations.md#b5-1-e03) · [evidence](evidence.md#b5-1-e03) · [reproduction](reproduction.md#b5-1-e03) · [expert-qa](expert-qa.md#b5-1-e03)
 
-**제품 근거** · `entry_bytes`와 메모리 정보 출력. [메모리 엔진](../../memory_engine.py)
+**제품 근거** · `entry_bytes`와 메모리 정보 출력. [메모리 엔진](../../src/core/memory_engine.py)
 
 [직접 수행 체크](checklist.md#b5-1-e03) · [모의 평가](rehearsal.md#b5-1-e03)
 
@@ -71,7 +71,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e04) · [explanations](explanations.md#b5-1-e04) · [evidence](evidence.md#b5-1-e04) · [reproduction](reproduction.md#b5-1-e04) · [expert-qa](expert-qa.md#b5-1-e04)
 
-**제품 근거** · `TTLEngine.execute`와 `Engine._purge`. [TTL 엔진](../../ttl_engine.py) · [만료 정리](../../engine.py)
+**제품 근거** · `TTLEngine.execute`와 `Engine._purge`. [TTL 엔진](../../src/core/ttl_engine.py) · [만료 정리](../../src/core/engine.py)
 
 [직접 수행 체크](checklist.md#b5-1-e04) · [모의 평가](rehearsal.md#b5-1-e04)
 
@@ -87,7 +87,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e05) · [explanations](explanations.md#b5-1-e05) · [evidence](evidence.md#b5-1-e05) · [reproduction](reproduction.md#b5-1-e05) · [expert-qa](expert-qa.md#b5-1-e05)
 
-**제품 근거** · 문자열 명령 인자와 알 수 없는 명령은 `Engine.execute`, OOM은 `MemoryEngine._set`에서 검사한다. [명령 처리](../../engine.py) · [메모리 엔진](../../memory_engine.py) · [TTL 엔진](../../ttl_engine.py)
+**제품 근거** · 문자열 명령 인자와 알 수 없는 명령은 `Engine.execute`, OOM은 `MemoryEngine._set`에서 검사한다. [명령 처리](../../src/core/engine.py) · [메모리 엔진](../../src/core/memory_engine.py) · [TTL 엔진](../../src/core/ttl_engine.py)
 
 [직접 수행 체크](checklist.md#b5-1-e05) · [모의 평가](rehearsal.md#b5-1-e05)
 
@@ -103,7 +103,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e06) · [explanations](explanations.md#b5-1-e06) · [evidence](evidence.md#b5-1-e06) · [reproduction](reproduction.md#b5-1-e06) · [expert-qa](expert-qa.md#b5-1-e06)
 
-**제품 근거** · `Node`, `_detach` 및 `move_to_front`. [이중 연결 리스트](../../linked_list.py)
+**제품 근거** · `Node`, `_detach` 및 `move_to_front`. [이중 연결 리스트](../../src/structures/linked_list.py)
 
 [직접 수행 체크](checklist.md#b5-1-e06) · [모의 평가](rehearsal.md#b5-1-e06)
 
@@ -119,7 +119,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e07) · [explanations](explanations.md#b5-1-e07) · [evidence](evidence.md#b5-1-e07) · [reproduction](reproduction.md#b5-1-e07) · [expert-qa](expert-qa.md#b5-1-e07)
 
-**제품 근거** · `HashMap._hash`와 `_index`. [해시맵](../../hash_map.py)
+**제품 근거** · `HashMap._hash`와 `_index`. [해시맵](../../src/structures/hash_map.py)
 
 [직접 수행 체크](checklist.md#b5-1-e07) · [모의 평가](rehearsal.md#b5-1-e07)
 
@@ -135,7 +135,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e08) · [explanations](explanations.md#b5-1-e08) · [evidence](evidence.md#b5-1-e08) · [reproduction](reproduction.md#b5-1-e08) · [expert-qa](expert-qa.md#b5-1-e08)
 
-**제품 근거** · `Entry.next`, `_find`와 `remove`. [해시맵](../../hash_map.py)
+**제품 근거** · `Entry.next`, `_find`와 `remove`. [해시맵](../../src/structures/hash_map.py)
 
 [직접 수행 체크](checklist.md#b5-1-e08) · [모의 평가](rehearsal.md#b5-1-e08)
 
@@ -151,7 +151,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e09) · [explanations](explanations.md#b5-1-e09) · [evidence](evidence.md#b5-1-e09) · [reproduction](reproduction.md#b5-1-e09) · [expert-qa](expert-qa.md#b5-1-e09)
 
-**제품 근거** · `put`의 부하율 조건과 `_resize`. [해시맵](../../hash_map.py)
+**제품 근거** · `put`의 부하율 조건과 `_resize`. [해시맵](../../src/structures/hash_map.py)
 
 [직접 수행 체크](checklist.md#b5-1-e09) · [모의 평가](rehearsal.md#b5-1-e09)
 
@@ -167,7 +167,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e10) · [explanations](explanations.md#b5-1-e10) · [evidence](evidence.md#b5-1-e10) · [reproduction](reproduction.md#b5-1-e10) · [expert-qa](expert-qa.md#b5-1-e10)
 
-**제품 근거** · 엔트리의 `node` 참조와 `_evict`. [엔트리](../../engine.py) · [자동 제거](../../memory_engine.py)
+**제품 근거** · 엔트리의 `node` 참조와 `_evict`. [엔트리](../../src/core/engine.py) · [자동 제거](../../src/core/memory_engine.py)
 
 [직접 수행 체크](checklist.md#b5-1-e10) · [모의 평가](rehearsal.md#b5-1-e10)
 
@@ -183,7 +183,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e11) · [explanations](explanations.md#b5-1-e11) · [evidence](evidence.md#b5-1-e11) · [reproduction](reproduction.md#b5-1-e11) · [expert-qa](expert-qa.md#b5-1-e11)
 
-**제품 근거** · `HashMap._find`와 `DoublyLinkedList.move_to_front`. [키 탐색](../../hash_map.py) · [노드 이동](../../linked_list.py)
+**제품 근거** · `HashMap._find`와 `DoublyLinkedList.move_to_front`. [키 탐색](../../src/structures/hash_map.py) · [노드 이동](../../src/structures/linked_list.py)
 
 [직접 수행 체크](checklist.md#b5-1-e11) · [모의 평가](rehearsal.md#b5-1-e11)
 
@@ -199,7 +199,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e12) · [explanations](explanations.md#b5-1-e12) · [evidence](evidence.md#b5-1-e12) · [reproduction](reproduction.md#b5-1-e12) · [expert-qa](expert-qa.md#b5-1-e12)
 
-**제품 근거** · `MinHeap.peek`과 `Engine._purge`. [최소 힙](../../min_heap.py) · [만료 정리](../../engine.py)
+**제품 근거** · `MinHeap.peek`과 `Engine._purge`. [최소 힙](../../src/structures/min_heap.py) · [만료 정리](../../src/core/engine.py)
 
 [직접 수행 체크](checklist.md#b5-1-e12) · [모의 평가](rehearsal.md#b5-1-e12)
 
@@ -215,7 +215,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e13) · [explanations](explanations.md#b5-1-e13) · [evidence](evidence.md#b5-1-e13) · [reproduction](reproduction.md#b5-1-e13) · [expert-qa](expert-qa.md#b5-1-e13)
 
-**제품 근거** · `MemoryEngine._set`, `_delete`와 `_evict`. [메모리 엔진](../../memory_engine.py)
+**제품 근거** · `MemoryEngine._set`, `_delete`와 `_evict`. [메모리 엔진](../../src/core/memory_engine.py)
 
 [직접 수행 체크](checklist.md#b5-1-e13) · [모의 평가](rehearsal.md#b5-1-e13)
 
@@ -231,7 +231,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e14) · [explanations](explanations.md#b5-1-e14) · [evidence](evidence.md#b5-1-e14) · [reproduction](reproduction.md#b5-1-e14) · [expert-qa](expert-qa.md#b5-1-e14)
 
-**제품 근거** · `Engine.execute`의 만료 정리 이후 GET 분기. [문자열 엔진](../../engine.py)
+**제품 근거** · `Engine.execute`의 만료 정리 이후 GET 분기. [문자열 엔진](../../src/core/engine.py)
 
 [직접 수행 체크](checklist.md#b5-1-e14) · [모의 평가](rehearsal.md#b5-1-e14)
 
@@ -247,7 +247,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e15) · [explanations](explanations.md#b5-1-e15) · [evidence](evidence.md#b5-1-e15) · [reproduction](reproduction.md#b5-1-e15) · [expert-qa](expert-qa.md#b5-1-e15)
 
-**제품 근거** · 설계 설명형이다. 비교 기준은 현재 `Entry.node`와 `_evict`다. [엔트리](../../engine.py) · [현재 LRU 정책](../../memory_engine.py)
+**제품 근거** · 설계 설명형이다. 비교 기준은 현재 `Entry.node`와 `_evict`다. [엔트리](../../src/core/engine.py) · [현재 LRU 정책](../../src/core/memory_engine.py)
 
 [직접 수행 체크](checklist.md#b5-1-e15) · [모의 평가](rehearsal.md#b5-1-e15)
 
@@ -263,7 +263,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e16) · [explanations](explanations.md#b5-1-e16) · [evidence](evidence.md#b5-1-e16) · [reproduction](reproduction.md#b5-1-e16) · [expert-qa](expert-qa.md#b5-1-e16)
 
-**제품 근거** · `_resize`, `_purge`와 실제 측정 스크립트. [해시맵](../../hash_map.py) · [엔진](../../engine.py) · [측정 코드](../../tests/measure_engine.py)
+**제품 근거** · `_resize`, `_purge`와 실제 측정 스크립트. [해시맵](../../src/structures/hash_map.py) · [엔진](../../src/core/engine.py) · [측정 코드](../../benchmarks/measure_engine.py)
 
 [직접 수행 체크](checklist.md#b5-1-e16) · [모의 평가](rehearsal.md#b5-1-e16)
 
@@ -279,7 +279,7 @@ Python 3.8 이상, 구현 진입점 및 현재 커밋 확인 후 새 테스트 �
 
 [answers](answers.md#b5-1-e17) · [explanations](explanations.md#b5-1-e17) · [evidence](evidence.md#b5-1-e17) · [reproduction](reproduction.md#b5-1-e17) · [expert-qa](expert-qa.md#b5-1-e17)
 
-**제품 근거** · `entry_bytes`와 Linux 최대 RSS 측정. [메모리 엔진](../../memory_engine.py) · [측정 코드](../../tests/measure_engine.py)
+**제품 근거** · `entry_bytes`와 Linux 최대 RSS 측정. [메모리 엔진](../../src/core/memory_engine.py) · [측정 코드](../../benchmarks/measure_engine.py)
 
 [직접 수행 체크](checklist.md#b5-1-e17) · [모의 평가](rehearsal.md#b5-1-e17)
 

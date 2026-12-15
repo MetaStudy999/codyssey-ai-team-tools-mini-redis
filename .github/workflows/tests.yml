@@ -1,0 +1,26 @@
+name: Mini Redis quality checks
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.8', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit, integration and CLI tests
+        run: python -B -m unittest discover -s tests -v
+      - name: Verify a small benchmark
+        run: python -B -m benchmarks.measure_engine 1000
+      - name: Verify document links
+        run: python -B scripts/check_docs.py

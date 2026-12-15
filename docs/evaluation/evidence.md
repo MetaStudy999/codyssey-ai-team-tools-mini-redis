@@ -10,7 +10,7 @@
 
 **확보 대상:** 6개 명령 구현 위치·CLI 출력·키 개수 및 없는 키 시험
 
-**원문/시험:** B5-1-R05 / B5-1-T05. [engine.py](../../engine.py) · [memory_engine.py](../../memory_engine.py) · [test_integration.py](../../tests/test_integration.py) · [실제 CLI 한 세션](../../tests/test_runtime.py).
+**원문/시험:** B5-1-R05 / B5-1-T05. [engine.py](../../src/core/engine.py) · [memory_engine.py](../../src/core/memory_engine.py) · [test_integration.py](../../tests/integration/test_integration.py) · [실제 CLI 한 세션](../../tests/runtime/test_runtime.py).
 
 ## B5-1-E02
 
@@ -18,7 +18,7 @@
 
 **확보 대상:** LRU 노드 순서·제거 코드·maxmemory 변경 및 키 목록
 
-**원문/시험:** B5-1-R06 / B5-1-T06. [memory_engine.py](../../memory_engine.py) · [linked_list.py](../../linked_list.py) · [test_memory_engine.py](../../tests/test_memory_engine.py).
+**원문/시험:** B5-1-R06 / B5-1-T06. [memory_engine.py](../../src/core/memory_engine.py) · [linked_list.py](../../src/structures/linked_list.py) · [test_memory_engine.py](../../tests/unit/test_memory_engine.py).
 
 ## B5-1-E03
 
@@ -26,7 +26,7 @@
 
 **확보 대상:** 메모리 계산 코드·INFO 출력·UTF-8 바이트 계산
 
-**원문/시험:** B5-1-R06 / B5-1-T06. [memory_engine.py](../../memory_engine.py) · [test_memory_engine.py](../../tests/test_memory_engine.py).
+**원문/시험:** B5-1-R06 / B5-1-T06. [memory_engine.py](../../src/core/memory_engine.py) · [test_memory_engine.py](../../tests/unit/test_memory_engine.py).
 
 ## B5-1-E04
 
@@ -34,7 +34,7 @@
 
 **확보 대상:** 최소 힙·만료 처리 코드·시간별 TTL/GET 출력
 
-**원문/시험:** B5-1-R07 / B5-1-T07. [ttl_engine.py](../../ttl_engine.py) · [engine.py](../../engine.py) · [test_ttl_engine.py](../../tests/test_ttl_engine.py).
+**원문/시험:** B5-1-R07 / B5-1-T07. [ttl_engine.py](../../src/core/ttl_engine.py) · [engine.py](../../src/core/engine.py) · [test_ttl_engine.py](../../tests/unit/test_ttl_engine.py).
 
 ## B5-1-E05
 
@@ -42,7 +42,7 @@
 
 **확보 대상:** 명령 파서·오류 분기·오류 문자열 및 이후 정상 명령
 
-**원문/시험:** B5-1-R01 / B5-1-T01; B5-1-R06 / B5-1-T06. [main.py](../../main.py) · [engine.py](../../engine.py) · [memory_engine.py](../../memory_engine.py) · [test_repl.py](../../tests/test_repl.py).
+**원문/시험:** B5-1-R01 / B5-1-T01; B5-1-R06 / B5-1-T06. [main.py](../../main.py) · [engine.py](../../src/core/engine.py) · [memory_engine.py](../../src/core/memory_engine.py) · [test_repl.py](../../tests/runtime/test_repl.py).
 
 ## B5-1-E06
 
@@ -50,7 +50,7 @@
 
 **확보 대상:** 노드 클래스 및 6개 메서드·연결 상태 시험
 
-**원문/시험:** B5-1-R02 / B5-1-T02. [linked_list.py](../../linked_list.py) · [test_linked_list.py](../../tests/test_linked_list.py).
+**원문/시험:** B5-1-R02 / B5-1-T02. [linked_list.py](../../src/structures/linked_list.py) · [test_linked_list.py](../../tests/unit/test_linked_list.py).
 
 ## B5-1-E07
 
@@ -58,7 +58,7 @@
 
 **확보 대상:** 해시 함수 코드·입력별 인덱스·분포
 
-**원문/시험:** B5-1-R03 / B5-1-T03. [hash_map.py](../../hash_map.py) · [test_hash_map.py](../../tests/test_hash_map.py).
+**원문/시험:** B5-1-R03 / B5-1-T03. [hash_map.py](../../src/structures/hash_map.py) · [test_hash_map.py](../../tests/unit/test_hash_map.py).
 
 ## B5-1-E08
 
@@ -66,7 +66,7 @@
 
 **확보 대상:** 충돌 처리 코드·같은 버킷 내 키별 값·삭제 결과
 
-**원문/시험:** B5-1-R03 / B5-1-T03. [hash_map.py](../../hash_map.py) · [test_hash_map.py](../../tests/test_hash_map.py).
+**원문/시험:** B5-1-R03 / B5-1-T03. [hash_map.py](../../src/structures/hash_map.py) · [test_hash_map.py](../../tests/unit/test_hash_map.py).
 
 ## B5-1-E09
 
@@ -74,7 +74,7 @@
 
 **확보 대상:** 확장 조건·재해싱 코드·이전/이후 용량·키 보존
 
-**원문/시험:** B5-1-R03 / B5-1-T03. [hash_map.py](../../hash_map.py) · [test_hash_map.py](../../tests/test_hash_map.py).
+**원문/시험:** B5-1-R03 / B5-1-T03. [hash_map.py](../../src/structures/hash_map.py) · [test_hash_map.py](../../tests/unit/test_hash_map.py).
 
 ## B5-1-E10
 
@@ -82,7 +82,7 @@
 
 **확보 대상:** 엔진·맵 엔트리와 리스트 노드 연결·LRU 순서
 
-**원문/시험:** B5-1-R02 / B5-1-T02; B5-1-R03 / B5-1-T03; B5-1-R06 / B5-1-T06. [engine.py](../../engine.py) · [memory_engine.py](../../memory_engine.py) · [test_memory_engine.py](../../tests/test_memory_engine.py).
+**원문/시험:** B5-1-R02 / B5-1-T02; B5-1-R03 / B5-1-T03; B5-1-R06 / B5-1-T06. [engine.py](../../src/core/engine.py) · [memory_engine.py](../../src/core/memory_engine.py) · [test_memory_engine.py](../../tests/unit/test_memory_engine.py).
 
 ## B5-1-E11
 
@@ -90,7 +90,7 @@
 
 **확보 대상:** 참조 연결 코드·노드 이동 연산 수·충돌 시 분석
 
-**원문/시험:** B5-1-R02 / B5-1-T02; B5-1-R03 / B5-1-T03; B5-1-R06 / B5-1-T06. [hash_map.py](../../hash_map.py) · [linked_list.py](../../linked_list.py) · [test_linked_list.py](../../tests/test_linked_list.py).
+**원문/시험:** B5-1-R02 / B5-1-T02; B5-1-R03 / B5-1-T03; B5-1-R06 / B5-1-T06. [hash_map.py](../../src/structures/hash_map.py) · [linked_list.py](../../src/structures/linked_list.py) · [test_linked_list.py](../../tests/unit/test_linked_list.py).
 
 ## B5-1-E12
 
@@ -98,7 +98,7 @@
 
 **확보 대상:** 힙 push/pop/peek·만료 스케줄·지연 삭제 검증
 
-**원문/시험:** B5-1-R04 / B5-1-T04; B5-1-R07 / B5-1-T07. [min_heap.py](../../min_heap.py) · [engine.py](../../engine.py) · [ttl_engine.py](../../ttl_engine.py) · [test_min_heap.py](../../tests/test_min_heap.py).
+**원문/시험:** B5-1-R04 / B5-1-T04; B5-1-R07 / B5-1-T07. [min_heap.py](../../src/structures/min_heap.py) · [engine.py](../../src/core/engine.py) · [ttl_engine.py](../../src/core/ttl_engine.py) · [test_min_heap.py](../../tests/unit/test_min_heap.py).
 
 ## B5-1-E13
 
@@ -106,7 +106,7 @@
 
 **확보 대상:** 저장·메모리 갱신·LRU 제거 코드와 INFO 전후 수치
 
-**원문/시험:** B5-1-R05 / B5-1-T05; B5-1-R06 / B5-1-T06. [memory_engine.py](../../memory_engine.py) · [test_memory_engine.py](../../tests/test_memory_engine.py).
+**원문/시험:** B5-1-R05 / B5-1-T05; B5-1-R06 / B5-1-T06. [memory_engine.py](../../src/core/memory_engine.py) · [test_memory_engine.py](../../tests/unit/test_memory_engine.py).
 
 ## B5-1-E14
 
@@ -114,7 +114,7 @@
 
 **확보 대상:** GET 분기·TTL 삭제·LRU 순서 및 메모리 갱신
 
-**원문/시험:** B5-1-R05 / B5-1-T05; B5-1-R07 / B5-1-T07. [engine.py](../../engine.py) · [memory_engine.py](../../memory_engine.py) · [test_ttl_engine.py](../../tests/test_ttl_engine.py).
+**원문/시험:** B5-1-R05 / B5-1-T05; B5-1-R07 / B5-1-T07. [engine.py](../../src/core/engine.py) · [memory_engine.py](../../src/core/memory_engine.py) · [test_ttl_engine.py](../../tests/unit/test_ttl_engine.py).
 
 ## B5-1-E15
 
@@ -122,7 +122,7 @@
 
 **확보 대상:** LRU 실제 설계와 LFU 제안 비교표
 
-**원문/시험:** B5-1-R02 / B5-1-T02; B5-1-R03 / B5-1-T03; B5-1-R06 / B5-1-T06. [hash_map.py](../../hash_map.py) · [linked_list.py](../../linked_list.py) · [LFU 설계 답변](answers.md#b5-1-e15).
+**원문/시험:** B5-1-R02 / B5-1-T02; B5-1-R03 / B5-1-T03; B5-1-R06 / B5-1-T06. [hash_map.py](../../src/structures/hash_map.py) · [linked_list.py](../../src/structures/linked_list.py) · [LFU 설계 답변](answers.md#b5-1-e15).
 
 ## B5-1-E16
 
@@ -130,7 +130,7 @@
 
 **실측:** 10만 건 SET/GET 총 시간 근거에 체인 분포와 동시 만료 비용을 추가했다. 이 입력에서 버킷 262,144개 중 85,999개를 사용했고, 최장 체인은 3이었다. 같은 시각에 만료시킨 10만 건을 정리하는 `DBSIZE` 명령은 0.905087초였다. 파싱과 재해싱의 개별 소요 시간은 미측정이다.
 
-**원문/시험:** B5-1-R02 / B5-1-T02; B5-1-R03 / B5-1-T03; B5-1-R04 / B5-1-T04; B5-1-R06 / B5-1-T06; B5-1-R07 / B5-1-T07. [hash_map.py](../../hash_map.py) · [engine.py](../../engine.py) · [기존 SET/GET 측정](../progress.md#1만10만-건-측정) · [충돌 분포와 만료 측정](../progress.md#10만-건-충돌-분포와-만료-처리).
+**원문/시험:** B5-1-R02 / B5-1-T02; B5-1-R03 / B5-1-T03; B5-1-R04 / B5-1-T04; B5-1-R06 / B5-1-T06; B5-1-R07 / B5-1-T07. [hash_map.py](../../src/structures/hash_map.py) · [engine.py](../../src/core/engine.py) · [기존 SET/GET 측정](../progress.md#1만10만-건-측정) · [충돌 분포와 만료 측정](../progress.md#10만-건-충돌-분포와-만료-처리).
 
 ## B5-1-E17
 
@@ -138,4 +138,7 @@
 
 **실측:** Python 3.12.3의 별도 프로세스에서 빈 엔진의 최대 RSS는 11,644 KiB, 10만 건을 채운 엔진은 44,244 KiB였다. 공식 논리 바이트는 각각 0과 688,890이었다. RSS에는 런타임 및 할당 비용이 포함되므로 개별 객체 비용을 추정할 때는 별도 측정이 필요하다.
 
-**원문/시험:** B5-1-R06 / B5-1-T06. [memory_engine.py](../../memory_engine.py) · [최대 RSS 대조](../progress.md#10만-건-충돌-분포와-만료-처리).
+**원문/시험:** B5-1-R06 / B5-1-T06. [memory_engine.py](../../src/core/memory_engine.py) · [최대 RSS 대조](../progress.md#10만-건-충돌-분포와-만료-처리).
+
+### 개선 브랜치 추가 근거
+기존 문항별 근거 및 관측 환경은 보존한다. 새 코드 경로와 72개 회귀/정합성 시험, 입력 크기별 성능 데이터는 [구조 개선 검증](../evidence/verification.md), 설계 흐름과 이유는 [통합 설계](../design/README.md)에서 확인한다. 정식 평가 및 사용자 수행은 미확인이다.

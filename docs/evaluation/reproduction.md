@@ -50,7 +50,7 @@
 
 **재현** · `python3 -B -m unittest discover -s tests -p test_linked_list.py -v`
 
-**확인** · 빈·단일·다중 노드 시험 결과를 확인한다. 참조를 알고 있는 노드의 삽입·삭제·이동에서 바뀌는 링크를 그린다. [소스](../../linked_list.py)
+**확인** · 빈·단일·다중 노드 시험 결과를 확인한다. 참조를 알고 있는 노드의 삽입·삭제·이동에서 바뀌는 링크를 그린다. [소스](../../src/structures/linked_list.py)
 
 ## B5-1-E07
 
@@ -58,7 +58,7 @@
 
 **재현** · `python3 -B -c 'from hash_map import HashMap; m = HashMap(); print(m._hash("a"), m._index("a"), m._index("e"))'`
 
-**확인** · 기본 버킷이 4개일 때 a의 해시 97과 인덱스 1을 계산하고 e도 인덱스 1인 이유를 설명한다. [소스](../../hash_map.py)
+**확인** · 기본 버킷이 4개일 때 a의 해시 97과 인덱스 1을 계산하고 e도 인덱스 1인 이유를 설명한다. [소스](../../src/structures/hash_map.py)
 
 ## B5-1-E08
 
@@ -74,7 +74,7 @@
 
 **재현** · `python3 -B -m unittest discover -s tests -p test_hash_map.py -v`에서 E08의 결과를 재사용한다. `test_threshold`와 `test_rehash`를 확인한다.
 
-**확인** · 4개 버킷에 3개가 들어가도 용량이 4다. 4번째 엔트리에서 용량이 8이 되며 기존 값의 조회가 성공한다. [기존 시험](../../tests/test_hash_map.py)
+**확인** · 4개 버킷에 3개가 들어가도 용량이 4다. 4번째 엔트리에서 용량이 8이 되며 기존 값의 조회가 성공한다. [기존 시험](../../tests/unit/test_hash_map.py)
 
 ## B5-1-E10
 
@@ -88,7 +88,7 @@
 
 **공식 질의:** O(1) LRU 달성 원리를 “조회(해시) + 갱신(리스트 이동)” 관점에서 설명할 수 있는가?
 
-**재현** · E06·E08의 결과를 재사용하거나 각각 `python3 -B -m unittest discover -s tests -p test_linked_list.py -v`와 `python3 -B -m unittest discover -s tests -p test_hash_map.py -v`를 실행한다. [해시 조회](../../hash_map.py)와 [노드 이동](../../linked_list.py) 소스를 비교한다.
+**재현** · E06·E08의 결과를 재사용하거나 각각 `python3 -B -m unittest discover -s tests -p test_linked_list.py -v`와 `python3 -B -m unittest discover -s tests -p test_hash_map.py -v`를 실행한다. [해시 조회](../../src/structures/hash_map.py)와 [노드 이동](../../src/structures/linked_list.py) 소스를 비교한다.
 
 **확인** · 평균 해시 조회 비용과 참조를 알고 있는 리스트 이동 비용을 구분한다. 긴 충돌 체인과 명령 시작 시 만료 정리는 별도로 설명한다.
 
@@ -112,7 +112,7 @@
 
 **공식 질의:** GET 명령어 전체 흐름을 순서대로 설명할 수 있는가? (TTL 확인→삭제 여부→값 반환→LRU 갱신 조건)
 
-**재현** · E04에서 실제 만료된 키를 조회한다. `python3 -B -m unittest discover -s tests -p test_ttl_engine.py -k test_accounting -v` 및 [GET 분기](../../engine.py)를 참고한다.
+**재현** · E04에서 실제 만료된 키를 조회한다. `python3 -B -m unittest discover -s tests -p test_ttl_engine.py -k test_accounting -v` 및 [GET 분기](../../src/core/engine.py)를 참고한다.
 
 **확인** · 만료 확인 → 삭제 → 없는 키 결과와 살아 있는 키의 LRU 갱신을 구분한다.
 
@@ -128,7 +128,7 @@
 
 **공식 질의:** “데이터가 10만 건으로 늘어나면 현재 구조에서 병목이 될 수 있는 부분은 어디이며, 어떻게 개선할 수 있는가?”에 답변할 수 있는가?
 
-**재현** · Linux에서 `PYTHONPATH=. python3 -B tests/measure_engine.py 100000`. 이전 SET/GET 시간과 비교할 때는 [기존 측정 기록](../progress.md#1만10만-건-측정)을 사용한다.
+**재현** · Linux에서 `python3 -B -m benchmarks.measure_engine 100000`. 이전 SET/GET 시간과 비교할 때는 [기존 측정 기록](../progress.md#1만10만-건-측정)을 사용한다.
 
 **확인** · 입력 10만 건의 체인 분포와 일괄 만료 시간을 기록한다. 정리 뒤 키 수·힙 크기·사용량·자동 제거 횟수는 0이다.
 
@@ -136,6 +136,6 @@
 
 **공식 질의:** “used_memory에 자료구조 오버헤드까지 포함하는 모델로 바꾸면 무엇이 달라지고, 공정한 비교/채점을 위해 어떤 보정이 필요할지” 설명할 수 있는가?
 
-**재현** · Linux에서 `PYTHONPATH=. python3 -B tests/measure_engine.py 0`과 `PYTHONPATH=. python3 -B tests/measure_engine.py 100000`을 각각 실행한다. E16의 10만 건 결과를 재사용할 수 있다.
+**재현** · Linux에서 `python3 -B -m benchmarks.measure_engine 0`과 `python3 -B -m benchmarks.measure_engine 100000`을 각각 실행한다. E16의 10만 건 결과를 재사용할 수 있다.
 
 **확인** · 10만 건의 논리 바이트 688,890과 두 프로세스의 최대 RSS를 별도로 기록한다. 환경, 입력 형식, 측정 시점과 기준선은 [실측 기록](../progress.md#10만-건-충돌-분포와-만료-처리)과 대조한다.

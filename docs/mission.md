@@ -336,8 +336,8 @@ mini-redis> HELLO
 ## 저장소 운영 참고 (미션 원문과 구분)
 
 - [공통 AI 운영 지침 AGENTS.md](../AGENTS.md) V1.0.0
-- [기존 확정 학습 목차 (10장)](../backup/README.md)
-- [기존 자료 백업](../backup/)
+- [기존 확정 학습 목차 (10장)](../archive/legacy/README.md)
+- [기존 자료 백업](../archive/legacy/)
 - [진행 관리](progress.md)
 - [미션 Notion 자료](https://app.notion.com/p/aimetalab/5-1-4339bf5712b680ffa5cecea362f0de6b)
 - [별도 평가항목 Notion 자료](https://app.notion.com/p/aimetalab/5-1-4339bf5712b680ac84f2cb0cc07f06b1)
