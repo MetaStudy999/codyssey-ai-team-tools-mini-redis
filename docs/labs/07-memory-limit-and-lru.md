@@ -1,6 +1,8 @@
 # B5-1 제7장 실습. 메모리 제한과 LRU 자동 제거
 
-> Python 3.13.5 독립 시험 10/10 PASS. 전체 CLI, 공개 TTL 및 사용자 수행 NOT_VERIFIED.
+> 실습 V1.1 · 초판 독립 예제 10/10 PASS. 현행 통합 제품: 필수 명령 10종·필수 요구사항 8묶음 검증, Python 3.8/3.12 각각 80/80 PASS ([기준 CI](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/actions/runs/49644255859)). 학습자 직접 수행·공식 재평가는 미확인.
+
+현재 결과와 학습 지침은 [최신 평가·교안 정리](../evaluation/curriculum-readiness.md)를 참고한다. 본문의 독립 예제·초판 측정값은 당시 학습 기록이며 현재 제품 시험과는 구분한다. 독립 예제는 새 임시 폴더에서만 실행하고 저장소의 제품 파일을 덮어쓰지 않는다. 현행 제품은 저장소 루트에서 `python3 -B main.py`, `python3 -B -m unittest discover -s tests -v`로 확인한다.
 
 [교안](../chapters/07-memory-limit-and-lru.md) · [평가 안내](../evaluation/EVALUATION_GUIDE.md)
 
@@ -505,11 +507,11 @@ PY
 - memory_engine.py SHA-256: 37f5647f753e5e114d7b68c7f9ce2040d1cbc1dee8291865e3fc7c39b39abfe3
 - test_memory_engine.py SHA-256: de8788325ccd47a6bb8d89d2cc624742a5221754db653d18c589043b6643fbc1
 
-Python 3.8 실제 실행, 전체 CLI 및 사용자 재현 미검증. 실제 사용량이 어긋나면 키/값 길이와 삭제 경로를 확인한다.
+초판 독립 예제의 Python 3.8 및 사용자 재현은 미검증. 현행 제품의 전체 CLI는 PASS. 실제 사용량이 어긋나면 키/값 길이와 삭제 경로를 확인한다.
 
 ## 사용자 수행 기록
 
 - [ ] 10개 시험 및 원문 예제 직접 실행
 - [ ] E02/E03/E13 설명·코드·재현
 - [ ] 환경·날짜·커밋·실제 출력 기록
-- [ ] 사용자 숙달 및 전체 통합: NOT_VERIFIED
+- [ ] 사용자 숙달: NOT_VERIFIED (현행 통합 PASS)

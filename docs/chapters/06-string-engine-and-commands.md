@@ -1,6 +1,8 @@
 # B5-1 제6장. String 저장 엔진과 기본 명령어
 
-> 교안 V1.0 · 공식 원문 4.2.1~4.2.7 기반. 독립 시험 8/8 PASS. 메모리 제한, 공개 TTL 및 전체 CLI는 후속 장 범위다.
+> 교안 V1.1 · 초판 독립 예제 8/8 PASS. 현행 통합 제품: 필수 명령 10종·필수 요구사항 8묶음 검증, Python 3.8/3.12 각각 80/80 PASS ([기준 CI](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/actions/runs/49644255859)). 학습자 직접 수행·공식 재평가는 미확인.
+
+현재 결과와 학습 지침은 [최신 평가·교안 정리](../evaluation/curriculum-readiness.md)를 참고한다. 본문의 독립 예제·초판 측정값은 당시 학습 기록이며 현재 제품 시험과는 구분한다.
 
 [제5장](05-min-heap.md) · [공식 원문](../mission.md) · [실습](../labs/06-string-engine-and-commands.md)
 
@@ -25,6 +27,8 @@ flowchart LR
 ```
 
 만료 시간은 단조 시계(monotonic clock)의 내부 시각으로 비교한다. 시험은 가상 시계를 주입하므로 실제 대기 없이 경계값을 확인할 수 있다. 공개 EXPIRE/TTL 명령은 제8장에 구현한다. schedule_for_test는 시험 전용 내부 함수이다.
+
+해시맵과 이중 연결 리스트를 함께 써야 하는 이유(E10·E11): GET b에서 해시맵이 b의 엔트리와 노드 참조를 평균 O(1)에 찾고, 리스트가 해당 노드를 O(1)에 머리로 이동한다. 해시맵만 쓰면 최근 사용 순서를 바로 찾지 못하고 리스트만 쓰면 키 조회를 위해 O(n) 순회가 필요하다.
 
 ## 6.2 SET/GET·성공 시 LRU 추적 연결
 
@@ -57,6 +61,8 @@ DEL은 엔트리의 만료 상태를 무효화하고 리스트 노드 및 해시
 | KEYS | 키를 한 줄씩 표시, 비어 있으면 (empty array) |
 
 KEYS의 정렬 순서는 요구되지 않으며 패턴 매칭도 범위 밖이다. shlex.split은 따옴표를 처리하고 json.dumps는 문자열 표시에서 따옴표·특수문자를 안전하게 표현한다. 공개 명령의 문법, 전체 반복 입력(REPL), 메모리 및 TTL 통합은 후속 장에서 완성한다.
+
+**현행 CLI 명령 예시(E01·E14):** 빈 저장소에서 순서대로 SET a x → OK, GET a → "x", EXISTS a → (integer) 1, DBSIZE → (integer) 1, KEYS → "a", DEL a → (integer) 1, GET a → (nil). KEYS는 전체 유효 키 목록이며 패턴 검색·정렬은 필수 범위가 아니다. 현재 제품 GET 순서는 ① 만료 정리 ② 해시 조회 ③ 없으면 (nil) ④ 있으면 노드 머리 이동 ⑤ 값 반환이다. 성공한 SET/GET만 LRU 순서를 갱신한다. [실제 통합 출력](../evidence/captures/cli-functional.txt).
 
 ## 평가 연결
 

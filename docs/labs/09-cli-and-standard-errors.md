@@ -1,6 +1,8 @@
 # B5-1 제9장 실습. CLI와 표준 오류 처리
 
-> Python 3.13.5 REPL 및 엔진 연결 시험 10/10 PASS. 실제 사용자 환경 및 전체 인수 NOT_VERIFIED.
+> 실습 V1.1 · 초판 REPL 예제 10/10 PASS. 현행 통합 제품: 필수 명령 10종·필수 요구사항 8묶음 검증, Python 3.8/3.12 각각 80/80 PASS ([기준 CI](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/actions/runs/49644255859)). 학습자 직접 수행·공식 재평가는 미확인.
+
+현재 결과와 학습 지침은 [최신 평가·교안 정리](../evaluation/curriculum-readiness.md)를 참고한다. 본문의 독립 예제·초판 측정값은 당시 학습 기록이며 현재 제품 시험과는 구분한다. 독립 예제는 새 임시 폴더에서만 실행하고 저장소의 제품 파일을 덮어쓰지 않는다. 현행 제품은 저장소 루트에서 `python3 -B main.py`, `python3 -B -m unittest discover -s tests -v`로 확인한다.
 
 [교안](../chapters/09-cli-and-standard-errors.md) · [평가 안내](../evaluation/EVALUATION_GUIDE.md)
 
@@ -557,4 +559,4 @@ python3 main.py
 
 - [ ] 10개 시험 재현 및 실제 출력·환경·날짜·커밋 기록
 - [ ] E01/E05 설명과 시연
-- [ ] 전체 미션·최소 버전 호환·사용자 숙달: NOT_VERIFIED
+- [ ] 사용자 숙달: NOT_VERIFIED (현행 제품 통합·최소 버전 CI PASS)

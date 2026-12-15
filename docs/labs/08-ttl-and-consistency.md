@@ -1,6 +1,8 @@
 # B5-1 제8장 실습. 최소 힙 기반 TTL과 일관성 관리
 
-> Python 3.13.5 독립 시험 11/11 PASS. 최종 CLI 및 사용자 재현 NOT_VERIFIED.
+> 실습 V1.1 · 초판 독립 예제 11/11 PASS. 현행 통합 제품: 필수 명령 10종·필수 요구사항 8묶음 검증, Python 3.8/3.12 각각 80/80 PASS ([기준 CI](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/actions/runs/49644255859)). 학습자 직접 수행·공식 재평가는 미확인.
+
+현재 결과와 학습 지침은 [최신 평가·교안 정리](../evaluation/curriculum-readiness.md)를 참고한다. 본문의 독립 예제·초판 측정값은 당시 학습 기록이며 현재 제품 시험과는 구분한다. 독립 예제는 새 임시 폴더에서만 실행하고 저장소의 제품 파일을 덮어쓰지 않는다. 현행 제품은 저장소 루트에서 `python3 -B main.py`, `python3 -B -m unittest discover -s tests -v`로 확인한다.
 
 [교안](../chapters/08-ttl-and-consistency.md) · [평가 안내](../evaluation/EVALUATION_GUIDE.md)
 
@@ -552,11 +554,11 @@ PY
 - ttl_engine.py SHA-256: c42ab6936909685722a24173d405dab6072209c9d65459f847f5b3d9844c5a5a
 - test_ttl_engine.py SHA-256: 8d04ce2a8c7ac70e2d44fbb31aeec684e599a81487017ef7be41c327e7064bc2
 
-Python 3.8 실제 실행 및 사용자 숙달, 전체 REPL은 미검증. 실패하면 시계·현재 유효 만료·힙 루트·메모리 차감 경로를 확인한다.
+초판 독립 예제의 Python 3.8 및 사용자 숙달은 미검증. 현행 전체 REPL은 PASS. 실패하면 시계·현재 유효 만료·힙 루트·메모리 차감 경로를 확인한다.
 
 ## 사용자 수행 기록
 
 - [ ] 11개 시험 및 예제 직접 실행
 - [ ] E04/E12/E14 개념·근거·재현 설명
 - [ ] 실행 날짜·환경·커밋·출력 기록
-- [ ] 전체 CLI 및 사용자 숙달: NOT_VERIFIED
+- [ ] 사용자 숙달: NOT_VERIFIED (현행 CLI PASS)

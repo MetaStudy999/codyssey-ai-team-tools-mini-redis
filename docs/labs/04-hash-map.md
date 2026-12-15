@@ -1,6 +1,8 @@
 # B5-1 제4장 실습. 해시맵 직접 구현
 
-> 독립 코드 예제 8/8 PASS (Python 3.13.5). 전체 CLI·LRU·TTL 및 사용자 환경 NOT_VERIFIED.
+> 실습 V1.1 · 초판 독립 예제 8/8 PASS. 현행 통합 제품: 필수 명령 10종·필수 요구사항 8묶음 검증, Python 3.8/3.12 각각 80/80 PASS ([기준 CI](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/actions/runs/49644255859)). 학습자 직접 수행·공식 재평가는 미확인.
+
+현재 결과와 학습 지침은 [최신 평가·교안 정리](../evaluation/curriculum-readiness.md)를 참고한다. 본문의 독립 예제·초판 측정값은 당시 학습 기록이며 현재 제품 시험과는 구분한다. 독립 예제는 새 임시 폴더에서만 실행하고 저장소의 제품 파일을 덮어쓰지 않는다. 현행 제품은 저장소 루트에서 `python3 -B main.py`, `python3 -B -m unittest discover -s tests -v`로 확인한다.
 
 [교안](../chapters/04-hash-map.md) · [평가 안내](../evaluation/EVALUATION_GUIDE.md)
 
@@ -209,7 +211,7 @@ a/e 충돌 및 세 키→네 키의 용량 변화를 직접 설명한다. 시험
 - hash_map.py SHA-256: 957f249df1feff84f2bf1b62bc808371da7e7d01090c6e9a42f5a06de1dcfe5d
 - test_hash_map.py SHA-256: 70e813d99e424dc2b10a0584051c53bbe5f876044e46bf35568011909826b75e
 
-Python 3.8 실제 시험 및 사용자 재현은 미실시. 제품 통합은 미검증. 키는 문자열 계약이며 지원 외 자료형 시험은 후속 범위다.
+초판 독립 예제의 Python 3.8 및 사용자 환경 시험은 미실시. 현행 제품은 기준 CI에서 통합 검증 완료. 키는 문자열 계약이며 지원 외 자료형 시험은 후속 범위다.
 
 오류 대응: 모듈 미발견 시 파일 경로를 확인한다. 키 유실 시 _resize의 following 및 새 인덱스를 확인한다. 시험 실패 시 실제 입력·출력과 원인을 기록한다.
 
@@ -218,6 +220,6 @@ Python 3.8 실제 시험 및 사용자 재현은 미실시. 제품 통합은 미
 - [ ] 8개 시험을 직접 실행하고 결과를 기록한다.
 - [ ] E07/E08/E09를 코드와 연결하여 설명한다.
 - [ ] 실제 사용자 환경 및 날짜·Git 커밋·출력 기록: 미기록.
-- [ ] 전체 미션 통합 및 사용자 숙달: NOT_VERIFIED.
+- [ ] 사용자 숙달: NOT_VERIFIED (현행 제품 통합은 PASS).
 
 실습 후 원래 저장소로 이동하고 본인이 만든 임시 폴더만 확인하여 정리한다.
