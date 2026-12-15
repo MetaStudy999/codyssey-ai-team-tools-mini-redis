@@ -308,3 +308,7 @@ KP01~KP10의 [PR #2](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini
 ## CP01~CP10 교안·평가 최신화 — 2026-12-16 KST
 
 네이토 두 번째 제공 결과는 88%(15/17, E16/E17 FAIL). 기존 12장·12실습의 목차·독립 코드·제품 코드와 80개 시험을 보존하고 설명과 구형 상태 문구를 최신화했다. [17문항 대응 및 잔여 검증](evaluation/curriculum-readiness.md). 공식 재평가 및 사용자 직접 수행은 미확인이다. 기준 main CI Python 3.8/3.12 각각 80/80 PASS.
+
+## EP01~EP07 최종 사전평가 대비 — 2026-12-16 KST
+
+사용자 승인으로 마지막 평가 전 README, E16·E17 답변/교안/설명, 관련 시연·발표 원고와 검증 연결을 정리했다. [최신 평가 대응](evaluation/curriculum-readiness.md). 기준 main de20776의 GitHub Actions Python 3.8/3.12 각각 80/80 PASS. 공식 원문과 제품 코드·시험·교안 목차·독립 실습 코드 유지. 새 공식 평가 및 사용자 직접 실습은 미확인.
