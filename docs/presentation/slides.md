@@ -21,7 +21,7 @@
 
 키 길이가 고정되고 충돌이 고르게 분포할 때 해시맵 조회는 평균 O(1)이다. 참조가 있는 리스트 노드 이동은 O(1)이다.
 
-[해시맵](../../hash_map.py) · [연결 리스트](../../linked_list.py) · [힙](../../min_heap.py)
+[해시맵](../../src/structures/hash_map.py) · [연결 리스트](../../src/structures/linked_list.py) · [힙](../../src/structures/min_heap.py)
 
 ## 03. 아키텍처
 
@@ -39,7 +39,7 @@ flowchart LR
 
 유효한 명령은 먼저 만료를 정리한다. 키가 만료되면 같은 삭제 경로에서 사용량과 리스트도 갱신한다.
 
-[CLI](../../main.py) · [문자열 엔진](../../engine.py) · [메모리 엔진](../../memory_engine.py) · [TTL 엔진](../../ttl_engine.py)
+[CLI](../../main.py) · [문자열 엔진](../../src/core/engine.py) · [메모리 엔진](../../src/core/memory_engine.py) · [TTL 엔진](../../src/core/ttl_engine.py)
 
 ## 04. 핵심 기능
 
@@ -80,7 +80,7 @@ flowchart LR
 - 만료 시각을 정수 나노초로 비교하고 남은 초를 정수끼리 계산하도록 수정했다.
 - 기존 시험에서 최댓값과 1초 경과 뒤 값이 정확히 일치했다.
 
-[원본 실패와 수정본 시험 기록](../progress.md#시험-명령과-결과) · [경계 시험 코드](../../tests/test_runtime.py)
+[원본 실패와 수정본 시험 기록](../progress.md#시험-명령과-결과) · [경계 시험 코드](../../tests/runtime/test_runtime.py)
 
 ## 08. 한계
 
@@ -108,3 +108,14 @@ python3 -B -X utf8 main.py
 - 동시 만료 시간과 최대 RSS에서 어떤 결론을 낼 수 있나?
 
 [문항별 답변](../evaluation/answers.md) · [모의 평가 질문](../evaluation/rehearsal.md)
+
+---
+
+### 기존 발표 순서 유지 — 구조 개선 근거 참고
+
+새 슬라이드를 요구하는 내용이 아니라 앞의 기존 10개 슬라이드 발표자 근거를 보강하는 연결 목록이다.
+
+- 기술 선택과 아키텍처(02~03): [실제 구조도](../../assets/diagrams/architecture.md) · [객체 모델](../design/data-model.md) · [클래스 관계](../design/class-design.md).
+- 핵심 명령 구현·시연: [명령별 처리 흐름](../design/command-flow.md) · [명령 명세](../design/command-spec.md).
+- 기능 검증과 성능: [신규 72개 시험 및 1천/1만/10만 건 관측](../evidence/verification.md).
+- 한계와 질의응답: [복잡도](../design/complexity.md) · [정합성](../design/invariants.md) · [17문항 추적표](../evaluation/traceability.md).

@@ -4,7 +4,7 @@
 
 > 필수 명령 10종을 실행할 수 있다. 시험 결과와 학습자 검증 상태는 [진행 기록](docs/progress.md#mission-dev-20261212-01)에 있다.
 
-**대상별 바로가기:** [AI 평가·전문가](docs/evaluation/EVALUATION_GUIDE.md) · [입문자](#13-장별-따라하기) · [개발자](#12-빠른-시작) · [발표·포트폴리오](#19-발표-및-포트폴리오) · [AI 운영 지침](AGENTS.md)
+**대상별 바로가기:** [통합 설계](docs/design/README.md) · [AI 평가·전문가](docs/evaluation/EVALUATION_GUIDE.md) · [입문자](#13-장별-따라하기) · [개발자](#12-빠른-시작) · [발표·포트폴리오](#19-발표-및-포트폴리오) · [AI 운영 지침](AGENTS.md)
 
 ## 01. 프로젝트 소개
 정보를 엄청 빠르게 찾아주는 작은 저장소 만들기 — 해시맵·이중 연결 리스트·최소 힙을 직접 구현해 메모리 기반 키-값 저장소의 원리를 학습한다.
@@ -39,15 +39,39 @@
 Python 3.8 이상. 내장 dict/set/collections 금지, 고정 길이 배열·인덱스 접근 수준 저장소는 원문 허용 범위 내 선택. 네트워크·영속성·복잡 자료형·동시성은 필수 범위 아님.
 
 ## 08. 시스템 아키텍처
-CLI/REPL → 명령 파서 → 저장 엔진 → 해시맵(키 조회), 이중 연결 리스트(LRU), 최소 힙(TTL) → Redis 스타일 출력.
+CLI/REPL → 공통 명령 파서(1회) → TTL·메모리·기본 엔진 → 해시맵(키 조회), 이중 연결 리스트(LRU), 최소 힙(TTL) → Redis 스타일 출력. [아키텍처 및 의존 관계](docs/design/architecture.md) · [명령 흐름](docs/design/command-flow.md).
 
 ## 09. 내부 동작 원리
 명령 전 만료 확인 → 키 연산 → 성공한 SET/GET에 LRU 갱신 → UTF-8 키/값 바이트 합산 → 한도 초과 시 LRU 제거 또는 단일 엔트리 OOM. SET 덮어쓰기는 TTL 초기화, DEL은 관련 구조 제거.
 
 ## 10. 프로젝트 구조
-- CLI와 명령 처리 · [main.py](main.py), [engine.py](engine.py), [memory_engine.py](memory_engine.py), [ttl_engine.py](ttl_engine.py)
-- 자료구조 · [hash_map.py](hash_map.py), [linked_list.py](linked_list.py), [min_heap.py](min_heap.py)
-- [시험](tests/), [미션](docs/mission.md), [평가](docs/evaluation/criteria.md), [보관 교안](backup/docs/)
+```text
+main.py                   실행 진입점 (기존 명령 유지)
+src/
+  cli.py                  사용자 명령 입력 및 출력
+  core/                   Engine → MemoryEngine → TTLEngine
+  structures/             해시맵, 이중 연결 리스트, 최소 힙
+tests/
+  unit/                   개별 자료구조·엔진 검증
+  integration/            명령 및 정합성 검증
+  runtime/                실제 CLI 검증
+benchmarks/               입력 크기별 성능 측정
+docs/
+  design/                 통합 설계 및 코드·알고리즘 안내
+  chapters/               기존 12장 교안
+  labs/                   기존 12장 독립 실습
+  evaluation/             공식 17문항 추적 및 재현
+  presentation/           기존 발표 슬라이드 원고·대본·데모
+  evidence/               신규 검증 결과
+assets/diagrams/          실제 구현 관계도
+archive/legacy/           기존 백업 원본
+scripts/                  문서 경로 검증
+.github/workflows/        자동 시험
+```
+
+[통합 설계](docs/design/README.md) · [실제 소스](src/) · [시험](tests/) · [성능 측정](benchmarks/) · [기존 보관 교안](archive/legacy/docs/).
+
+루트의 고전적인 모듈 파일명은 기존 실습과 가져오기(import) 호환용이며, 실제 구현은 src/에 한 번만 정의한다. 제3~11장 독립 실습은 실습 문서의 임시 작업 폴더에서 재현하고 제품 코드를 덮어쓰지 않는다.
 
 ## 11. 개발환경
 Python 3.8 이상. 실제 Python 버전 및 개발 경로를 실습 전에 확인한다. 내장 자료형 제한을 코드 검토와 시험으로 확인한다.
@@ -64,7 +88,7 @@ python3 -B main.py
 
 ## 13. 장별 따라하기
 
-공식 미션 및 평가항목에 연결된 12장 학습 목차이다. 과거 자료는 [원본 백업](backup/)에서 참고한다. 공식 평가 질문은 평가 원문에 있다.
+공식 미션 및 평가항목에 연결된 12장 학습 목차이다. 과거 자료는 [원본 백업](archive/legacy/)에서 참고한다. 공식 평가 질문은 평가 원문에 있다.
 
 ### 제1장. 미션 이해와 메모리 저장소의 원리
 
@@ -186,7 +210,7 @@ python3 -B main.py
 python3 -B -m unittest discover -s tests -v
 ```
 
-[요구사항·시험 추적표](docs/evaluation/traceability.md) · [실행 환경과 결과](docs/progress.md#시험-명령과-결과)
+[요구사항·시험 추적표](docs/evaluation/traceability.md) · [신규 구조 검증 증거](docs/evidence/verification.md) · [과거 실행 기록](docs/progress.md#시험-명령과-결과). 성능은 Linux에서 `python3 -B -m benchmarks.measure_engine 1000`으로 재현한다.
 
 ## 16. 평가 준비
 [공식 평가 원문](docs/evaluation/criteria.md) · [요구사항 및 평가 추적표](docs/evaluation/traceability.md) · [미션 요구사항](docs/mission.md)
@@ -210,4 +234,4 @@ python3 -B -m unittest discover -s tests -v
 ## 20. 개발 이력 및 참고 자료
 작업별 커밋과 검증 기록은 [진행 기록](docs/progress.md#mission-dev-20261212-01)에서 확인할 수 있다.
 
-[Git 이력](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/commits/main/) · [원본 백업](backup/) · [이전 목차 원본(참고)](backup/README.md) · [공통 운영 지침](AGENTS.md). 기술 선택 기록·라이선스·사용자 직접 수행 기록은 확인 후 반영한다.
+[Git 이력](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/commits/main/) · [원본 백업](archive/legacy/) · [이전 목차 원본(참고)](archive/legacy/README.md) · [공통 운영 지침](AGENTS.md). [기술 선택 기록](docs/design/decisions.md). 라이선스 및 사용자 직접 수행 기록은 별도 확인이 필요하다.

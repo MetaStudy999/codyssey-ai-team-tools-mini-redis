@@ -20,7 +20,7 @@
 초기 표준화 6종 반영 후 사용자 요청에 따라 AGENTS/README_TEMPLATE/README/mission-profile/progress 5종 갱신. 추적표·공식 원문·백업 유지. 실제 구현·실습·배포는 범위 밖. 다음 작업은 승인된 장 또는 요청 범위만 수행한다.
 
 ## 이전 이력
-[표준화 전 진행 기록](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/blob/2f9cda7e504e6b47caf29de493b54cb860179946/docs/progress.md). [기존 자료](../backup/).
+[표준화 전 진행 기록](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/blob/2f9cda7e504e6b47caf29de493b54cb860179946/docs/progress.md). [기존 자료](../archive/legacy/).
 
 ## 평가 우선 적용
 [평가 현장 안내](evaluation/EVALUATION_GUIDE.md). DRAFTED 17/17, 실제 VERIFIED/REPRODUCED/REHEARSED/READY 각 0/17. 다음은 장별 교안·실습과 해당 평가 자료 보완이다.
@@ -202,13 +202,13 @@ evicted_keys:1
 | `"$PY38" -VV` 및 `"$PY38" -B -m unittest discover -s tests -v` | 최소 지원 계열 Python 3.8.20, 67개 기대, **67 PASS / 0 FAIL** (1.322초) |
 | `PYTHONPATH=. python3 -B tests/measure_engine.py 0` 및 `PYTHONPATH=. python3 -B tests/measure_engine.py 100000` | 각 입력의 키 개수를 확인한 뒤 모든 TTL 처리 후 키·힙·논리 바이트·제거 횟수가 0인지 검사. **2 PASS / 0 FAIL**, 아래 실측 기록 참조 |
 
-[실제 CLI 제품 시험](../tests/test_runtime.py)의 `test_cli_all_commands_share_state`는 한 `main.py` 자식 프로세스의 표준 입출력으로 필수 명령 10종을 실행한다. 10바이트 한도에서 `SET a "한 글"`과 `SET b x`로 정확히 10바이트를 채웠다. `GET a` 후 `SET c y`에서 TTL이 설정된 `b`가 제거됐고, `TTL b`와 `EXISTS b`는 각각 -2와 0이었다. `DEL a` 후 `KEYS`는 `"c"`만 반환했다. `EXPIRE c 3600` 뒤 `SET c z`는 TTL을 -1로 초기화했다. 마지막 `INFO memory`는 `2/10/1`, 프로세스 종료 코드는 0이었다.
+[실제 CLI 제품 시험](../tests/runtime/test_runtime.py)의 `test_cli_all_commands_share_state`는 한 `main.py` 자식 프로세스의 표준 입출력으로 필수 명령 10종을 실행한다. 10바이트 한도에서 `SET a "한 글"`과 `SET b x`로 정확히 10바이트를 채웠다. `GET a` 후 `SET c y`에서 TTL이 설정된 `b`가 제거됐고, `TTL b`와 `EXISTS b`는 각각 -2와 0이었다. `DEL a` 후 `KEYS`는 `"c"`만 반환했다. `EXPIRE c 3600` 뒤 `SET c z`는 TTL을 -1로 초기화했다. 마지막 `INFO memory`는 `2/10/1`, 프로세스 종료 코드는 0이었다.
 
-두 버전에서 기존 실시간 1초 TTL·표준 오류·자료구조 단위 시험과 [금지 자료형 AST 검사](../tests/test_integration.py)도 다시 통과했다. 제품 파일 7개를 검토해 버킷의 단일 연결 체인, LRU의 이중 연결 리스트, 인덱스 기반 최소 힙과 `dict`, `set`, `collections` 직접 사용 제한을 확인했다.
+두 버전에서 기존 실시간 1초 TTL·표준 오류·자료구조 단위 시험과 [금지 자료형 AST 검사](../tests/integration/test_integration.py)도 다시 통과했다. 제품 파일 7개를 검토해 버킷의 단일 연결 체인, LRU의 이중 연결 리스트, 인덱스 기반 최소 힙과 `dict`, `set`, `collections` 직접 사용 제한을 확인했다.
 
 #### 10만 건 충돌 분포와 만료 처리
 
-[측정 스크립트](../tests/measure_engine.py)를 Python 3.12.3의 별도 프로세스 두 개에서 실행했다. 입력은 `k0`부터 `k99999`까지의 키와 한 바이트 값 `x`다. 채운 직후 RSS를 읽고, 10만 건에 같은 기한을 설정한 뒤 가상 시계를 한 번 진행했다. 측정 시간은 다음 `DBSIZE`가 수행한 실제 힙·맵·리스트 정리와 명령 처리의 경과 시간이다.
+[측정 스크립트](../benchmarks/measure_engine.py)를 Python 3.12.3의 별도 프로세스 두 개에서 실행했다. 입력은 `k0`부터 `k99999`까지의 키와 한 바이트 값 `x`다. 채운 직후 RSS를 읽고, 10만 건에 같은 기한을 설정한 뒤 가상 시계를 한 번 진행했다. 측정 시간은 다음 `DBSIZE`가 수행한 실제 힙·맵·리스트 정리와 명령 처리의 경과 시간이다.
 
 | 키 수 | 버킷 수 | 사용 버킷 | 체인 첫 노드 뒤 항목 수 | 최장 체인 | 논리 바이트 | 최대 RSS (KiB) |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -259,10 +259,30 @@ E01~E17은 기존 `B5-1-` 접두사의 ID다. 설명형 항목의 열에는 기�
 |---|---|---|
 | 기존 제품 시험 `python3 -B -m unittest discover -s tests -v` | Python 3.8.20과 3.12.3 각각 67 PASS / 0 FAIL, 필수 8/8 PASS, 기능형 평가 5/5 PASS | [직전 실행 명령·환경·결과](#단계-07-시험과-측정). 이번 작업에서는 제품 시험을 재실행하지 않았다. |
 | 기존 10만 건 `PYTHONPATH=. python3 -B tests/measure_engine.py 100000` | 0.905087초, 정리 후 키·힙·논리 메모리 0 | [실측 기록](#10만-건-충돌-분포와-만료-처리). 기존 관측값을 인용했다. |
-| 문서 정적 대조 `python3 -B -` | PASS · 고정 발표 순서 10개, 평가 원문·ID 17개, 미체크 문항 17개, 실제 CLI 시험 원본과 시연 16줄·명령 10종의 일치 및 상대 링크 확인 | [발표 자료](presentation/slides.md) · [CLI 시험 입력](../tests/test_runtime.py) · [공식 평가 원문](evaluation/criteria.md) |
+| 문서 정적 대조 `python3 -B -` | PASS · 고정 발표 순서 10개, 평가 원문·ID 17개, 미체크 문항 17개, 실제 CLI 시험 원본과 시연 16줄·명령 10종의 일치 및 상대 링크 확인 | [발표 자료](presentation/slides.md) · [CLI 시험 입력](../tests/runtime/test_runtime.py) · [공식 평가 원문](evaluation/criteria.md) |
 | 문서 변환 `pandoc --from=gfm --to=html` 및 `git diff --check` | PASS · 자료와 평가 문서를 임시 HTML로 변환하고 Markdown 제목·링크·변경 공백을 확인했다 | 발표 문서 4개, 평가 문서 4개, README 및 이 진행 기록 |
 | 학습자 직접 발표·재현·설명 및 공식 평가 | NOT_VERIFIED | 학습자 수행 기록과 공식 평가 결과가 필요하다. |
 
 변경 파일은 발표 문서 4개(`slides.md`, `script.md`, `demo.md`, `portfolio.md`), 평가 문서 4개(`EVALUATION_GUIDE.md`, `reproduction.md`, `rehearsal.md`, `checklist.md`), `README.md` 및 `docs/progress.md`다.
 
 학습자 확인에 필요한 조치는 [체크리스트](evaluation/checklist.md)에 따라 직접 모의 발표·재현을 한 차례 수행하고 입력·출력과 답변을 기록하는 것이다. 사용자는 공개 GitHub 저장소의 기존 작업 브랜치에 이번 문서들을 푸시하는 데 동의했다.
+
+## KP01~KP10 — 저장소 및 지식 중심 구조 개선 (2026-12-16 KST)
+
+승인 기준: 기존 정상 기능, 공식 요구사항 8묶음, 기존 12장 교안, 평가 17개, 발표 순서 유지. 기준 main 커밋 e570d7e. 별도 개선 브랜치에서 단일 ChatGPT 실행기가 순차 구현·검토했다. 별도 Codex 독립 평가를 실행하지 않았다.
+
+| 단계 | 결과 |
+|---|---|
+| KP01 | DONE — 기존 67개 시험을 기준선으로 실측 |
+| KP02 | DONE — src/core, structures, tests, benchmarks, archive로 분류; 구 경로 호환 |
+| KP03 | DONE — 클래스·객체·자료구조 문서, CacheEntry/HashEntry/ListNode 이름·별칭 |
+| KP04 | DONE — 명령 파싱 1회, 정책 분기 유지, 핵심 함수 한글 문서 문자열 |
+| KP05 | DONE — 신규 정합성/호환 시험 5개; 총 72개 통과 |
+| KP06 | DONE — 1천·1만·10만 건 별도 프로세스 성능 측정, 복잡도·한계 설명 |
+| KP07 | DONE — Ubuntu 22.04/Python 3.8과 Ubuntu 24.04/Python 3.12 각각 72/72 PASS; 문서·벤치마크 PASS |
+| KP08 | DONE — 12장/12실습 보존, 현행 코드 링크 갱신 |
+| KP09 | DONE (문서) — 공식 17문항·기존 발표 순서 보존, 새 설계/근거 링크 보강 |
+| KP10 | DONE (개선 브랜치 반영) — 원격 검증 통과, [PR #2](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/pull/2) 생성; main 병합은 별도 확인 대기 |
+
+[통합 설계 표준](design/README.md) · [신규 검증 근거](evidence/verification.md) · [기존 공식 평가 원문](evaluation/criteria.md).
+구조 개선은 데이터의 영속 저장이나 외부 서비스 배포를 추가하지 않는다. 사용자 직접 재현·공식 평가·발표 숙달은 이전과 동일하게 NOT_VERIFIED이다.

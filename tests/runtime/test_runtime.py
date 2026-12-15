@@ -8,7 +8,7 @@ from pathlib import Path
 from ttl_engine import TTLEngine
 
 
-CLI = (sys.executable, '-B', '-u', '-X', 'utf8', str(Path(__file__).resolve().parents[1] / 'main.py'))
+CLI = (sys.executable, '-B', '-u', '-X', 'utf8', str(Path(__file__).resolve().parents[2] / 'main.py'))
 PROMPT = 'mini-redis> '
 TIMEOUT = 10
 

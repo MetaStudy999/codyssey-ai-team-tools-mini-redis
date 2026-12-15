@@ -1,0 +1,11 @@
+# Python 생성 파일
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+# 개인 환경 및 시험 부산물
+.env
+.env.*
+.coverage
+.pytest_cache/
+.DS_Store

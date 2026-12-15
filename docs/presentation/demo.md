@@ -13,7 +13,7 @@ python3 -B -X utf8 main.py
 
 ## 필수 명령 10종 시연
 
-기존 `test_cli_all_commands_share_state`에서 실제 자식 CLI의 표준 출력이 아래 확인 값과 일치했다. 실습 중에는 오른쪽 열과 터미널 값을 대조한다. [시나리오 소스](../../tests/test_runtime.py) · [당시 결과](../progress.md#단계-07-시험과-측정)
+기존 `test_cli_all_commands_share_state`에서 실제 자식 CLI의 표준 출력이 아래 확인 값과 일치했다. 실습 중에는 오른쪽 열과 터미널 값을 대조한다. [시나리오 소스](../../tests/runtime/test_runtime.py) · [당시 결과](../progress.md#단계-07-시험과-측정)
 
 | 순서 | CLI 입력 | 확인할 값 |
 |---:|---|---|
@@ -43,7 +43,7 @@ python3 -B -X utf8 main.py
 3. `INFO memory`에서 사용량은 0, 한도는 10, 누적 제거 수는 1이다.
 4. `quit`을 입력해 제품 프로세스를 종료한다.
 
-이 연장 시연의 판단 기준은 명령 규칙에 따랐다. 직전 검증의 별도 `test_cli_real_time_expiry`는 1초가 지난 키의 GET·TTL·메모리 차감을 실제 자식 CLI에서 확인했다. [실시간 만료 시험](../../tests/test_runtime.py) · [검증 기록](../progress.md#시험-명령과-결과)
+이 연장 시연의 판단 기준은 명령 규칙에 따랐다. 직전 검증의 별도 `test_cli_real_time_expiry`는 1초가 지난 키의 GET·TTL·메모리 차감을 실제 자식 CLI에서 확인했다. [실시간 만료 시험](../../tests/runtime/test_runtime.py) · [검증 기록](../progress.md#시험-명령과-결과)
 
 ## 표준 오류 확인
 

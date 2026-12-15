@@ -6,13 +6,13 @@
 
 | REQ-ID | 원문 절 | 요구사항 | TEST-ID / 검증 항목 | 코드·증거 | 상태 |
 |---|---|---|---|---|---|
-| B5-1-R01 | 2, 4.5 | CLI 프로그램 1개·REPL·종료·값 파싱·표준 오류 | B5-1-T01: 10개 명령 통합/exit/quit/오류/따옴표 검증 | [CLI](../../main.py) · [프로세스](../../tests/test_runtime.py) · [통합](../../tests/test_integration.py) | PASS |
-| B5-1-R02 | 4.1.1 | 이중 연결 리스트 6개 메서드 및 O(1) | B5-1-T02: 노드 연결·빈/단일/다수 노드·이동 검증 | [연결 리스트](../../linked_list.py) · [단위](../../tests/test_linked_list.py) | PASS |
-| B5-1-R03 | 4.1.2 | 해시맵 6개 메서드·직접 해시·체이닝·0.75 초과 2배 | B5-1-T03: 충돌·조회·삭제·부하율 경계·확장 후 조회 | [해시맵](../../hash_map.py) · [단위](../../tests/test_hash_map.py) | PASS |
-| B5-1-R04 | 4.1.3 | 최소 힙 push/pop/peek/size·heapify·만료 쌍 | B5-1-T04: 힙 순서·동률·빈 힙 시험 | [최소 힙](../../min_heap.py) · [단위](../../tests/test_min_heap.py) | PASS |
-| B5-1-R05 | 4.2 | String 명령 6종·만료 우선·LRU·TTL 초기화/제거 | B5-1-T05: 정상/없는 키/만료/덮어쓰기/삭제 연계 | [문자열 엔진](../../engine.py) · [통합](../../tests/test_integration.py) | PASS |
-| B5-1-R06 | 4.3 | maxmemory·INFO·UTF-8 합계·LRU·evicted_keys·단일 OOM | B5-1-T06: 0·경계·초과·다국어·거부 및 제거 | [메모리 엔진](../../memory_engine.py) · [회귀](../../tests/test_memory_engine.py) | PASS |
-| B5-1-R07 | 4.4 | EXPIRE/TTL 및 -1/-2·즉시 만료·힙·LRU 엣지 | B5-1-T07: 만료 시각·누락·재설정·DEL·지연 삭제 검증 | [TTL 엔진](../../ttl_engine.py) · [회귀](../../tests/test_ttl_engine.py) · [실제 TTL](../../tests/test_runtime.py) | PASS |
+| B5-1-R01 | 2, 4.5 | CLI 프로그램 1개·REPL·종료·값 파싱·표준 오류 | B5-1-T01: 10개 명령 통합/exit/quit/오류/따옴표 검증 | [CLI](../../main.py) · [프로세스](../../tests/runtime/test_runtime.py) · [통합](../../tests/integration/test_integration.py) | PASS |
+| B5-1-R02 | 4.1.1 | 이중 연결 리스트 6개 메서드 및 O(1) | B5-1-T02: 노드 연결·빈/단일/다수 노드·이동 검증 | [연결 리스트](../../src/structures/linked_list.py) · [단위](../../tests/unit/test_linked_list.py) | PASS |
+| B5-1-R03 | 4.1.2 | 해시맵 6개 메서드·직접 해시·체이닝·0.75 초과 2배 | B5-1-T03: 충돌·조회·삭제·부하율 경계·확장 후 조회 | [해시맵](../../src/structures/hash_map.py) · [단위](../../tests/unit/test_hash_map.py) | PASS |
+| B5-1-R04 | 4.1.3 | 최소 힙 push/pop/peek/size·heapify·만료 쌍 | B5-1-T04: 힙 순서·동률·빈 힙 시험 | [최소 힙](../../src/structures/min_heap.py) · [단위](../../tests/unit/test_min_heap.py) | PASS |
+| B5-1-R05 | 4.2 | String 명령 6종·만료 우선·LRU·TTL 초기화/제거 | B5-1-T05: 정상/없는 키/만료/덮어쓰기/삭제 연계 | [문자열 엔진](../../src/core/engine.py) · [통합](../../tests/integration/test_integration.py) | PASS |
+| B5-1-R06 | 4.3 | maxmemory·INFO·UTF-8 합계·LRU·evicted_keys·단일 OOM | B5-1-T06: 0·경계·초과·다국어·거부 및 제거 | [메모리 엔진](../../src/core/memory_engine.py) · [회귀](../../tests/unit/test_memory_engine.py) | PASS |
+| B5-1-R07 | 4.4 | EXPIRE/TTL 및 -1/-2·즉시 만료·힙·LRU 엣지 | B5-1-T07: 만료 시각·누락·재설정·DEL·지연 삭제 검증 | [TTL 엔진](../../src/core/ttl_engine.py) · [회귀](../../tests/unit/test_ttl_engine.py) · [실제 TTL](../../tests/runtime/test_runtime.py) | PASS |
 | B5-1-R08 | 6~7 | Python 3.8+·제한 자료형 금지·모듈 분리·주석·범위 | B5-1-T08: 버전·소스 정적 검토·필수/선택 범위 확인 | [버전·제약 시험](../progress.md#시험-명령과-결과) | PASS |
 
 ## 평가 문항별 추적 (원문 순서)
@@ -40,3 +40,18 @@
 ## 선택 과제와 검증 기록
 
 §5 동적 배열·스택/큐/덱·이진 트리·BST·Pub/Sub는 선택. LFU·10만 건·오버헤드 질문은 평가 설명 대상이며 신규 필수 구현이 아니다. 성능 측정은 입력 크기와 측정 조건을 기록한다. 실행 및 측정 증거는 [실행 기록](../progress.md#시험-명령과-결과)에 있다.
+
+## 구조 개선 기준의 연결 지도 (공식 문항 변경 없음)
+
+| 요구사항 | 현재 핵심 설계 | 발표·설명에서 연결할 부분 |
+|---|---|---|
+| R01 | [명령 명세](../design/command-spec.md), [처리 흐름](../design/command-flow.md) | [시연](../presentation/demo.md) |
+| R02 | [자료구조](../design/data-structures.md), [클래스 관계](../design/class-design.md) | [슬라이드 2~3](../presentation/slides.md) |
+| R03 | [알고리즘](../design/algorithms.md), [복잡도](../design/complexity.md) | [기술 설명](explanations.md#b5-1-e07) |
+| R04 | [자료구조](../design/data-structures.md), [만료 흐름](../design/command-flow.md) | [E12 답변](answers.md#b5-1-e12) |
+| R05 | [명령 흐름](../design/command-flow.md), [객체 모델](../design/data-model.md) | [E14 답변](answers.md#b5-1-e14) |
+| R06 | [정합성](../design/invariants.md), [성능](../evidence/verification.md) | [E13 답변](answers.md#b5-1-e13) |
+| R07 | [정합성](../design/invariants.md), [TTL 알고리즘](../design/algorithms.md) | [E04 재현](reproduction.md#b5-1-e04) |
+| R08 | [모듈 책임](../design/module-design.md), [개선 검증 기록](../evidence/verification.md) | [전문가 질문](expert-qa.md) |
+
+기존 E01~E17의 원문·답변·실습 연결은 위 표와 기존 문항별 추적표를 함께 사용한다. 기존 성과는 과거 기록으로 보존하고 신규 72개 시험은 [구조 개선 검증](../evidence/verification.md)을 인용한다. 학습자 직접 설명은 계속 NOT_VERIFIED.
