@@ -90,11 +90,11 @@ python3 -B main.py
 
 ## 13. 장별 따라하기
 
-공식 미션 및 평가항목에 연결된 12장 학습 목차이다. 과거 자료는 [원본 백업](archive/legacy/)에서 참고한다. 공식 평가 질문은 평가 원문에 있다.
+공식 미션 및 평가항목에 연결된 12장 학습 목차이다. 통합 제품의 [기준 GitHub Actions](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/actions/runs/49647183952)는 Python 3.8/3.12 각각 80/80 PASS, 필수 요구사항 8묶음·10개 명령을 검증했다. 아래 독립 예제 수치는 초판 학습 기록이며 학습자 직접 실습 및 공식 평가 인수와는 구분한다. 과거 자료는 [원본 백업](archive/legacy/)에서 참고한다. 공식 평가 질문은 평가 원문에 있다.
 
 ### 제1장. 미션 이해와 메모리 저장소의 원리
 
-[제1장 따라하기 교안](docs/chapters/01-mission-and-memory-store.md) · [제1장 실습](docs/labs/01-mission-and-memory-store.md) — 문서 작성 완료, 실제 실습 미검증.
+[제1장 따라하기 교안](docs/chapters/01-mission-and-memory-store.md) · [제1장 실습](docs/labs/01-mission-and-memory-store.md) — 문서 작성 완료, 학습자 직접 실습 미확인.
 
 - 1.1 Redis의 활용과 Mini Redis의 필수 구현 범위
 - 1.2 키-값 저장소와 해시맵·리스트·힙의 역할
@@ -102,7 +102,7 @@ python3 -B main.py
 
 ### 제2장. 개발환경과 저장 엔진 설계
 
-[제2장 따라하기 교안](docs/chapters/02-environment-and-engine-design.md) · [제2장 실습](docs/labs/02-environment-and-engine-design.md) — 문서 작성 완료, 실제 실습 미검증.
+[제2장 따라하기 교안](docs/chapters/02-environment-and-engine-design.md) · [제2장 실습](docs/labs/02-environment-and-engine-design.md) — 문서 작성 완료, 학습자 직접 실습 미확인.
 
 - 2.1 Python 3.8 이상 및 실행 환경 확인
 - 2.2 모듈 분리와 엔진·CLI 인터페이스
@@ -111,7 +111,7 @@ python3 -B main.py
 
 ### 제3장. 이중 연결 리스트 직접 구현
 
-[제3장 따라하기 교안](docs/chapters/03-doubly-linked-list.md) · [제3장 실습](docs/labs/03-doubly-linked-list.md) — 독립 예제 10/10 PASS, 사용자 환경·통합 미검증.
+[제3장 따라하기 교안](docs/chapters/03-doubly-linked-list.md) · [제3장 실습](docs/labs/03-doubly-linked-list.md) — 초판 독립 예제 10/10 PASS; 현행 통합 제품 기준 CI 통과. 학습자 직접 재현 미확인.
 
 - 3.1 prev/next/data 노드와 머리·꼬리 연결
 - 3.2 insert_front/insert_back 구현
@@ -120,7 +120,7 @@ python3 -B main.py
 
 ### 제4장. 해시맵 직접 구현
 
-[제4장 따라하기 교안](docs/chapters/04-hash-map.md) · [제4장 실습](docs/labs/04-hash-map.md) — 독립 시험 8/8 PASS, 통합·사용자 환경 미검증.
+[제4장 따라하기 교안](docs/chapters/04-hash-map.md) · [제4장 실습](docs/labs/04-hash-map.md) — 초판 독립 시험 8/8 PASS; 현행 통합 제품 기준 CI 통과. 학습자 직접 재현 미확인.
 
 - 4.1 해시 함수와 버킷 인덱스 설계
 - 4.2 체이닝 충돌 해결
@@ -130,7 +130,7 @@ python3 -B main.py
 
 ### 제5장. 최소 힙 직접 구현
 
-[제5장 따라하기 교안](docs/chapters/05-min-heap.md) · [제5장 실습](docs/labs/05-min-heap.md) — 독립 시험 8/8 PASS, 통합·사용자 환경 미검증.
+[제5장 따라하기 교안](docs/chapters/05-min-heap.md) · [제5장 실습](docs/labs/05-min-heap.md) — 초판 독립 시험 8/8 PASS; 현행 통합 제품 기준 CI 통과. 학습자 직접 재현 미확인.
 
 - 5.1 완전 이진 트리와 배열 인덱스
 - 5.2 push/pop/peek/size 구현
@@ -139,7 +139,7 @@ python3 -B main.py
 
 ### 제6장. String 저장 엔진과 기본 명령어
 
-[제6장 따라하기 교안](docs/chapters/06-string-engine-and-commands.md) · [제6장 실습](docs/labs/06-string-engine-and-commands.md) — 독립 시험 8/8 PASS, 전체 통합 미검증.
+[제6장 따라하기 교안](docs/chapters/06-string-engine-and-commands.md) · [제6장 실습](docs/labs/06-string-engine-and-commands.md) — 초판 독립 시험 8/8 PASS; 현행 통합 제품 기준 CI 통과.
 
 - 6.1 키-값 엔트리와 세 자료구조 연결
 - 6.2 SET/GET·성공 시 LRU 추적 연결
@@ -148,7 +148,7 @@ python3 -B main.py
 
 ### 제7장. 메모리 제한과 LRU 자동 제거
 
-[제7장 따라하기 교안](docs/chapters/07-memory-limit-and-lru.md) · [제7장 실습](docs/labs/07-memory-limit-and-lru.md) — 독립 시험 10/10 PASS, 전체 통합 미검증.
+[제7장 따라하기 교안](docs/chapters/07-memory-limit-and-lru.md) · [제7장 실습](docs/labs/07-memory-limit-and-lru.md) — 초판 독립 시험 10/10 PASS; 현행 통합 제품 기준 CI 통과.
 
 - 7.1 UTF-8 키/값 바이트 합산 및 오버헤드 제외
 - 7.2 CONFIG SET maxmemory·0 무제한
@@ -158,7 +158,7 @@ python3 -B main.py
 
 ### 제8장. 최소 힙 기반 TTL과 일관성 관리
 
-[제8장 따라하기 교안](docs/chapters/08-ttl-and-consistency.md) · [제8장 실습](docs/labs/08-ttl-and-consistency.md) — 독립 시험 11/11 PASS, 전체 통합 미검증.
+[제8장 따라하기 교안](docs/chapters/08-ttl-and-consistency.md) · [제8장 실습](docs/labs/08-ttl-and-consistency.md) — 초판 독립 시험 11/11 PASS; 현행 통합 제품 기준 CI 통과.
 
 - 8.1 EXPIRE/TTL의 정상·즉시 만료·-1/-2 규칙
 - 8.2 명령 전 만료 확인과 가장 이른 만료 탐색
@@ -167,7 +167,7 @@ python3 -B main.py
 
 ### 제9장. CLI와 표준 오류 처리
 
-[제9장 따라하기 교안](docs/chapters/09-cli-and-standard-errors.md) · [제9장 실습](docs/labs/09-cli-and-standard-errors.md) — 독립 REPL 시험 10/10 PASS, 전체 인수 미검증.
+[제9장 따라하기 교안](docs/chapters/09-cli-and-standard-errors.md) · [제9장 실습](docs/labs/09-cli-and-standard-errors.md) — 초판 독립 REPL 시험 10/10 PASS; 현행 통합 CLI 기준 CI 통과, 학습자 인수 미확인.
 
 - 9.1 REPL 및 mini-redis> 프롬프트
 - 9.2 명령 파싱·값/따옴표 입력
@@ -176,7 +176,7 @@ python3 -B main.py
 
 ### 제10장. 통합 실습과 기능·성능 검증
 
-[제10장 따라하기 교안](docs/chapters/10-integration-and-performance.md) · [제10장 실습](docs/labs/10-integration-and-performance.md) — 통합 시험 6/6 PASS, 3개 입력 크기 측정, 전체 인수 미검증.
+[제10장 따라하기 교안](docs/chapters/10-integration-and-performance.md) · [제10장 실습](docs/labs/10-integration-and-performance.md) — 초판 통합 시험 6/6 PASS; 현행 제품 80/80 PASS 및 10만 건 반복 실측. 학습자 인수 미확인.
 
 - 10.1 필수 명령 10종 및 정상/실패/경계 사례
 - 10.2 LRU·TTL·UTF-8 메모리 상호작용 검증
@@ -185,7 +185,7 @@ python3 -B main.py
 
 ### 제11장. 선택 과제: 자료구조와 메시징 확장
 
-[제11장 따라하기 교안](docs/chapters/11-optional-data-structures-and-messaging.md) · [제11장 실습](docs/labs/11-optional-data-structures-and-messaging.md) — 선택 독립 시험 4/4 PASS, 필수 엔진 통합 미검증.
+[제11장 따라하기 교안](docs/chapters/11-optional-data-structures-and-messaging.md) · [제11장 실습](docs/labs/11-optional-data-structures-and-messaging.md) — 초판 선택 독립 시험 4/4 PASS; 선택 기능은 필수 제품 범위 밖이며 통합하지 않음.
 
 - 11.1 동적 배열 및 2배 capacity 확장
 - 11.2 스택/큐/덱 조사 및 STACK_QUEUE_DEQUE.md
@@ -195,7 +195,7 @@ python3 -B main.py
 
 ### 제12장. 결과물 정리와 기술 설명
 
-[제12장 따라하기 교안](docs/chapters/12-deliverables-and-technical-explanation.md) · [제12장 실습](docs/labs/12-deliverables-and-technical-explanation.md) — 기존 회귀 시험 37/37 PASS 및 1만/10만 건 실측, 전체 교안 12/12장 완료, 실제 인수 미검증.
+[제12장 따라하기 교안](docs/chapters/12-deliverables-and-technical-explanation.md) · [제12장 실습](docs/labs/12-deliverables-and-technical-explanation.md) — 초판 회귀 시험 37/37 PASS(과거 기록); 현행 기준 CI 80/80 PASS 및 10만 건 반복 실측. 교안 12장·실습 12개 완료, 학습자·공식 평가 인수 미확인.
 
 - 12.1 CLI 프로그램과 실행·사용 방법 정리
 - 12.2 자료구조 선택 근거·시간복잡도·검증 결과
@@ -219,7 +219,12 @@ python3 -B -m unittest discover -s tests -v
 
 공식 체크리스트 17문항을 원문 순서대로 매핑했다. 기능 동작 5문항은 실제 시험 결과가 있으며, 설명형 12문항은 기술 근거를 연결했고 학습자 직접 설명은 미확인이다.
 
-[네이토 사전평가 보완](docs/evaluation/nato-preassessment-20261216.md) · [10만 건 확장 설계](docs/design/scaling-100k.md) · [최종 평가 준비](docs/evaluation/final-review.md) · [실전 평가 안내](docs/evaluation/EVALUATION_GUIDE.md) · [답변 초안](docs/evaluation/answers.md) · [근거 목록](docs/evaluation/evidence.md) · [재현 계획](docs/evaluation/reproduction.md) · [모의 평가](docs/evaluation/rehearsal.md). 공식 채점 방식 및 점수는 확인되지 않았다.
+[네이토 사전평가 보완](docs/evaluation/nato-preassessment-20261216.md) · [10만 건 확장 설계](docs/design/scaling-100k.md) · [최종 평가 준비](docs/evaluation/final-review.md) · [실전 평가 안내](docs/evaluation/EVALUATION_GUIDE.md) · [문항별 답변](docs/evaluation/answers.md) · [근거 목록](docs/evaluation/evidence.md) · [재현 계획](docs/evaluation/reproduction.md) · [모의 평가](docs/evaluation/rehearsal.md). 공식 채점 방식 및 최신 점수는 확인되지 않았다.
+
+**확장 평가의 핵심 답변:**
+
+- E16 — 10만 건에서는 해시 충돌·재해싱·TTL 집중·메모리·단일 프로세스·입출력(I/O)이 병목 후보이다. 점진적 재해싱과 만료 분산, 데이터 분할(샤딩), 독립 프로세스 병렬화, 일괄 처리·버퍼링·대기열 제한을 검토한다. 키별 순서·전역 한도·통신 비용을 고려하며 엔진 시간과 실제 I/O 왕복 시간을 분리 측정한다. 확장 방안은 미구현 제안이다. [자세한 제10장](docs/chapters/10-integration-and-performance.md).
+- E17 — 오버헤드를 used_memory에 포함하면 INFO 사용량이 커지고 같은 maxmemory에서 LRU 제거가 앞당겨지거나 OOM이 발생한다. evicted_keys·DBSIZE·GET 예상 결과도 바뀌어 기존 공식 채점 테스트가 실패할 수 있다. 현재 공식 UTF-8 바이트 산식과 테스트는 유지하고 RSS는 별도 측정한다. 모델을 공식 채점에 변경할 경우 입력·환경·기준선·포함 항목과 단위를 통일하고 한도, INFO 예상 수치, 제거/OOM 경계 시험 및 채점 기준을 함께 보정한다. [자세한 제12장](docs/chapters/12-deliverables-and-technical-explanation.md).
 
 ## 17. 트러블슈팅
 매우 큰 `EXPIRE` 입력에서 TTL이 증가하던 현상을 재현했다. 현재 실행본은 만료 시각과 남은 시간을 정수 나노초로 계산하며 회귀 시험으로 확인한다.

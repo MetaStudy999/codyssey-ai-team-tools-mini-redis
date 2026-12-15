@@ -49,6 +49,21 @@
 
 Python 3.12.16에서 기존 테스트 80/80 PASS, 1,000건 저장·조회·만료 정리 PASS(정리 후 remaining=0, used_memory=0, evicted_keys=0), 문서 링크 검사 PASS. 12장·12실습의 기존 제목 및 모든 코드 블록을 원본과 대조해 동일함을 확인했다. 공식 원문·제품 코드·기존 80개 시험·CI 변경 없음. GitHub의 후보와 main 실행 결과는 [Actions](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/actions)에서 확인한다.
 
+## EP01~EP07 마지막 평가 전 문서 일치 점검
+
+[기준 main de20776](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/commit/de207762940273ea2dd8626d033b4ddcbbde737f) 및 [원격 Python 3.8/3.12 각각 80/80 PASS](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/actions/runs/49647183952)를 확인했다. CP 이후 남은 위험은 README의 초판 통합 상태와 평가/발표 문서 일부에 분산된 E16·E17 설명이었다.
+
+- EP01 README 초판 기록·현행 제품·학습자 수행 상태를 구분.
+- EP02 E16 답변과 제10장/안내/근거에서 샤딩·병렬화·I/O 및 제약을 직접 설명.
+- EP03 E17 답변과 제12장/안내/근거에 INFO·LRU/OOM·evicted_keys와 예상 출력/채점 변화 및 공정한 기준 보정 명시.
+- EP04 설명·재현·체크리스트·모의 평가·발표 원고·포트폴리오와 추적표 정합성 보완.
+- EP05 공식 평가 17문항 및 기존 기능 근거를 전수 대조.
+- EP06·EP07 제품 구현·공식 원문·시험·교안 목차/코드 유지, 후보 및 병합 후 회귀 검증은 [Actions](https://github.com/MetaStudy999/codyssey-ai-team-tools-mini-redis/actions)에서 확인.
+
+EP 작업 공간 Python 3.12.16: 기존 80/80 PASS, 1,000건 저장·조회·만료 정리 PASS(키/논리 메모리/자동 제거 수 0), 문서 경로·앵커 검사 PASS. 문항별 답변·평가 안내·기술 설명·근거·재현·전문가 질의응답 여섯 문서의 공식 질문을 원문과 대조해 각각 17/17 일치했다. 같은 여섯 문서에 E16 샤딩/병렬화/I/O 및 E17 INFO/OOM/evicted_keys/채점 설명이 있음을 확인했다. 실제 제품의 한도 6에서 SET a x 성공, INFO 사용량 2/한도 6/제거 0을 재확인했으며 대체 모델의 8바이트 오버헤드는 가정 예시이다.
+
+최근 사용자 제공 평가 88%(15/17) 이후 새 네이토 평가를 실행하지 않았다. 공식 재평가 없이는 17/17 PASS를 확정하지 않는다.
+
 ## 완료되지 않았거나 별도로 확인할 사항
 
 - **네이토 재평가**: 현재 최신화한 버전으로 사용자가 다시 평가해야 한다. 제공된 88%를 새 점수로 바꾸지 않는다.

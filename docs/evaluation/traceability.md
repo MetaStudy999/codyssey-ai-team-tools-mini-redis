@@ -39,6 +39,8 @@
 | B5-1-E16 | “데이터가 10만 건으로 늘어나면 현재 구조에서 병목이 될 수 있는 부분은 어디이며, 어떻게 개선할 수 있는가?”에 답변할 수 있는가? | B5-1-R02 / B5-1-T02; B5-1-R03 / B5-1-T03; B5-1-R04 / B5-1-T04; B5-1-R06 / B5-1-T06; B5-1-R07 / B5-1-T07 | [answers](answers.md#b5-1-e16) · [evidence](evidence.md#b5-1-e16) · [reproduction](reproduction.md#b5-1-e16) | 3·4·5·7·8·10장 / 기술 근거 연결 | 학습자 설명 NOT_VERIFIED |
 | B5-1-E17 | “used_memory에 자료구조 오버헤드까지 포함하는 모델로 바꾸면 무엇이 달라지고, 공정한 비교/채점을 위해 어떤 보정이 필요할지” 설명할 수 있는가? | B5-1-R06 / B5-1-T06 | [answers](answers.md#b5-1-e17) · [evidence](evidence.md#b5-1-e17) · [reproduction](reproduction.md#b5-1-e17) | 7·10장 / 기술 근거 연결 | 학습자 설명 NOT_VERIFIED |
 
+E16과 E17의 설명은 [문항별 답변](answers.md#b5-1-e16), [제10장](../chapters/10-integration-and-performance.md), [제12장](../chapters/12-deliverables-and-technical-explanation.md)에 직접 연결한다. 샤딩·병렬화·I/O 개선은 미구현 제안이며 오버헤드 포함 모델은 INFO·LRU/OOM·채점 기대값을 변경하므로 새 기준이 필요하다. 공식 평가 규칙과 제품 구현은 유지한다.
+
 ## 선택 과제와 검증 기록
 
 §5 동적 배열·스택/큐/덱·이진 트리·BST·Pub/Sub는 선택. LFU·10만 건·오버헤드 질문은 평가 설명 대상이며 신규 필수 구현이 아니다. 성능 측정은 입력 크기와 측정 조건을 기록한다. 실행 및 측정 증거는 [실행 기록](../progress.md#시험-명령과-결과)에 있다.
