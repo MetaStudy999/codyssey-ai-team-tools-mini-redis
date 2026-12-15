@@ -1,6 +1,6 @@
 # B5-1 실전 평가 현장 안내
 
-[최신 72개 시험·실제 CLI·반복 성능·커버리지](../evidence/evaluation-readiness.md) · [학습자 직접 실습·발표 기록 양식](learner-rehearsal-record.md) · [코드 읽기 지도](../design/code-reading-guide.md)
+[최종 평가 준비](final-review.md) · [79개 시험 및 최신 줄 측정](../evidence/final-review.md) · [실제 CLI·반복 성능](../evidence/evaluation-readiness.md) · [학습자 직접 실습·발표 기록 양식](learner-rehearsal-record.md) · [코드 읽기 지도](../design/code-reading-guide.md)
 평가 추적 ID로 검색하여 핵심 답변 → 기술 설명 → 근거 → 재현 → 심화 순으로 확인한다. 실제 근거가 없는 항목은 미확인으로 기록한다.
 
 [공식 평가](criteria.md) · [추적표](traceability.md) · [실행 기록](../progress.md#시험-명령과-결과).

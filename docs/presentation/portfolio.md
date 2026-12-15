@@ -15,14 +15,14 @@
 | 확인한 것 | 결과 |
 |---|---|
 | 필수 범위 | 요구사항 8/8 PASS, 문자열·메모리·만료 명령 10종 |
-| 제품 시험 | GitHub Actions Python 3.8 및 3.12 각각 72/72 PASS |
+| 제품 시험 | 이전 병합 GitHub Actions Python 3.8·3.12 각각 72/72 PASS; 최종 작업 공간 Python 3.12.16 79/79 PASS |
 | 10만 건 입력(3회 평균) | SET 1.085초 · GET 0.703초 · TTL 정리 0.697초, 정리 후 키·힙·논리 메모리 0 |
-| 코드 실행 줄 비율 | 383/391 (97.95%), 제품 소스 자체 측정, 분기·subprocess 제외 |
+| 코드 실행 줄 비율 | 390/391 (99.74%), 제품 소스 자체 측정, 분기·subprocess 제외 |
 | 기능 및 설명 근거 | 기능형 5/5 PASS, 평가 ID 17개에 근거 연결 |
 
 10만 건의 시간과 체인 길이는 특정 입력의 관측값이다. 만료 시점을 맞추는 데 가상 시계를 썼고 정리 시간은 실제 경과 시간으로 쟀다. 충돌 집중과 동시 만료는 각각 조회와 후속 명령의 지연 요인이다.
 
-[최신 시험·반복 측정](../evidence/evaluation-readiness.md) · [이전 시험 이력](../progress.md#단계-07-시험과-측정) · [실제 실행 화면](../../assets/screenshots/cli-functional.png)
+[최종 시험](../evidence/final-review.md) · [반복 측정](../evidence/evaluation-readiness.md) · [이전 시험 이력](../progress.md#단계-07-시험과-측정) · [실제 실행 화면](../../assets/screenshots/cli-functional.png)
 
 ## 수행 범위와 기여 근거
 

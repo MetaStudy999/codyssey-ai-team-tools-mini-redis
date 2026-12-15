@@ -25,6 +25,8 @@ flowchart TD
   F --> G[값 문자열 반환]
 ```
 
+주의: GET은 값을 반환하면서 LRU 순서를 바꾸고, EXISTS/DBSIZE/KEYS/INFO/TTL도 만료 정리로 상태를 바꿀 수 있다. 유효한 명령의 실행 경로에서 정리한다. 잘못된 명령이나 인자는 정리 전 오류를 반환할 수 있다.
+
 검증: [정합성 시험](../../tests/integration/test_invariants.py) · [기능 통합 시험](../../tests/integration/test_integration.py) · [실제 CLI](../../tests/runtime/test_runtime.py).
 
 ## 명령 그룹별 눈으로 따라가는 흐름
@@ -49,7 +51,7 @@ flowchart TD
     D --> R[존재 여부에 따라 1 또는 0]
 ```
 
-### 2. EXISTS, DBSIZE, KEYS (읽기 전용 정보)
+### 2. EXISTS, DBSIZE, KEYS (정보 확인)
 
 ```mermaid
 flowchart LR
